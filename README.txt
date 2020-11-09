@@ -4,12 +4,12 @@ Donate link: https://powerfulwp.com
 Tags: delivery, courier, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 5.5.1
-Stable tag: 5.5.1
+Tested up to: 5.5.3
+Stable tag: 5.5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Improve the way you deliver!
+Improve the way you deliver, manage drivers, assign drivers to orders, send SMS and email notifications, routes planning, navigation & more!
 
 == Description ==
 
@@ -53,6 +53,7 @@ The delivery drivers can add it to their mobile homepage for easy access.
 ## Who can use this plugin? =
 Any delivery service can use the Local Delivery Drivers for WooCommerce plugin.
 For example:
+
 * Flowers
 * Restaurants / Food-delivery services
 * Printer Ink
@@ -68,18 +69,19 @@ For example:
 
 [Local Delivery Drivers for WooCommerce Premium](https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/) includes the following additional features:
 
-## Admin drivers dashboard
+## Fully Admin Drivers Dashboard.
 The dashboard lets you have a better view of all your drivers and orders.
 Dashboard includes:
+
 * How many orders each driver has in each status.
 * How many orders don’t have a driver.
 * How many orders are ready to claim.
 * List of all your active drivers,  availability, and claim permissions all statuses can be updated in one click.
 
-## Orders filters
+## Admin Orders Filters.
 You can filters orders by orders with drivers, orders without drivers, and each driver’s orders.
 
-## Better admin users screen
+## Manage Drivers.
 On the admin users screen, you can view all your drivers’ info, who is active, available, and have claim permission. each status can be updated easily with one click.
 
 ## ASSIGN ORDERS TO DELIVERY DRIVERS.
@@ -92,11 +94,20 @@ The delivery driver can plan his route and navigate to his destination.
 
 * Optimize route by distance – Delivery Drivers can optimize their routes by distance and get a short path to the destination.
 * Plan route manually – Delivery drivers can plan their route manually to get the best route they want.
-* Destination navigation.
+* Navigation with Waze, Apple Maps, and Google Maps.
 * Next delivery – Once Delivery drivers complete their delivery, they can easily navigate to the next destination in their route.
 
 ## Drivers ready delivery notes.
 With this feature, delivery drivers can easily add notes to orders.
+
+## Drivers Commissions.
+Delivery drivers can see their deliveries commissions, and the admin has a full drivers’ commission report sorting by dates.
+
+## Branding - Add Your Brand.
+The branding feature lets you add your logo, text, and colors to the driver’s panel.
+
+## Third-party plugins support - custom fields.
+This great feature lets you add custom fields to the driver’s panel from third-party plugins like dokan, delivery slots, etc..
 
 ## SMS & EMAILS NOTIFICATIONS.
 Delivery drivers and customers are notified by emails and SMS,
@@ -111,7 +122,7 @@ SMS notifications are sending with the Twilio SMS provider.
 Delivery drivers can apply to become a delivery driver.
 
 ## ORDERS NOTES
-All delivery actions saved on order notes with the users’ names.
+More specific orders notes with users names and more.
 
 [SVG created by fontawesome - www.fontawesome.com](https://fontawesome.com/license)
 [Design vector created by freepik - www.freepik.com](https://www.freepik.com/vectors/design)
@@ -152,6 +163,7 @@ Not at all. This plugin is straightforward to use.
 1. Premium - Delivery Drivers Mobile-Friendly Delivered & Next Delivery pages.
 1. Premium - Admin Drivers Dashboard.
 1. Premium - Admin Drivers Users.
+1. Premium - Drivers Commissions.
 
 == Changelog ==
 
@@ -159,63 +171,81 @@ Not at all. This plugin is straightforward to use.
 * Initial release.
 
 = 1.0.1 =
-* Fixed customer phone number button.
+* Fix: Customer phone number button.
 
 = 1.0.2 =
-* Fixed design.
+* Fix: Improved CSS.
 
 = 1.0.3 =
-* Fixed delivery driver page
+* Fix: Improved delivery driver panel.
 
 = 1.0.4 =
-Fixed delivery driver panel
+* Fix: Improved delivery driver panel.
 
 = 1.1.0 =
-* The delivery process has been improved.
-* A new order status called "Driver assigned" has been added, all the drivers assigned orders will be in this status.
-* When the driver is assigned to order, the status change to "Driver assigned" automatically.
-* All security alerts have been updated to be more clear.
-* A notice for not using both admin and driver panels in the same browser on the same device has been added.
-* The customer name has been added to all orders screen on the driver panel.
-* Updates to the Premium plugin:
-* Orders filters.
-* Orders' notes have been improved to be more specifics.
-* New Dashboard screen has been added to the plugin menu.
-* The Dashboard screen includes:
-* How many orders each driver has in each status.
-* How many orders don’t have a driver.
-* How many orders are ready to claim.
-* List of all your active drivers,  availability, and claim permissions all statuses can be updated in one click.
-* Better admin users screen with drivers statuses updates in one click.
+* Fix: The delivery process has been improved.
+* Add: A new order status called "Driver assigned" has been added, all the drivers assigned orders will be in this status.
+* Add: When the driver is assigned to order, the status change to "Driver assigned" automatically.
+* Fix: All security alerts have been updated to be more clear.
+* Add: A notice for not using both admin and driver panels in the same browser on the same device has been added.
+* Add: The customer name has been added to all orders screen on the driver panel.
+* Add: Premium - Orders filters.
+* Fix: Premium - Orders' notes have been improved to be more specifics.
+* Add: Premium - New Dashboard screen has been added to the plugin menu.
+* Add: Premium - How many orders each driver has in each status.
+* Add: Premium - How many orders don’t have a driver.
+* Add: Premium - How many orders are ready to claim.
+* Add: Premium - List of all your active drivers,  availability, and claim permissions all statuses can be updated in one click.
+* Add: Premium - Admin users screen with drivers statuses updates in one click.
+
+= 1.2.0 =
+* Fix: Order status automatically changes to "driver assigned" only when a driver has been assigned to order that in processing status.
+* Fix: Drivers panel screen titles by current status names.
+* Fix: Drivers panel gets the site favicon if exist.
+* Fix: Premium - Distance unit system by country.
+* Add: Premium - Navigation with Waze, apple maps, and google maps.
+* Add: Premium - Drivers Panel Branding - Add your logo and colors.
+* Add: Premium - Custom Fields - Add custom fields to the delivery panel from third-party plugins.
+* Add: Premium - Drivers Commissions.
+* Add: Premium - Drivers notes added to emails.
 
 == Upgrade Notice ==
 
 = 1.0.1 =
-Fixed customer phone number button.
+* Fix: Customer phone number button.
 
 = 1.0.2 =
-Fixed design.
+* Fix: Improved CSS.
 
 = 1.0.3 =
-Fixed delivery driver page
+* Fix: Improved delivery driver panel.
 
 = 1.0.4 =
-Fixed delivery driver panel
+* Fix: Improved delivery driver panel.
 
 = 1.1.0 =
-* The delivery process has been improved.
-* A new order status called "Driver assigned" has been added, all the drivers assigned orders will be in this status.
-* When the driver is assigned to order, the status change to "Driver assigned" automatically.
-* All security alerts have been updated to be more clear.
-* A notice for not using both admin and driver panels in the same browser on the same device has been added.
-* The customer name has been added to all orders screen on the driver panel.
-* Updates to the Premium plugin:
-* Orders filters.
-* Orders' notes have been improved to be more specifics.
-* New Dashboard screen has been added to the plugin menu.
-* The Dashboard screen includes:
-* How many orders each driver has in each status.
-* How many orders don’t have a driver.
-* How many orders are ready to claim.
-* List of all your active drivers,  availability, and claim permissions all statuses can be updated in one click.
-* Better admin users screen with drivers statuses updates in one click.
+* Fix: The delivery process has been improved.
+* Add: A new order status called "Driver assigned" has been added, all the drivers assigned orders will be in this status.
+* Add: When the driver is assigned to order, the status change to "Driver assigned" automatically.
+* Fix: All security alerts have been updated to be more clear.
+* Add: A notice for not using both admin and driver panels in the same browser on the same device has been added.
+* Add: The customer name has been added to all orders screen on the driver panel.
+* Add: Premium - Orders filters.
+* Fix: Premium - Orders' notes have been improved to be more specifics.
+* Add: Premium - New Dashboard screen has been added to the plugin menu.
+* Add: Premium - How many orders each driver has in each status.
+* Add: Premium - How many orders don’t have a driver.
+* Add: Premium - How many orders are ready to claim.
+* Add: Premium - List of all your active drivers,  availability, and claim permissions all statuses can be updated in one click.
+* Add: Premium - Admin users screen with drivers statuses updates in one click.
+
+= 1.2.0 =
+* Fix: Order status automatically changes to "driver assigned" only when a driver has been assigned to order that in processing status.
+* Fix: Drivers panel screen titles by current status names.
+* Fix: Drivers panel gets the site favicon if exist.
+* Fix: Premium - Distance unit system by country.
+* Add: Premium - Navigation with Waze, apple maps, and google maps.
+* Add: Premium - Drivers Panel Branding - Add your logo and colors.
+* Add: Premium - Custom Fields - Add custom fields to the delivery panel from third-party plugins.
+* Add: Premium - Drivers Commissions.
+* Add: Premium - Drivers notes added to emails.
