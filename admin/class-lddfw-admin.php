@@ -269,6 +269,13 @@ class LDDFW_Admin
         
         }
         
+        /* drivers routes service */
+        
+        if ( 'lddfw_drivers_routes' === $lddfw_service ) {
+            $route = new LDDFW_Route();
+            echo  $route->lddfw_drivers_routes__premium_only() ;
+        }
+        
         /* login driver service */
         
         if ( 'lddfw_login' === $lddfw_service ) {
@@ -660,6 +667,7 @@ class LDDFW_Admin
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Proof of Delivery - Customer Signature and Delivery Photo.', 'lddfw' ) . '
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Driver details - Photo, Vehicle Type, Licence Plate.', 'lddfw' ) . '
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Customer gets Driver Details and Phone Number.', 'lddfw' ) . '
+			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Admin drivers routes map.', 'lddfw' ) . '
 			<hr>' ;
         }
     }
@@ -1050,6 +1058,14 @@ class LDDFW_Admin
         );
         add_submenu_page(
             'lddfw-dashboard',
+            esc_html( __( 'Routes', 'lddfw' ) ),
+            esc_html( __( 'Routes', 'lddfw' ) ),
+            'edit_pages',
+            'lddfw-routes',
+            array( &$this, 'lddfw_routes' )
+        );
+        add_submenu_page(
+            'lddfw-dashboard',
             esc_html( __( 'Reports', 'lddfw' ) ),
             esc_html( __( 'Reports', 'lddfw' ) ),
             'edit_pages',
@@ -1097,6 +1113,22 @@ class LDDFW_Admin
     {
         $reports = new LDDFW_Reports();
         echo  $reports->screen_reports() ;
+    }
+    
+    /**
+     * Admin routes screen.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_routes()
+    {
+        
+        if ( lddfw_is_free() ) {
+            $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( "View drivers' routes on a map.", "lddfw" ) ) . '
+					<hr>' . lddfw_premium_feature( '' ) . ' ' . esc_html( __( "View routes' duration and distance.", "lddfw" ) );
+            echo  lddfw_premium_feature_notice_content( $content ) ;
+        }
+    
     }
     
     public function lddfw_users_list_columns( $column )
