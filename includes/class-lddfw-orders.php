@@ -44,8 +44,8 @@ class LDDFW_Orders
             get_option( 'lddfw_out_for_delivery_status', '' ),
             get_option( 'lddfw_failed_attempt_status', '' ),
             get_option( 'lddfw_delivered_status', '' ),
-            gmdate( 'Y-m-d' ),
-            gmdate( 'Y-m-d' )
+            date_i18n( 'Y-m-d' ),
+            date_i18n( 'Y-m-d' )
         ) ) );
         // db call ok; no-cache ok.
         return $query;
@@ -77,8 +77,8 @@ class LDDFW_Orders
             get_option( 'lddfw_out_for_delivery_status', '' ),
             get_option( 'lddfw_failed_attempt_status', '' ),
             get_option( 'lddfw_delivered_status', '' ),
-            gmdate( 'Y-m-d' ),
-            gmdate( 'Y-m-d' )
+            date_i18n( 'Y-m-d' ),
+            date_i18n( 'Y-m-d' )
         ) ) );
         // db call ok; no-cache ok.
         return $query;
@@ -99,36 +99,19 @@ class LDDFW_Orders
 				left join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
 				where post_type=\'shop_order\' and ( pm.meta_value is null or pm.meta_value = \'-1\' or pm.meta_value = \'\' ) and
 				(
-					post_status in (%s,%s,%s,%s) or
+					post_status in (%s,%s,%s) or
 					( post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 				)
 				group by post_status', array(
-            get_option( 'lddfw_processing_status', '' ),
             get_option( 'lddfw_driver_assigned_status', '' ),
             get_option( 'lddfw_out_for_delivery_status', '' ),
             get_option( 'lddfw_failed_attempt_status', '' ),
             get_option( 'lddfw_delivered_status', '' ),
-            gmdate( 'Y-m-d' ),
-            gmdate( 'Y-m-d' )
+            date_i18n( 'Y-m-d' ),
+            date_i18n( 'Y-m-d' )
         ) ) );
         // db call ok; no-cache ok.
         return $query;
-    }
-    
-    /**
-     * Claim orders count query.
-     *
-     * @since 1.0.0
-     * @return array
-     */
-    public function lddfw_claim_orders_count_query()
-    {
-        global  $wpdb ;
-        return $wpdb->get_results( $wpdb->prepare( 'select count(*) as orders from ' . $wpdb->prefix . 'posts p
-				left join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
-				where post_type=\'shop_order\' and post_status in (%s) and ( pm.meta_value is null or pm.meta_value = \'-1\' or pm.meta_value = \'\')  group by post_status
-				', array( get_option( 'lddfw_processing_status', '' ) ) ) );
-        // db call ok; no-cache ok.
     }
     
     /**
@@ -221,24 +204,24 @@ class LDDFW_Orders
             $paged = $lddfw_page;
             
             if ( '' === $lddfw_dates ) {
-                $from_date = gmdate( 'Y-m-d' );
-                $to_date = gmdate( 'Y-m-d' );
+                $from_date = date_i18n( 'Y-m-d' );
+                $to_date = date_i18n( 'Y-m-d' );
             } else {
                 $lddfw_dates_array = explode( ',', $lddfw_dates );
                 
                 if ( 1 < count( $lddfw_dates_array ) ) {
                     
                     if ( $lddfw_dates_array[0] === $lddfw_dates_array[1] ) {
-                        $from_date = gmdate( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
-                        $to_date = gmdate( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
+                        $from_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
+                        $to_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
                     } else {
-                        $from_date = gmdate( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
-                        $to_date = gmdate( 'Y-m-d', strtotime( $lddfw_dates_array[1] ) );
+                        $from_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
+                        $to_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[1] ) );
                     }
                 
                 } else {
-                    $from_date = gmdate( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
-                    $to_date = gmdate( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
+                    $from_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
+                    $to_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
                 }
             
             }
@@ -310,6 +293,7 @@ class LDDFW_Orders
     public function lddfw_out_for_delivery( $driver_id )
     {
         $html = '';
+        $store = new LDDFW_Store();
         $counter = 0;
         $wc_query = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_out_for_delivery_status', '' ) );
         
@@ -364,6 +348,8 @@ class LDDFW_Orders
                 }
                 
                 $route = get_post_meta( $orderid, 'lddfw_order_route', true );
+                $seller_id = $store->lddfw_order_seller( $order );
+                $store_address = $store->lddfw_pickup_address( 'map_address', $order, $seller_id );
                 $shippingaddress = $shipping_first_name . ' ' . $shipping_last_name . '<br>';
                 if ( '' != $shipping_company ) {
                     $shippingaddress .= $shipping_company . '<br>';
@@ -384,7 +370,8 @@ class LDDFW_Orders
 					<div class="row">
 						<div class="col-12">
 							<span class="lddfw_index lddfw_counter">' . $counter . '</span>
-							<input style="display:none" orderid="' . esc_attr( $orderid ) . '" type="checkbox" value="' . esc_attr( str_replace( "'", '', $shipping_address_1 . ' ' . $shipping_city . ' ' . $shipping_country ) ) . '" class="lddfw_address_chk">';
+							<input style="display:none" orderid="' . esc_attr( $orderid ) . '" type="checkbox" value="' . esc_attr( str_replace( "'", '', $shipping_address_1 . ' ' . $shipping_city . ' ' . $shipping_country ) ) . '" class="lddfw_address_chk">
+							<input style="display:none" orderid="' . esc_attr( $orderid ) . '" type="hidden" value="' . esc_attr( str_replace( "'", '', $store_address ) ) . '" class="lddfw_origin_chk">';
                 $html .= '<a class="btn lddfw_order_view btn-secondary btn-sm" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . esc_html( __( 'Order #', 'lddfw' ) ) . $orderid . '</a>';
                 $html .= '<a class="lddfw_order_address" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . $shippingaddress . '<br> ' . $shipping_city . ' ' . $shipping_state . ' ' . $shipping_postcode . '</a>';
                 if ( '' !== $distance ) {
