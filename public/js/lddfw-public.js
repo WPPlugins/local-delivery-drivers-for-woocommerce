@@ -33,7 +33,7 @@
                     lddfw_service: 'lddfw_out_for_delivery',
                     lddfw_orders_list: lddfw_order_list,
                     lddfw_driver_id: lddfw_driver_id,
-                    lddfw_wpnonce: lddfw_nonce,
+                    lddfw_wpnonce: lddfw_nonce.nonce,
                     lddfw_data_type: 'json'
                 }
             }).done(
@@ -111,7 +111,7 @@
                         lddfw_service: 'lddfw_availability',
                         lddfw_availability: "0",
                         lddfw_driver_id: lddfw_driver_id,
-                        lddfw_wpnonce: lddfw_nonce,
+                        lddfw_wpnonce: lddfw_nonce.nonce,
                         lddfw_data_type: 'html'
                     }
                 );
@@ -127,7 +127,7 @@
                         lddfw_service: 'lddfw_availability',
                         lddfw_availability: "1",
                         lddfw_driver_id: lddfw_driver_id,
-                        lddfw_wpnonce: lddfw_nonce,
+                        lddfw_wpnonce: lddfw_nonce.nonce,
                         lddfw_data_type: 'html'
                     }
                 );
@@ -220,7 +220,7 @@
                     lddfw_order_status: jQuery("#lddfw_driver_complete_btn").attr("delivered_status"),
                     lddfw_driver_id: lddfw_driver_id,
                     lddfw_note: jQuery("#lddfw_driver_delivered_note").val(),
-                    lddfw_wpnonce: lddfw_nonce,
+                    lddfw_wpnonce: lddfw_nonce.nonce,
                     lddfw_data_type: 'html',
                     lddfw_signature: lddfw_signature,
                     lddfw_delivery_image: lddfw_delivery_image
@@ -286,7 +286,7 @@
                     lddfw_order_status: jQuery("#lddfw_driver_complete_btn").attr("failed_status"),
                     lddfw_driver_id: lddfw_driver_id,
                     lddfw_note: jQuery("#lddfw_driver_note").val(),
-                    lddfw_wpnonce: lddfw_nonce,
+                    lddfw_wpnonce: lddfw_nonce.nonce,
                     lddfw_data_type: 'html',
                     lddfw_signature: lddfw_signature,
                     lddfw_delivery_image: lddfw_delivery_image
@@ -356,7 +356,7 @@
                     lddfw_service: 'lddfw_login',
                     lddfw_login_email: jQuery("#lddfw_login_email").val(),
                     lddfw_login_password: jQuery("#lddfw_login_password").val(),
-                    lddfw_wpnonce: lddfw_nonce,
+                    lddfw_wpnonce: lddfw_nonce.nonce,
                     lddfw_data_type: 'json'
                 },
                 success: function(data) {
@@ -452,7 +452,7 @@
                     action: 'lddfw_ajax',
                     lddfw_service: 'lddfw_forgot_password',
                     lddfw_user_email: jQuery("#lddfw_user_email").val(),
-                    lddfw_wpnonce: lddfw_nonce,
+                    lddfw_wpnonce: lddfw_nonce.nonce,
                     lddfw_data_type: 'json'
 
                 },
@@ -506,7 +506,7 @@
                     lddfw_confirm_password: jQuery("#lddfw_confirm_password").val(),
                     lddfw_reset_key: jQuery("#lddfw_reset_key").val(),
                     lddfw_reset_login: jQuery("#lddfw_reset_login").val(),
-                    lddfw_wpnonce: lddfw_nonce,
+                    lddfw_wpnonce: lddfw_nonce.nonce,
                     lddfw_data_type: 'json'
                 },
 
@@ -621,7 +621,7 @@ jQuery(".lddfw_form").validate({
                         lddfw_loading_btn.hide();
                         if (lddfw_json["nonce"] != "") {
                             lddfw_form.find("#lddfw_wpnonce").val(lddfw_json["nonce"]);
-                            lddfw_nonce = lddfw_json["nonce"];
+                            lddfw_nonce = { "nonce": lddfw_json["nonce"] };
                         }
                         scrolltoelement(lddfw_alert_wrap);
                     }

@@ -16,7 +16,7 @@
  * Plugin Name:       Local Delivery Drivers for WooCommerce
  * Plugin URI:        https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/
  * Description:       Improve the way you deliver, manage drivers, assign drivers to orders, and with premium version much more, send SMS and email notifications, routes planning, navigation & more!
- * Version:           1.6.1
+ * Version:           1.6.3
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -83,7 +83,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'LDDFW_VERSION', '1.6.1' );
+    define( 'LDDFW_VERSION', '1.6.3' );
     /**
      * Define delivery driver page id.
      */
@@ -194,6 +194,21 @@ if ( !function_exists( 'lddfw_activate' ) ) {
         $result = $value;
         if ( lddfw_is_free() ) {
             $result = '<svg style="color:#ffc106" width=20 aria-hidden="true" focusable="false" data-prefix="fas" data-icon="star" class=" lddfw_premium_iconsvg-inline--fa fa-star fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"> <title>' . esc_attr( 'Premium Feature', 'lddfw' ) . '</title><path fill="currentColor" d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.3 23.2 46 46.4 33.7L288 439.6l130.7 68.7c23.2 12.2 50.9-7.4 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"></path></svg>';
+        }
+        return $result;
+    }
+    
+    /**
+     * Currency symbol
+     *
+     * @since 1.6.3
+     * @return html
+     */
+    function lddfw_currency_symbol()
+    {
+        $result = '';
+        if ( function_exists( 'get_woocommerce_currency_symbol' ) ) {
+            $result = get_woocommerce_currency_symbol();
         }
         return $result;
     }

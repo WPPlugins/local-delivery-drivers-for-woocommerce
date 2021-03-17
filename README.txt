@@ -4,8 +4,8 @@ Donate link: https://powerfulwp.com
 Tags: delivery, courier, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 5.5.3
-Stable tag: 5.5.3
+Tested up to: 5.7
+Stable tag: 5.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,6 +123,10 @@ The branding feature lets you add your logo, text, and colors to the driver’s 
 
 ## Third-party plugins support - custom fields.
 This great feature lets you add order text custom fields to the driver’s panel from third-party plugins delivery slots, etc..
+
+## Multivendor marketplace plugins support.
+The plugin support multivendor plugins like dokan, wcfm and wcmp.
+The drivers can see the vendor store info, call and navigate to their location.
 
 ## SMS & EMAILS NOTIFICATIONS.
 Delivery drivers and customers are notified by emails and SMS,
@@ -300,6 +304,11 @@ Not at all. This plugin is straightforward to use.
 * Add: Premium - Disable auto assign drivers option for shipping method.
 * Add: Premium - Bulk update status to out for delivery.
 
+= 1.6.3 =
+* Fix: Update user options for the driver role.
+* Fix: is_virtual function bug.
+* Fix: wordpress version 5.7 php notices.
+
 == Upgrade Notice ==
 
 = 1.0.1 =
@@ -412,6 +421,11 @@ Not at all. This plugin is straightforward to use.
 * Add: Premium - Vendor Pickup address, phone and navigation on the driver panel for dokan, wcfm and wcmp plugins.
 * Add: Premium - Disable auto assign drivers option for shipping method.
 * Add: Premium - Bulk update status to out for delivery.
+
+= 1.6.3 =
+* Fix: Update user options for the driver role.
+* Fix: is_virtual function bug.
+* Fix: wordpress version 5.7 php notices.
 
 
 

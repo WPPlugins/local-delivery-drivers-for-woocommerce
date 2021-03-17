@@ -230,7 +230,7 @@ echo  '<script>
 	var lddfw_driver_id = "' . esc_js( $lddfw_driver_id ) . '";
 	var lddfw_ajax_url = "' . esc_url( admin_url( 'admin-ajax.php' ) ) . '";
 	var lddfw_confirm_text = "' . esc_js( __( 'Are you sure?', 'lddfw' ) ) . '";
-	var lddfw_nonce = "' . esc_js( $lddfw_wpnonce ) . '";
+	var lddfw_nonce = {"nonce":"' . esc_js( $lddfw_wpnonce ) . '"};
 	var lddfw_hour_text = "' . esc_js( __( 'hour', 'lddfw' ) ) . '";
 	var lddfw_hours_text = "' . esc_js( __( 'hours', 'lddfw' ) ) . '";
 	var lddfw_mins_text = "' . esc_js( __( 'mins', 'lddfw' ) ) . '";

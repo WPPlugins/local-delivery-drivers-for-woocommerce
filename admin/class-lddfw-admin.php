@@ -121,7 +121,9 @@ class LDDFW_Admin
         wp_localize_script( $this->plugin_name, 'lddfw_ajax', array(
             'ajaxurl' => admin_url( 'admin-ajax.php' ),
         ) );
-        wp_localize_script( $this->plugin_name, 'lddfw_nonce', esc_js( wp_create_nonce( 'lddfw-nonce' ) ) );
+        wp_localize_script( $this->plugin_name, 'lddfw_nonce', array(
+            'nonce' => esc_js( wp_create_nonce( 'lddfw-nonce' ) ),
+        ) );
     }
     
     /**
@@ -1174,10 +1176,16 @@ class LDDFW_Admin
             }
         }
         
-        $lddfw_driver_account = ( isset( $_POST['lddfw_driver_account'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driver_account'] ) ) : '' );
-        $lddfw_driver_availability = ( isset( $_POST['lddfw_driver_availability'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driver_availability'] ) ) : '' );
-        update_user_meta( $user_id, 'lddfw_driver_account', $lddfw_driver_account );
-        update_user_meta( $user_id, 'lddfw_driver_availability', $lddfw_driver_availability );
+        $user_meta = get_userdata( $user_id );
+        $user_roles = $user_meta->roles;
+        
+        if ( in_array( 'driver', (array) $user_roles, true ) ) {
+            $lddfw_driver_account = ( isset( $_POST['lddfw_driver_account'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driver_account'] ) ) : '' );
+            $lddfw_driver_availability = ( isset( $_POST['lddfw_driver_availability'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driver_availability'] ) ) : '' );
+            update_user_meta( $user_id, 'lddfw_driver_account', $lddfw_driver_account );
+            update_user_meta( $user_id, 'lddfw_driver_availability', $lddfw_driver_availability );
+        }
+    
     }
     
     /**

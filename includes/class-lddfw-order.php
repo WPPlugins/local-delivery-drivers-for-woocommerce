@@ -39,7 +39,7 @@ class LDDFW_Order
         $discount_total = $order->get_discount_total();
         $shipping_total = $order->get_shipping_total();
         $total = $order->get_total();
-        $currency_symbol = get_woocommerce_currency_symbol();
+        $currency_symbol = lddfw_currency_symbol();
         $shipping_address_map_url = $order->get_shipping_address_map_url();
         $billing_first_name = $order->get_billing_first_name();
         $billing_last_name = $order->get_billing_last_name();
@@ -606,7 +606,7 @@ class LDDFW_Order
         $items = $order->get_items();
         $total = $order->get_total();
         $discount_total = $order->get_discount_total();
-        $currency_symbol = get_woocommerce_currency_symbol();
+        $currency_symbol = lddfw_currency_symbol();
         
         if ( !empty($items) ) {
             $product_html = '<div class="lddfw_box">
@@ -628,12 +628,20 @@ class LDDFW_Order
                     
                     if ( 0 !== $variation_id ) {
                         $product = wc_get_product( $variation_id );
-                        $product_description = $product->get_description();
-                        $product_image = $product->get_image();
+                        
+                        if ( $product !== false ) {
+                            $product_description = $product->get_description();
+                            $product_image = $product->get_image();
+                        }
+                    
                     } else {
                         $product = wc_get_product( $product_id );
-                        $product_description = $product->get_short_description();
-                        $product_image = $product->get_image();
+                        
+                        if ( $product !== false ) {
+                            $product_description = $product->get_short_description();
+                            $product_image = $product->get_image();
+                        }
+                    
                     }
                 
                 }
