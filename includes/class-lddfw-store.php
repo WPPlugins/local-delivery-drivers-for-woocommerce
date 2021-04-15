@@ -23,6 +23,21 @@
 class LDDFW_Store
 {
     /**
+     * Function that return driver seller id.
+     *
+     * @since 1.6.0
+     * @return void
+     */
+    public function lddfw_get_driver_seller( $driver_id )
+    {
+        $seller_id = '';
+        if ( has_filter( 'lddfw_get_driver_seller' ) ) {
+            $seller_id = apply_filters( 'lddfw_get_driver_seller', $driver_id );
+        }
+        return $seller_id;
+    }
+    
+    /**
      * Function that return order seller id.
      *
      * @since 1.6.0

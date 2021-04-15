@@ -484,6 +484,7 @@ class LDDFW_Admin
         //Get settings tab
         $tab = ( isset( $_GET['tab'] ) ? $_GET['tab'] : '' );
         register_setting( 'lddfw', 'lddfw_google_api_key' );
+        register_setting( 'lddfw', 'lddfw_google_api_key_server' );
         register_setting( 'lddfw', 'lddfw_dispatch_phone_number' );
         register_setting( 'lddfw', 'lddfw_status_section' );
         register_setting( 'lddfw', 'lddfw_driver_assigned_status' );
@@ -574,7 +575,8 @@ class LDDFW_Admin
                 'lddfw_status_section'
             );
         }
-    
+        
+        do_action( 'lddfw_settings' );
     }
     
     /**
@@ -741,12 +743,30 @@ class LDDFW_Admin
     public function lddfw_google_api_key()
     {
         ?>
-		<input type='text' class='regular-text' name='lddfw_google_api_key' value='<?php 
-        echo  esc_attr( get_option( 'lddfw_google_api_key', '' ) ) ;
-        ?>'>
 		<p class="description" id="lddfw-gooogle-api-key-description"><?php 
-        echo  esc_html( __( 'In order to use the Google Maps JavaScript API, you must have an API with the following authorizations ( Maps Embed API, Directions API, Distance Matrix API, Maps JavaScript API )', 'lddfw' ) ) ;
+        echo  sprintf(
+            esc_html( __( 'In order to use the Google Maps API, we need to create two keys for application restrictions purposes.%s For more information on how to create the Google API key %sclick here%s.', 'lddfw' ) ),
+            '<br>',
+            '<a href="https://powerfulwp.com/docs/local-delivery-drivers-for-woocommerce-premium/getting-started/how-to-generate-and-set-google-maps-api-keys/" target="_blank">',
+            '</a>'
+        ) ;
         ?></p>
+		<p>
+			<input type='text' class='regular-text' name='lddfw_google_api_key' value='<?php 
+        echo  esc_attr( get_option( 'lddfw_google_api_key', '' ) ) ;
+        ?>'><br>
+			<span class="description" id="lddfw-gooogle-api-key-description"><?php 
+        echo  esc_html( __( 'Key for Maps Embed API and Maps JavaScript API, Directions API. ( Application restrictions: HTTP referrers )', 'lddfw' ) ) ;
+        ?></span>
+		</p>
+		<p>
+			<input type='text' class='regular-text' name='lddfw_google_api_key_server' value='<?php 
+        echo  esc_attr( get_option( 'lddfw_google_api_key_server', '' ) ) ;
+        ?>'><br>
+			<span class="description" id="lddfw-gooogle-api-key-description"><?php 
+        echo  esc_html( __( 'Key for Maps Directions API and Distance Matrix API. ( Application restrictions: IP addresses )', 'lddfw' ) ) ;
+        ?></span>
+		</p>
 		<?php 
     }
     
@@ -942,26 +962,50 @@ class LDDFW_Admin
      */
     public function lddfw_settings()
     {
-        //Get the active tab from the $_GET param
-        $tab = ( isset( $_GET['tab'] ) ? $_GET['tab'] : '' );
+        //Default variables.
+        $settings_title = esc_html( __( 'General Settings', 'lddfw' ) );
+        //Get the current tab from the $_GET param
+        $current_tab = ( isset( $_GET['tab'] ) ? $_GET['tab'] : '' );
+        //Tabs array
+        $tabs = array( array(
+            'slug'  => '',
+            'label' => esc_html( __( 'General settings', 'lddfw' ) ),
+            'title' => esc_html( __( 'General settings', 'lddfw' ) ),
+            'url'   => '?page=lddfw-settings',
+        ) );
+        if ( has_filter( 'lddfw_settings_tabs' ) ) {
+            $tabs = apply_filters( 'lddfw_settings_tabs', $tabs );
+        }
+        foreach ( $tabs as $tab ) {
+            
+            if ( $current_tab === $tab['slug'] ) {
+                $settings_title = $tab['title'];
+                break;
+            }
+        
+        }
         ?>
 		<div class="wrap">
 		<form action='options.php' method='post'>
-			<?php 
-        $settings_title = esc_html( __( 'General Settings', 'lddfw' ) );
-        ?>
 			<h1 class="wp-heading-inline"><?php 
         echo  $settings_title ;
         ?></h1>
 			<?php 
         echo  LDDFW_Admin::lddfw_admin_plugin_bar() ;
         echo  '<hr class="wp-header-end">' ;
+        foreach ( $tabs as $tab ) {
+            
+            if ( '' === $current_tab ) {
+                settings_fields( 'lddfw' );
+                do_settings_sections( 'lddfw' );
+                break;
+            } elseif ( $current_tab === $tab['slug'] ) {
+                settings_fields( $tab['slug'] );
+                do_settings_sections( $tab['slug'] );
+                break;
+            }
         
-        if ( '' === $tab ) {
-            settings_fields( 'lddfw' );
-            do_settings_sections( 'lddfw' );
         }
-        
         submit_button();
         $this->lddfw_premium_features();
         ?>

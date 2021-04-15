@@ -309,6 +309,17 @@ Not at all. This plugin is straightforward to use.
 * Fix: is_virtual function bug.
 * Fix: wordpress version 5.7 php notices.
 
+= 1.6.4 =
+* Add: Filters and actions.
+* Add: Add-ons support.
+
+= 1.6.6 =
+* Fix: Currency Format.
+* Fix: Payment method title.
+* Add: Customer email to the customer info on the driver panel.
+* Add: 2 google API keys for application restrictions.
+
+
 == Upgrade Notice ==
 
 = 1.0.1 =
@@ -426,6 +437,14 @@ Not at all. This plugin is straightforward to use.
 * Fix: Update user options for the driver role.
 * Fix: is_virtual function bug.
 * Fix: wordpress version 5.7 php notices.
+
+= 1.6.6 =
+* Fix: Currency Format.
+* Fix: Payment method title.
+* Add: Customer email to the customer info on the driver panel.
+* Add: 2 google API keys for application restrictions.
+
+
 
 
 

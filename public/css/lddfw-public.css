@@ -456,6 +456,14 @@ a#view_assigned_orders_button {
     margin-top: 40px;
 }
 
+.customer_email {
+    color: #007bff;
+}
+
+.billing_phone {
+    margin-top: 10px;
+}
+
 #lddfw_thankyou .lddfw_btn {
     margin-top: 20px;
 }

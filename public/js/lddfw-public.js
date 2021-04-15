@@ -2,8 +2,6 @@
     "use strict";
 
     
-/* Premium Code Stripped by Freemius */
-
     jQuery(".lddfw_premium-feature button").click(function() {
         jQuery(this).parent().find(".lddfw_lightbox").show();
     });
@@ -207,8 +205,6 @@
             var lddfw_signature = '';
             var lddfw_delivery_image = '';
             
-/* Premium Code Stripped by Freemius */
-
 
             jQuery.ajax({
                 type: "POST",
@@ -229,8 +225,6 @@
                 },
                 success: function(data) {
                     
-/* Premium Code Stripped by Freemius */
-
                 },
                 error: function(request, status, error) {}
             });
@@ -273,8 +267,6 @@
             var lddfw_signature = '';
             var lddfw_delivery_image = '';
             
-/* Premium Code Stripped by Freemius */
-
 
             jQuery.ajax({
                 type: "POST",
@@ -293,8 +285,6 @@
                 },
                 success: function(data) {
                     
-/* Premium Code Stripped by Freemius */
-
                 },
                 error: function(request, status, error) {}
             });
@@ -536,8 +526,6 @@
         jQuery(this).closest(".lddfw_box").addClass("lddfw_active");
     });
     
-/* Premium Code Stripped by Freemius */
-
 
 })(jQuery);
 
@@ -551,8 +539,6 @@ function lddfw_closeNav() {
     document.getElementById("lddfw_mySidenav").style.width = "0";
 }
 
-
-/* Premium Code Stripped by Freemius */
 
 
 
@@ -650,8 +636,6 @@ jQuery("#lddfw_driver_add_signature_btn").click(function() {
 
     jQuery(".signature-wrapper").show();
     
-/* Premium Code Stripped by Freemius */
-
 });
 
 jQuery(".delivery_proof_bar a").click(function() {
@@ -664,8 +648,6 @@ jQuery(".delivery_proof_bar a").click(function() {
     $lddfw_this.parents(".lddfw_lightbox").find("." + $lddfw_screen_class).show();
 
     
-/* Premium Code Stripped by Freemius */
-
     return false;
 });
 

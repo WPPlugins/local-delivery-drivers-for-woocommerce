@@ -34,11 +34,13 @@ class LDDFW_Order
         $date_format = lddfw_date_format( 'date' );
         $time_format = lddfw_date_format( 'time' );
         $order_status = $order->get_status();
+        $email = $order->get_billing_email();
         $order_status_name = wc_get_order_status_name( $order_status );
         $date_created = $order->get_date_created()->format( $date_format );
         $discount_total = $order->get_discount_total();
         $shipping_total = $order->get_shipping_total();
         $total = $order->get_total();
+        $refund = $order->get_total_refunded();
         $currency_symbol = lddfw_currency_symbol();
         $shipping_address_map_url = $order->get_shipping_address_map_url();
         $billing_first_name = $order->get_billing_first_name();
@@ -67,7 +69,7 @@ class LDDFW_Order
             $shipping_country = WC()->countries->countries[$shipping_country];
         }
         $customer_note = $order->get_customer_note();
-        $payment_method = $order->get_payment_method();
+        $payment_method = $order->get_payment_method_title();
         
         if ( in_array( 'woocommerce-extra-checkout-fields-for-brazil', LDDFW_PLUGINS ) ) {
             // Add shipping number to address.
@@ -187,8 +189,19 @@ class LDDFW_Order
 						<p id="lddfw_order_payment_method">' . esc_html( __( 'Payment method', 'lddfw' ) ) . ': ' . $payment_method . '</p>
 					</div>';
         }
+        $formatted_total = wc_price( $total, array(
+            'currency' => $order->get_currency(),
+        ) );
+        
+        if ( '' !== $refund && '0' != strval( $refund ) ) {
+            $formatted_total = '<strike>' . $formatted_total . '</strike>';
+            $formatted_total .= ' ' . wc_price( $total - $refund, array(
+                'currency' => $order->get_currency(),
+            ) );
+        }
+        
         $html .= '<div class="col-12">
-						<p id="lddfw_order_total">' . esc_html( __( 'Total', 'lddfw' ) ) . ': ' . $currency_symbol . $total . '</p>
+						<p id="lddfw_order_total">' . esc_html( __( 'Total', 'lddfw' ) ) . ': ' . $formatted_total . '</p>
 					</div>';
         // Store phone number for the free plugin.
         if ( lddfw_is_free() ) {
@@ -228,9 +241,14 @@ class LDDFW_Order
 								<span class="lddfw_label">' . esc_html( __( 'Phone', 'lddfw' ) ) . ': ' . $billing_phone . '</span>
 							</div>';
             }
+            if ( '' !== $email ) {
+                $html .= '	<div class="col-12 mt-1">
+								<span class="lddfw_label">' . esc_html( __( 'Email', 'lddfw' ) ) . ': <a class="customer_email" href="mailto:' . esc_attr( $email ) . '?subject=' . esc_html( __( 'Order #', 'lddfw' ) ) . $lddfw_order_id . '">' . $email . '</a></span>
+							</div>';
+            }
             if ( '' !== $billing_phone ) {
                 $html .= '<div class="col-12 mt-2">
-								<a class="btn btn-secondary btn-block " href="tel:' . esc_attr( $billing_phone ) . '"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="phone" class="svg-inline--fa fa-phone fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z"></path></svg> ' . esc_html( __( 'Call Customer', 'lddfw' ) ) . '</a>
+								<a class="btn billing_phone btn-secondary btn-block " href="tel:' . esc_attr( $billing_phone ) . '"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="phone" class="svg-inline--fa fa-phone fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z"></path></svg> ' . esc_html( __( 'Call Customer', 'lddfw' ) ) . '</a>
 							</div>';
             }
             $html .= '</div>
@@ -656,14 +674,22 @@ class LDDFW_Order
                 $unit_price = $item_total / $item_quantity;
                 $product_html .= '<tr class="lddfw_items">
 				<td colspan="2">';
+                $formatted_item_subtotal = wc_price( $item_subtotal, array(
+                    'currency' => $order->get_currency(),
+                ) );
                 $product_html .= $item_name . '<br>X ' . $item_quantity . '</td>
-		<td class="lddfw_total_col">' . $currency_symbol . $item_subtotal . '</td>
+		<td class="lddfw_total_col">' . $formatted_item_subtotal . '</td>
 		</tr>';
             }
             $product_html .= '</table></div><table class="table lddfw_order_total_tbl">';
+            
             if ( '' !== $discount_total ) {
-                $product_html .= '<tr><th colspan="2">' . esc_html( __( 'Discount', 'lddfw' ) ) . '</th> <td class="lddfw_total_col">-' . $currency_symbol . $discount_total . '</td>';
+                $formatted_discount_total = wc_price( $discount_total, array(
+                    'currency' => $order->get_currency(),
+                ) );
+                $product_html .= '<tr><th colspan="2">' . esc_html( __( 'Discount', 'lddfw' ) ) . '</th> <td class="lddfw_total_col">-' . $formatted_discount_total . '</td>';
             }
+            
             foreach ( $order->get_items( 'shipping' ) as $item_id => $line_item ) {
                 // Get the data in an unprotected array.
                 $shipping_data = $line_item->get_data();
@@ -685,9 +711,12 @@ class LDDFW_Order
                     }
                 
                 }
+                $formatted_shipping_total = wc_price( $shipping_total, array(
+                    'currency' => $order->get_currency(),
+                ) );
                 $product_html .= '<tr class=\'lddfw_items\'>
 		<th colspan=\'2\'>' . esc_html( __( 'Shipping', 'lddfw' ) ) . '<br><i>' . esc_html( __( 'via', 'lddfw' ) ) . ' ' . $shipping_name . ' ' . $local_pick_up . ' ' . $shipping_meta_html . '</i></th>
-		<td class=\'lddfw_total_col\'>' . $currency_symbol . $shipping_total . '</td>
+		<td class=\'lddfw_total_col\'>' . $formatted_shipping_total . '</td>
 		</tr>';
             }
             foreach ( $order->get_items( 'fee' ) as $item_id => $line_item ) {
@@ -699,19 +728,31 @@ class LDDFW_Order
                 foreach ( $fee_meta as $meta_id => $meta_lineitem ) {
                     $feemeta_html .= '<br>' . $meta_lineitem->key . ': ' . $meta_lineitem->value;
                 }
+                $formatted_fee_total = wc_price( $fee_total, array(
+                    'currency' => $order->get_currency(),
+                ) );
                 $product_html .= '<tr class="lddfw_items">
 		<th colspan="2">' . $fee_name . $feemeta_html . '</th>
-		<td class="lddfw_total_col">' . $currency_symbol . $fee_total . '</td>
+		<td class="lddfw_total_col">' . $formatted_fee_total . '</td>
 		</tr>';
             }
             
             if ( '' !== $total ) {
-                $product_html .= '<tr> <th colspan="2">' . __( 'Total', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">' . $currency_symbol . $total . '</td>';
+                $formatted_total = wc_price( $total, array(
+                    'currency' => $order->get_currency(),
+                ) );
+                $product_html .= '<tr> <th colspan="2">' . __( 'Total', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">' . $formatted_total . '</td>';
                 $refund = $order->get_total_refunded();
                 
                 if ( '' !== $refund ) {
-                    $product_html .= '<tr style="color:#ca0303"> <th colspan="2">' . __( 'Refund', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">-' . $currency_symbol . $refund . '</td>';
-                    $product_html .= '<tr> <th colspan="2">' . __( 'Net Total', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">' . $currency_symbol . ($total - $refund) . '</td>';
+                    $formatted_refund = wc_price( $refund, array(
+                        'currency' => $order->get_currency(),
+                    ) );
+                    $formatted_net_total = wc_price( $total - $refund, array(
+                        'currency' => $order->get_currency(),
+                    ) );
+                    $product_html .= '<tr style="color:#ca0303"> <th colspan="2">' . __( 'Refund', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">-' . $formatted_refund . '</td>';
+                    $product_html .= '<tr> <th colspan="2">' . __( 'Net Total', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">' . $formatted_net_total . '</td>';
                 }
             
             }

@@ -251,7 +251,7 @@ class LDDFW_Screens
             $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( "View how much money did you make today.", "lddfw" ) );
             $html .= lddfw_premium_feature_notice( '', $content, 'lddfw_inline' );
         } else {
-            $html .= '<b>' . lddfw_premium_feature( lddfw_currency_symbol() . $commission ) . '</b>';
+            $html .= '<b>' . lddfw_premium_feature( wc_price( $commission ) ) . '</b>';
         }
         
         $html .= '</div></div>';
@@ -449,7 +449,7 @@ class LDDFW_Screens
             if ( lddfw_is_free() ) {
                 $html .= lddfw_premium_feature_notice( '', $content, 'lddfw_inline' );
             } else {
-                $html .= '<b class="lddfw_text">' . lddfw_premium_feature( $currency_symbol . $orders_price ) . '</b>';
+                $html .= '<b class="lddfw_text">' . lddfw_premium_feature( wc_price( $orders_price ) ) . '</b>';
             }
             
             $html .= '<div class="lddfw_break"></div> ' . esc_html( __( 'Orders Total', 'lddfw' ) ) . '</div></div>
@@ -458,7 +458,7 @@ class LDDFW_Screens
             if ( lddfw_is_free() ) {
                 $html .= lddfw_premium_feature_notice( '', $content, 'lddfw_inline' );
             } else {
-                $html .= '<b class="lddfw_text">' . lddfw_premium_feature( $currency_symbol . $shipping_price ) . '</b>';
+                $html .= '<b class="lddfw_text">' . lddfw_premium_feature( wc_price( $shipping_price ) ) . '</b>';
             }
             
             $html .= '<div class="lddfw_break"></div> ' . esc_html( __( 'Shipping Total', 'lddfw' ) ) . '</div></div>
@@ -467,7 +467,7 @@ class LDDFW_Screens
             if ( lddfw_is_free() ) {
                 $html .= lddfw_premium_feature_notice( '', $content, 'lddfw_inline' );
             } else {
-                $html .= '<b class="lddfw_text">' . lddfw_premium_feature( $currency_symbol . $commission ) . '</b>';
+                $html .= '<b class="lddfw_text">' . lddfw_premium_feature( wc_price( $commission ) ) . '</b>';
             }
             
             $html .= '<div class="lddfw_break"></div> ' . esc_html( __( 'Commission', 'lddfw' ) ) . '</div></div>

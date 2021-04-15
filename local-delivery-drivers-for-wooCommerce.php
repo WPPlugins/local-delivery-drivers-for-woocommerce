@@ -16,7 +16,7 @@
  * Plugin Name:       Local Delivery Drivers for WooCommerce
  * Plugin URI:        https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/
  * Description:       Improve the way you deliver, manage drivers, assign drivers to orders, and with premium version much more, send SMS and email notifications, routes planning, navigation & more!
- * Version:           1.6.3
+ * Version:           1.6.6
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -49,7 +49,7 @@ if ( !function_exists( 'lddfw_fs' ) ) {
                 'public_key'      => 'pk_5ae065da4addc985fe67f63c46a51',
                 'is_premium'      => false,
                 'premium_suffix'  => 'Premium',
-                'has_addons'      => false,
+                'has_addons'      => true,
                 'has_paid_plans'  => true,
                 'trial'           => array(
                 'days'               => 14,
@@ -83,7 +83,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'LDDFW_VERSION', '1.6.3' );
+    define( 'LDDFW_VERSION', '1.6.6' );
     /**
      * Define delivery driver page id.
      */

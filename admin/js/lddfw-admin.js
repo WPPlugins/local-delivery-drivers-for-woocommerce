@@ -24,8 +24,6 @@ jQuery(document).ready(
 
 
         
-/* Premium Code Stripped by Freemius */
-
 
         function checkbox_toggle(element) {
             if (!element.is(':checked')) {
@@ -72,11 +70,7 @@ jQuery(document).ready(
         );
 
         
-/* Premium Code Stripped by Freemius */
-
 
     }
 );
 
-
-/* Premium Code Stripped by Freemius */
