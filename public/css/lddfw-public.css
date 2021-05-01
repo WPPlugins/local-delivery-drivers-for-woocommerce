@@ -79,6 +79,10 @@ body {
     height: 20px;
 }
 
+#lddfw_plain_route_note_alert {
+    padding-right: 24px;
+}
+
 .lddfw_handle_column {
     position: absolute;
     top: 0px;
@@ -87,7 +91,6 @@ body {
     margin-top: 0px;
     z-index: 0;
     height: 100%;
-    background: #f7f7f7;
     border-radius: .25rem;
     padding: 5px;
     padding-top: 15px;
@@ -1418,6 +1421,56 @@ svg.fa-camera {
 .lddfw_box.availability {
     padding-top: 6px;
     padding-bottom: 6px;
+}
+
+.lddfw_submenu {
+    display: none;
+}
+
+.lddfw_submenu.active {
+    display: block;
+}
+
+.lddfw_submenu a {
+    white-space: normal;
+}
+
+.lddfw_submenu svg {
+    margin-right: 5px;
+}
+
+.submenu-item.active .fa-chevron-up,
+.submenu-item .fa-chevron-down {
+    display: inline-block;
+}
+
+.submenu-item.active .fa-chevron-down,
+.submenu-item .fa-chevron-up {
+    display: none;
+}
+
+#lddfw_mySidenav .submenu-item svg.fa-chevron-down,
+#lddfw_mySidenav .submenu-item svg.fa-chevron-up {
+    margin-left: 7px;
+    margin-top: 4px;
+}
+
+#lddfw_mySidenav .submenu-item svg.fa-chevron-down {
+    margin-left: 3px;
+}
+
+.item-variation p {
+    display: inline-block;
+}
+
+.item-variation {
+    display: block;
+    margin-left: 60px;
+}
+
+.route_title span {
+    font-size: 14px;
+    font-weight: bold;
 }
 
 @media screen and (max-width: 320px) {

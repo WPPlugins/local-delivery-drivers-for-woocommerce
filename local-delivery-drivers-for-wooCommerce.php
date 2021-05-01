@@ -16,7 +16,7 @@
  * Plugin Name:       Local Delivery Drivers for WooCommerce
  * Plugin URI:        https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/
  * Description:       Improve the way you deliver, manage drivers, assign drivers to orders, and with premium version much more, send SMS and email notifications, routes planning, navigation & more!
- * Version:           1.6.6
+ * Version:           1.7.0
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -83,7 +83,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'LDDFW_VERSION', '1.6.6' );
+    define( 'LDDFW_VERSION', '1.7.0' );
     /**
      * Define delivery driver page id.
      */
@@ -214,6 +214,23 @@ if ( !function_exists( 'lddfw_activate' ) ) {
     }
     
     /**
+     * Prices
+     *
+     * @since 1.6.7
+     * @return html
+     */
+    function lddfw_price( $permission, $price )
+    {
+        
+        if ( true === $permission ) {
+            return $price;
+        } else {
+            return '';
+        }
+    
+    }
+    
+    /**
      * The code that runs during plugin deactivation.
      * This action is documented in includes/class-lddfw-deactivator.php
      */
@@ -308,6 +325,112 @@ if ( !function_exists( 'lddfw_activate' ) ) {
             }
         
         }
+    }
+    
+    /**
+     * Format address.
+     *
+     * @since 1.0.0
+     * @param string $format address format.
+     * @param array $array address array.
+     * @return string
+     */
+    function lddfw_format_address( $format, $array )
+    {
+        $address_1 = $array["street_1"];
+        $address_2 = $array["street_2"];
+        $city = $array["city"];
+        $postcode = $array["zip"];
+        $country = $array["country"];
+        $state = $array["state"];
+        
+        if ( 'map_address' === $format ) {
+            // Show state only for USA
+            if ( 'US' !== $array["country"] && 'United States (US)' !== $array["country"] ) {
+                $state = '';
+            }
+            $address = $address_1 . ', ';
+            /*
+            	if ( ! empty( $address_2 ) ) {
+            		$address .= ', ' . $address_2 . ', ';
+            	}
+            */
+            $address .= $city;
+            if ( !empty($state) || !empty($postcode) ) {
+                $address .= ', ';
+            }
+            if ( !empty($state) ) {
+                $address .= $state . ' ';
+            }
+            if ( !empty($postcode) ) {
+                $address .= $postcode . ' ';
+            }
+            if ( !empty($country) ) {
+                $address .= ' ' . $country;
+            }
+            $address = str_replace( '  ', ' ', trim( $address ) );
+            $address = str_replace( ' ', '+', $address );
+            return $address;
+        }
+        
+        
+        if ( 'address_line' === $format ) {
+            // Show state only for USA
+            if ( 'US' !== $array["country"] && 'United States (US)' !== $array["country"] ) {
+                $state = '';
+            }
+            $address = $address_1 . ', ';
+            $address .= $city;
+            if ( !empty($state) || !empty($postcode) ) {
+                $address .= ', ';
+            }
+            if ( !empty($state) ) {
+                $address .= $state . ' ';
+            }
+            if ( !empty($postcode) ) {
+                $address .= $postcode . ' ';
+            }
+            if ( !empty($country) ) {
+                $address .= ' ' . $country;
+            }
+            $address = str_replace( '  ', ' ', trim( $address ) );
+            return $address;
+        }
+        
+        
+        if ( 'address' === $format ) {
+            // Format address.
+            $address = '';
+            
+            if ( !empty($array["first_name"]) ) {
+                $first_name = $array["first_name"];
+                $last_name = $array["last_name"];
+                $address = $first_name . ' ' . $last_name . '<br>';
+            }
+            
+            if ( !empty($array["company"]) ) {
+                $address .= $array["company"] . '<br>';
+            }
+            $address .= $address_1;
+            if ( !empty($address_2) ) {
+                $address .= ', ' . $address_2 . ' ';
+            }
+            $address .= '<br>' . $city;
+            if ( !empty($state) || !empty($postcode) ) {
+                $address .= ', ';
+            }
+            if ( !empty($state) ) {
+                $address .= $state . ' ';
+            }
+            if ( !empty($postcode) ) {
+                $address .= $postcode . ' ';
+            }
+            if ( !empty($country) ) {
+                $address .= '<br>' . $country;
+            }
+            return $address;
+        }
+    
     }
     
     /**

@@ -319,6 +319,17 @@ Not at all. This plugin is straightforward to use.
 * Add: Customer email to the customer info on the driver panel.
 * Add: 2 google API keys for application restrictions.
 
+= 1.7.0 =
+* Fix: Route address.
+* Dev: The function lddfw_format_address has been modified and removed from the store class.
+* Add: Add Weight on the driver order page.
+* Add: Add Product metadata on the order page.
+* Add: Premium - Driver can change origin and destination on route.
+* Tweak: Premium - New custom pages on the driver panel.  
+* Tweak: Premium - New Commission - distance-based pricing.
+* Tweak: Premium - Enable auto-assigns and claim orders options for orders that contain virtual items.
+* Tweak: Premium - New Settings: Driver permission, show and hide prices, order products, commission on the driver panel.
+
 
 == Upgrade Notice ==
 
@@ -441,9 +452,19 @@ Not at all. This plugin is straightforward to use.
 = 1.6.6 =
 * Fix: Currency Format.
 * Fix: Payment method title.
-* Add: Customer email to the customer info on the driver panel.
+* Add: Customer email on the driver panel at the customer info.
 * Add: 2 google API keys for application restrictions.
 
+= 1.7.0 =
+* Fix: Route address.
+* Dev: The function lddfw_format_address has been modified and removed from the store class.
+* Add: Add Weight on the driver order page.
+* Add: Add Product metadata on the order page.
+* Add: Premium - Driver can change origin and destination on route.
+* Tweak: Premium - New custom pages on the driver panel.  
+* Tweak: Premium - New Commission - distance-based pricing.
+* Tweak: Premium - Enable auto-assigns and claim orders options for orders that contain virtual items.
+* Tweak: Premium - New Settings: Driver permission, show and hide prices, order products, commission on the driver panel.
 
 
 

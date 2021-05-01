@@ -126,7 +126,7 @@ class LDDFW_Driver
         $html = '<form service="lddfw_edit_driver" class="lddfw_form" id="driver_form" ><div class="container">
 			<div class="row">
 				<div class="col-12">';
-        $driver_id = $user_meta->id;
+        $driver_id = $user_meta->ID;
         $html .= '
 									<input type="hidden" name="lddfw_driverid" value="' . $driver_id . '">
 									<input type="hidden" name="lddfw_wpnonce" id="lddfw_wpnonce" value="' . $lddfw_wpnonce . '">

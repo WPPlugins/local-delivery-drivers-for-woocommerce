@@ -656,3 +656,4 @@ jQuery("img.lazyload").each(function() {
     var $lddfw_src = jQuery(this).attr("data-src");
     jQuery(this).attr("src", $lddfw_src);
 });
+

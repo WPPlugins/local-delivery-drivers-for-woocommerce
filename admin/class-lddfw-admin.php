@@ -609,6 +609,7 @@ class LDDFW_Admin
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Customer gets Driver Details and Phone Number.', 'lddfw' ) . '
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Admin drivers routes map.', 'lddfw' ) . '
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Multivendor Marketplace Support (DOKAN, WCFM, WCMP)', 'lddfw' ) . '
+			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Allow the driver to see features on the drivers panel.', 'lddfw' ) . '
 			<hr>' ;
         }
     }
@@ -973,9 +974,6 @@ class LDDFW_Admin
             'title' => esc_html( __( 'General settings', 'lddfw' ) ),
             'url'   => '?page=lddfw-settings',
         ) );
-        if ( has_filter( 'lddfw_settings_tabs' ) ) {
-            $tabs = apply_filters( 'lddfw_settings_tabs', $tabs );
-        }
         foreach ( $tabs as $tab ) {
             
             if ( $current_tab === $tab['slug'] ) {
@@ -1434,7 +1432,7 @@ class LDDFW_Admin
     }
     
     /**
-     * Exclude_custom_fields
+     * Exclude custom fields
      *
      * @since 1.3.0
      */

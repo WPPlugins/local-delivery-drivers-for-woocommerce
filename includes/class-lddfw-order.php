@@ -31,6 +31,8 @@ class LDDFW_Order
     public function lddfw_order_page( $order, $driver_id )
     {
         global  $lddfw_order_id ;
+        $driver_prices_permission = get_option( 'lddfw_driver_prices_permission', false );
+        $driver_prices_permission = ( false === $driver_prices_permission || '1' === $driver_prices_permission ? true : false );
         $date_format = lddfw_date_format( 'date' );
         $time_format = lddfw_date_format( 'time' );
         $order_status = $order->get_status();
@@ -41,7 +43,6 @@ class LDDFW_Order
         $shipping_total = $order->get_shipping_total();
         $total = $order->get_total();
         $refund = $order->get_total_refunded();
-        $currency_symbol = lddfw_currency_symbol();
         $shipping_address_map_url = $order->get_shipping_address_map_url();
         $billing_first_name = $order->get_billing_first_name();
         $billing_last_name = $order->get_billing_last_name();
@@ -89,7 +90,10 @@ class LDDFW_Order
         if ( '' !== $billing_address_2 ) {
             $billing_address .= ', ' . $billing_address_2 . ' ';
         }
-        $billing_address .= '<br>' . $billing_city . ' ';
+        $billing_address .= '<br>' . $billing_city;
+        if ( '' !== $billing_state || '' !== $billing_postcode ) {
+            $billing_address .= ', ';
+        }
         if ( '' !== $billing_state ) {
             $billing_address .= $billing_state . ' ';
         }
@@ -110,7 +114,10 @@ class LDDFW_Order
             if ( '' !== $shipping_address_2 ) {
                 $shipping_address .= ',' . $shipping_address_2 . ' ';
             }
-            $shipping_address .= '<br>' . $shipping_city . ' ';
+            $shipping_address .= '<br>' . $shipping_city;
+            if ( '' !== $shipping_state || '' !== $shipping_postcode ) {
+                $shipping_address .= ', ';
+            }
             if ( '' !== $shipping_state ) {
                 $shipping_address .= $shipping_state . ' ';
             }
@@ -132,16 +139,16 @@ class LDDFW_Order
         $shipping_direction_address = str_replace( '  ', ' ', $shipping_direction_address );
         $shipping_direction_address = str_replace( ' ', '+', $shipping_direction_address );
         $store = new LDDFW_Store();
-        $origin = get_post_meta( $lddfw_order_id, 'lddfw_order_origin', true );
         $failed_date = get_post_meta( $lddfw_order_id, 'lddfw_failed_attempt_date', true );
         $delivered_date = get_post_meta( $lddfw_order_id, 'lddfw_delivered_date', true );
-        $html = '<div class="lddfw_page_content">';
         $lddfw_google_api_key = get_option( 'lddfw_google_api_key', '' );
         $seller_id = $store->lddfw_order_seller( $order );
         $store_phone = $store->lddfw_store_phone( $order, $seller_id );
+        $origin = get_post_meta( $lddfw_order_id, 'lddfw_order_origin', true );
         if ( '' === $origin ) {
             $origin = $store->lddfw_pickup_address( 'map_address', $order, $seller_id );
         }
+        $html = '<div class="lddfw_page_content">';
         // Map.
         if ( '' !== $lddfw_google_api_key ) {
             $html .= '
@@ -189,20 +196,22 @@ class LDDFW_Order
 						<p id="lddfw_order_payment_method">' . esc_html( __( 'Payment method', 'lddfw' ) ) . ': ' . $payment_method . '</p>
 					</div>';
         }
-        $formatted_total = wc_price( $total, array(
+        $formatted_total = lddfw_price( $driver_prices_permission, wc_price( $total, array(
             'currency' => $order->get_currency(),
-        ) );
+        ) ) );
         
         if ( '' !== $refund && '0' != strval( $refund ) ) {
             $formatted_total = '<strike>' . $formatted_total . '</strike>';
-            $formatted_total .= ' ' . wc_price( $total - $refund, array(
+            $formatted_total .= ' ' . lddfw_price( $driver_prices_permission, wc_price( $total - $refund, array(
                 'currency' => $order->get_currency(),
-            ) );
+            ) ) );
         }
         
-        $html .= '<div class="col-12">
+        if ( true === $driver_prices_permission ) {
+            $html .= '<div class="col-12">
 						<p id="lddfw_order_total">' . esc_html( __( 'Total', 'lddfw' ) ) . ': ' . $formatted_total . '</p>
 					</div>';
+        }
         // Store phone number for the free plugin.
         if ( lddfw_is_free() ) {
             if ( '' !== $store_phone ) {
@@ -621,72 +630,121 @@ class LDDFW_Order
      */
     private function lddfw_order_items( $order )
     {
+        $driver_prices_permission = get_option( 'lddfw_driver_prices_permission', false );
+        $driver_prices_permission = ( false === $driver_prices_permission || '1' === $driver_prices_permission ? true : false );
+        $driver_products_permission = get_option( 'lddfw_driver_products_permission', false );
+        $driver_products_permission = ( false === $driver_products_permission || '1' === $driver_products_permission ? true : false );
         $items = $order->get_items();
         $total = $order->get_total();
         $discount_total = $order->get_discount_total();
-        $currency_symbol = lddfw_currency_symbol();
+        $product_html = '';
+        $weight = 0;
         
         if ( !empty($items) ) {
-            $product_html = '<div class="lddfw_box">
-	<h3 class="lddfw_title"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="shopping-cart" class="svg-inline--fa fa-shopping-cart fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M528.12 301.319l47.273-208C578.806 78.301 567.391 64 551.99 64H159.208l-9.166-44.81C147.758 8.021 137.93 0 126.529 0H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24h69.883l70.248 343.435C147.325 417.1 136 435.222 136 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-15.674-6.447-29.835-16.824-40h209.647C430.447 426.165 424 440.326 424 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-22.172-12.888-41.332-31.579-50.405l5.517-24.276c3.413-15.018-8.002-29.319-23.403-29.319H218.117l-6.545-32h293.145c11.206 0 20.92-7.754 23.403-18.681z"></path></svg> ' . esc_html( __( 'Products', 'lddfw' ) ) . '</h3>
-	<table class="table lddfw_order_products_tbl" >
-	<tbody>
-	<tr>
-	<th align="center" >' . esc_html( __( 'Item', 'lddfw' ) ) . '</th>
-	<td></td>
-	<th align="center" class="lddfw_total_col" >' . esc_html( __( 'Total', 'lddfw' ) ) . '</th>
-	</tr>';
-            foreach ( $items as $item_id => $item_data ) {
-                $product_id = $item_data['product_id'];
-                $variation_id = $item_data['variation_id'];
-                $product_description = '';
-                $product = false;
-                $product_image = '';
-                if ( null !== $product_id && 0 !== $product_id ) {
-                    
-                    if ( 0 !== $variation_id ) {
-                        $product = wc_get_product( $variation_id );
+            
+            if ( true === $driver_products_permission ) {
+                $product_html .= '<div class="lddfw_box">
+			<h3 class="lddfw_title"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="shopping-cart" class="svg-inline--fa fa-shopping-cart fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M528.12 301.319l47.273-208C578.806 78.301 567.391 64 551.99 64H159.208l-9.166-44.81C147.758 8.021 137.93 0 126.529 0H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24h69.883l70.248 343.435C147.325 417.1 136 435.222 136 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-15.674-6.447-29.835-16.824-40h209.647C430.447 426.165 424 440.326 424 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-22.172-12.888-41.332-31.579-50.405l5.517-24.276c3.413-15.018-8.002-29.319-23.403-29.319H218.117l-6.545-32h293.145c11.206 0 20.92-7.754 23.403-18.681z"></path></svg> ' . esc_html( __( 'Products', 'lddfw' ) ) . '</h3>
+			<table class="table lddfw_order_products_tbl" >
+			<tbody>
+			<tr>
+				<th align="center" >' . esc_html( __( 'Item', 'lddfw' ) ) . '</th>
+				<td></td>
+				<th align="center" class="lddfw_total_col" >';
+                if ( true === $driver_prices_permission ) {
+                    $product_html .= esc_html( __( 'Total', 'lddfw' ) );
+                }
+                $product_html .= '</th>
+			</tr>';
+                $hidden_order_itemmeta = apply_filters( 'woocommerce_hidden_order_itemmeta', array(
+                    '_qty',
+                    '_tax_class',
+                    '_product_id',
+                    '_variation_id',
+                    '_line_subtotal',
+                    '_line_subtotal_tax',
+                    '_line_total',
+                    '_line_tax',
+                    'method_id',
+                    'cost',
+                    '_reduced_stock'
+                ) );
+                foreach ( $items as $item_id => $item_data ) {
+                    $product_id = $item_data['product_id'];
+                    $variation_id = $item_data['variation_id'];
+                    $product_description = '';
+                    $product = false;
+                    $product_image = '';
+                    if ( null !== $product_id && 0 !== $product_id ) {
                         
-                        if ( $product !== false ) {
-                            $product_description = $product->get_description();
-                            $product_image = $product->get_image();
-                        }
-                    
-                    } else {
-                        $product = wc_get_product( $product_id );
+                        if ( 0 !== $variation_id ) {
+                            $product = wc_get_product( $variation_id );
+                            
+                            if ( $product !== false ) {
+                                $product_description = $product->get_description();
+                                $product_image = $product->get_image();
+                            }
                         
-                        if ( $product !== false ) {
-                            $product_description = $product->get_short_description();
-                            $product_image = $product->get_image();
+                        } else {
+                            $product = wc_get_product( $product_id );
+                            
+                            if ( $product !== false ) {
+                                $product_description = $product->get_short_description();
+                                $product_image = $product->get_image();
+                            }
+                        
                         }
                     
                     }
-                
-                }
-                $item_name = $item_data['name'];
-                $item_quantity = wc_get_order_item_meta( $item_id, '_qty', true );
-                $item_total = wc_get_order_item_meta( $item_id, '_line_total', true );
-                $item_subtotal = wc_get_order_item_meta( $item_id, '_line_subtotal', true );
-                $discount = '';
-                if ( $item_subtotal > $item_total ) {
-                    $discount = '<br>' . ($item_subtotal - $item_total) . ' discount';
-                }
-                $unit_price = $item_total / $item_quantity;
-                $product_html .= '<tr class="lddfw_items">
+                    $item_name = $item_data['name'];
+                    $item_quantity = wc_get_order_item_meta( $item_id, '_qty', true );
+                    $item_total = wc_get_order_item_meta( $item_id, '_line_total', true );
+                    $item_subtotal = wc_get_order_item_meta( $item_id, '_line_subtotal', true );
+                    if ( !$product->is_virtual() ) {
+                        if ( is_numeric( $product->get_weight() ) && is_numeric( $item_quantity ) ) {
+                            $weight += $product->get_weight() * $item_quantity;
+                        }
+                    }
+                    $discount = '';
+                    if ( $item_subtotal > $item_total ) {
+                        $discount = '<br>' . ($item_subtotal - $item_total) . ' discount';
+                    }
+                    $unit_price = $item_total / $item_quantity;
+                    $product_html .= '<tr class="lddfw_items">
 				<td colspan="2">';
-                $formatted_item_subtotal = wc_price( $item_subtotal, array(
-                    'currency' => $order->get_currency(),
-                ) );
-                $product_html .= $item_name . '<br>X ' . $item_quantity . '</td>
+                    $formatted_item_subtotal = lddfw_price( $driver_prices_permission, wc_price( $item_subtotal, array(
+                        'currency' => $order->get_currency(),
+                    ) ) );
+                    $product_html .= $item_name . '<br>X ' . $item_quantity;
+                    //Add Meta Date to product.
+                    
+                    if ( $meta_data = $item_data->get_formatted_meta_data( '' ) ) {
+                        $product_html .= '<div class="item-variation">';
+                        foreach ( $meta_data as $meta_id => $meta ) {
+                            if ( in_array( $meta->key, $hidden_order_itemmeta, true ) ) {
+                                continue;
+                            }
+                            $product_html .= wp_kses_post( $meta->display_key ) . ': ' . wp_kses_post( force_balance_tags( $meta->display_value ) ) . '<br>';
+                        }
+                        $product_html .= '</div>';
+                    }
+                    
+                    $product_html .= '</td>
 		<td class="lddfw_total_col">' . $formatted_item_subtotal . '</td>
 		</tr>';
+                }
+                $product_html .= '</table></div>';
             }
-            $product_html .= '</table></div><table class="table lddfw_order_total_tbl">';
             
-            if ( '' !== $discount_total ) {
-                $formatted_discount_total = wc_price( $discount_total, array(
+            $product_html .= '<table class="table lddfw_order_total_tbl">';
+            if ( $weight > 0 ) {
+                $product_html .= '<tr><th colspan="2">' . esc_html( __( 'Weight', 'lddfw' ) ) . '</th> <td class="lddfw_total_col">' . $weight . esc_attr( get_option( 'woocommerce_weight_unit' ) ) . '</td>';
+            }
+            
+            if ( '' !== $discount_total && true === $driver_prices_permission ) {
+                $formatted_discount_total = lddfw_price( $driver_prices_permission, wc_price( $discount_total, array(
                     'currency' => $order->get_currency(),
-                ) );
+                ) ) );
                 $product_html .= '<tr><th colspan="2">' . esc_html( __( 'Discount', 'lddfw' ) ) . '</th> <td class="lddfw_total_col">-' . $formatted_discount_total . '</td>';
             }
             
@@ -711,9 +769,9 @@ class LDDFW_Order
                     }
                 
                 }
-                $formatted_shipping_total = wc_price( $shipping_total, array(
+                $formatted_shipping_total = lddfw_price( $driver_prices_permission, wc_price( $shipping_total, array(
                     'currency' => $order->get_currency(),
-                ) );
+                ) ) );
                 $product_html .= '<tr class=\'lddfw_items\'>
 		<th colspan=\'2\'>' . esc_html( __( 'Shipping', 'lddfw' ) ) . '<br><i>' . esc_html( __( 'via', 'lddfw' ) ) . ' ' . $shipping_name . ' ' . $local_pick_up . ' ' . $shipping_meta_html . '</i></th>
 		<td class=\'lddfw_total_col\'>' . $formatted_shipping_total . '</td>
@@ -728,29 +786,29 @@ class LDDFW_Order
                 foreach ( $fee_meta as $meta_id => $meta_lineitem ) {
                     $feemeta_html .= '<br>' . $meta_lineitem->key . ': ' . $meta_lineitem->value;
                 }
-                $formatted_fee_total = wc_price( $fee_total, array(
+                $formatted_fee_total = lddfw_price( $driver_prices_permission, wc_price( $fee_total, array(
                     'currency' => $order->get_currency(),
-                ) );
+                ) ) );
                 $product_html .= '<tr class="lddfw_items">
 		<th colspan="2">' . $fee_name . $feemeta_html . '</th>
 		<td class="lddfw_total_col">' . $formatted_fee_total . '</td>
 		</tr>';
             }
             
-            if ( '' !== $total ) {
-                $formatted_total = wc_price( $total, array(
+            if ( '' !== $total && true === $driver_prices_permission ) {
+                $formatted_total = lddfw_price( $driver_prices_permission, wc_price( $total, array(
                     'currency' => $order->get_currency(),
-                ) );
+                ) ) );
                 $product_html .= '<tr> <th colspan="2">' . __( 'Total', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">' . $formatted_total . '</td>';
                 $refund = $order->get_total_refunded();
                 
                 if ( '' !== $refund ) {
-                    $formatted_refund = wc_price( $refund, array(
+                    $formatted_refund = lddfw_price( $driver_prices_permission, wc_price( $refund, array(
                         'currency' => $order->get_currency(),
-                    ) );
-                    $formatted_net_total = wc_price( $total - $refund, array(
+                    ) ) );
+                    $formatted_net_total = lddfw_price( $driver_prices_permission, wc_price( $total - $refund, array(
                         'currency' => $order->get_currency(),
-                    ) );
+                    ) ) );
                     $product_html .= '<tr style="color:#ca0303"> <th colspan="2">' . __( 'Refund', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">-' . $formatted_refund . '</td>';
                     $product_html .= '<tr> <th colspan="2">' . __( 'Net Total', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">' . $formatted_net_total . '</td>';
                 }

@@ -31,9 +31,6 @@ class LDDFW_Store
     public function lddfw_get_driver_seller( $driver_id )
     {
         $seller_id = '';
-        if ( has_filter( 'lddfw_get_driver_seller' ) ) {
-            $seller_id = apply_filters( 'lddfw_get_driver_seller', $driver_id );
-        }
         return $seller_id;
     }
     
@@ -75,51 +72,6 @@ class LDDFW_Store
     }
     
     /**
-     * Format address.
-     *
-     * @since 1.0.0
-     * @param string $format address format.
-     * @param array $array address array.
-     * @return string
-     */
-    public function lddfw_format_address( $format, $array )
-    {
-        $store_address = $array["street_1"];
-        $store_address_2 = $array["street_2"];
-        $store_city = $array["city"];
-        $store_postcode = $array["zip"];
-        $store_country = $array["country"];
-        $store_state = $array["state"];
-        
-        if ( 'map_address' === $format ) {
-            $store_address = $store_address . ' ' . $store_address_2 . ' ' . $store_city . ' ' . $store_state . ' ' . $store_postcode . ' ' . $store_country;
-            $store_address = str_replace( '  ', ' ', $store_address );
-            $store_address = str_replace( ' ', '+', $store_address );
-            return $store_address;
-        }
-        
-        
-        if ( 'address' === $format ) {
-            // Format address.
-            if ( '' !== $store_address_2 ) {
-                $store_address .= ',' . $store_address_2 . ' ';
-            }
-            $store_address .= '<br>' . $store_city . ' ';
-            if ( '' !== $store_state ) {
-                $store_address .= $store_state . ' ';
-            }
-            if ( '' !== $store_postcode ) {
-                $store_address .= $store_postcode . ' ';
-            }
-            if ( '' !== $store_country ) {
-                $store_address .= '<br>' . $store_country;
-            }
-            return $store_address;
-        }
-    
-    }
-    
-    /**
      * Store address.
      *
      * @since 1.0.0
@@ -155,7 +107,7 @@ class LDDFW_Store
             "country"  => $store_country,
             "state"    => $store_state,
         ];
-        return $this->lddfw_format_address( $format, $array );
+        return lddfw_format_address( $format, $array );
     }
 
 }
