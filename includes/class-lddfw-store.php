@@ -25,8 +25,9 @@ class LDDFW_Store
     /**
      * Function that return driver seller id.
      *
+     * @param int $driver_id driver user id.
      * @since 1.6.0
-     * @return void
+     * @return string
      */
     public function lddfw_get_driver_seller( $driver_id )
     {
@@ -38,11 +39,13 @@ class LDDFW_Store
      * Function that return order seller id.
      *
      * @since 1.6.0
-     * @return void
+     * @param object $order order.
+     * @return string
      */
     public function lddfw_order_seller( $order )
     {
-        return '';
+        $result = '';
+        return $result;
     }
     
     /**
@@ -50,7 +53,9 @@ class LDDFW_Store
      *
      * @since 1.0.0
      * @param string $format address format.
-     * @return html
+     * @param object $order order object.
+     * @param int    $seller_id seller id.
+     * @return string
      */
     public function lddfw_pickup_address( $format, $order, $seller_id )
     {
@@ -63,6 +68,7 @@ class LDDFW_Store
      *
      * @since 1.6.0
      * @param object $order order object.
+     * @param int    $seller_id seller id.
      * @return string
      */
     public function lddfw_store_phone( $order, $seller_id )
@@ -99,14 +105,14 @@ class LDDFW_Store
         if ( '' !== $store_country ) {
             $store_country = WC()->countries->countries[$store_country];
         }
-        $array = [
-            "street_1" => $store_address,
-            "street_2" => $store_address_2,
-            "city"     => $store_city,
-            "zip"      => $store_postcode,
-            "country"  => $store_country,
-            "state"    => $store_state,
-        ];
+        $array = array(
+            'street_1' => $store_address,
+            'street_2' => $store_address_2,
+            'city'     => $store_city,
+            'zip'      => $store_postcode,
+            'country'  => $store_country,
+            'state'    => $store_state,
+        );
         return lddfw_format_address( $format, $array );
     }
 

@@ -27,6 +27,13 @@
  * @author     powerfulwp <cs@powerfulwp.com>
  */
 if ( !class_exists( 'LDDFW' ) ) {
+    /**
+     * Plugin Main Class.
+     *
+     * @package    LDDFW
+     * @subpackage LDDFW/includes
+     * @author     powerfulwp <cs@powerfulwp.com>
+     */
     class LDDFW
     {
         /**

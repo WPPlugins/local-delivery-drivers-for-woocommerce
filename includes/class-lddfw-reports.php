@@ -20,6 +20,15 @@
  */
 class LDDFW_Reports
 {
+    /**
+     * Drivers status orders.
+     *
+     * @param int    $driver_id driver user id.
+     * @param string $status status.
+     * @param array  $array array.
+     * @since 1.1.0
+     * @return html
+     */
     public function driver_status_orders( $driver_id, $status, $array )
     {
         $orders = 0;
@@ -49,7 +58,6 @@ class LDDFW_Reports
      * Drivers orders dashboard report.
      *
      * @since 1.1.0
-     * @return html
      */
     public function claim_orders_dashboard_report()
     {
@@ -108,7 +116,6 @@ class LDDFW_Reports
      * Drivers orders dashboard report.
      *
      * @since 1.1.0
-     * @return html
      */
     public function drivers_orders_dashboard_report()
     {
@@ -151,7 +158,7 @@ class LDDFW_Reports
                 $driver_id = $row->driver_id;
                 
                 if ( $last_driver !== $driver_id ) {
-                    $driver_counter += 1;
+                    ++$driver_counter;
                     $out_for_delivery_orders = '';
                     $driver_assigned_orders = '';
                     $failed_attempt_orders = '';
@@ -190,8 +197,11 @@ class LDDFW_Reports
     }
     
     /**
-     * drivers refund query.
+     * Drivers refund query.
      *
+     * @param date $fromdate fromdate.
+     * @param date $todate todate.
+     * @param int  $driver_id driver user id.
      * @since 1.1.2
      * @return html
      */
@@ -218,8 +228,11 @@ class LDDFW_Reports
     }
     
     /**
-     * drivers commissions query.
+     * Drivers commissions query.
      *
+     * @param date $fromdate fromdate.
+     * @param date $todate todate.
+     * @param int  $driver_id driver user id.
      * @since 1.1.2
      * @return html
      */
@@ -253,7 +266,6 @@ class LDDFW_Reports
      * Drivers commissions report.
      *
      * @since 1.1.0
-     * @return html
      */
     public function drivers_commissions_report()
     {
@@ -318,8 +330,8 @@ class LDDFW_Reports
                 
                 if ( $last_driver !== $driver_id ) {
                     $driver = get_userdata( $driver_id );
-                    $driver_name = $driver->display_name;
-                    $driver_counter += 1;
+                    $driver_name = ( !empty($driver) ? $driver->display_name : '' );
+                    ++$driver_counter;
                     $last_driver = $driver_id;
                     echo  '
 				<tr>
@@ -351,7 +363,6 @@ class LDDFW_Reports
      * Admin dashboard screen.
      *
      * @since 1.1.0
-     * @return html
      */
     public function screen_dashboard()
     {
@@ -370,7 +381,6 @@ class LDDFW_Reports
      * Admin report screen.
      *
      * @since 1.1.0
-     * @return html
      */
     public function screen_reports()
     {
@@ -387,7 +397,6 @@ class LDDFW_Reports
      * Drivers dashboard report.
      *
      * @since 1.1.0
-     * @return html
      */
     public function drivers_dashboard_report()
     {
@@ -425,7 +434,7 @@ class LDDFW_Reports
                  */
                 $driver_id = $driver->ID;
                 $lddfw_driver_account = get_user_meta( $driver_id, 'lddfw_driver_account', true );
-                // Activate exiting drivers account that added before version 1.1.0
+                // Activate exiting drivers account that added before version 1.1.0.
                 
                 if ( '' === $lddfw_driver_account ) {
                     update_user_meta( $driver_id, 'lddfw_driver_account', '1' );
@@ -492,8 +501,8 @@ class LDDFW_Reports
         echo  '<div class="driver_app">
 					<img alt="' . esc_attr( 'Drivers app', 'lddfw' ) . '" title="' . esc_attr( 'Drivers app', 'lddfw' ) . '" src="' . esc_attr( plugins_url() . '/' . LDDFW_FOLDER . '/public/images/drivers_app.png?ver=' . LDDFW_VERSION ) . '">
 					<p>
-						<b><a target="_blank" href="' . lddfw_drivers_page_url( '' ) . '">' . lddfw_drivers_page_url( '' ) . '</a></b><br>' . sprintf( esc_html( __( 'The link above is the delivery driver\'s Mobile-Friendly panel URL. %s The delivery drivers can access it from their mobile phones. %s', 'lddfw' ) ), '<br>', '<br>' ) . sprintf(
-            esc_html( __( 'Notice: If you want to be logged in as an administrator and to check the drivers\' panel on the same device, %s %syou must work with two different browsers otherwise you will log out from the admin panel and the drivers\' panel won\'t function correctly.%s', 'lddfw' ) ),
+						<b><a target="_blank" href="' . lddfw_drivers_page_url( '' ) . '">' . lddfw_drivers_page_url( '' ) . '</a></b><br>' . sprintf( esc_html( __( 'The link above is the delivery driver\'s Mobile-Friendly panel URL. %1$s The delivery drivers can access it from their mobile phones. %2$s', 'lddfw' ) ), '<br>', '<br>' ) . sprintf(
+            esc_html( __( 'Notice: If you want to be logged in as an administrator and to check the drivers\' panel on the same device, %1$s %2$syou must work with two different browsers otherwise you will log out from the admin panel and the drivers\' panel won\'t function correctly.%3$s', 'lddfw' ) ),
             '<br>',
             '<b>',
             '</b>'

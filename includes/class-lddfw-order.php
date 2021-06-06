@@ -39,105 +39,22 @@ class LDDFW_Order
         $email = $order->get_billing_email();
         $order_status_name = wc_get_order_status_name( $order_status );
         $date_created = $order->get_date_created()->format( $date_format );
-        $discount_total = $order->get_discount_total();
-        $shipping_total = $order->get_shipping_total();
         $total = $order->get_total();
         $refund = $order->get_total_refunded();
-        $shipping_address_map_url = $order->get_shipping_address_map_url();
-        $billing_first_name = $order->get_billing_first_name();
-        $billing_last_name = $order->get_billing_last_name();
-        $billing_company = $order->get_billing_company();
-        $billing_address_1 = $order->get_billing_address_1();
-        $billing_address_2 = $order->get_billing_address_2();
-        $billing_city = $order->get_billing_city();
-        $billing_state = $this->lddfw_states( $order->get_billing_state() );
-        $billing_country = $order->get_billing_country();
-        if ( '' !== $billing_country ) {
-            $billing_country = WC()->countries->countries[$billing_country];
-        }
-        $billing_postcode = $order->get_billing_postcode();
-        $billing_phone = $order->get_billing_phone();
-        $shipping_first_name = $order->get_shipping_first_name();
-        $shipping_last_name = $order->get_shipping_last_name();
-        $shipping_company = $order->get_shipping_company();
-        $shipping_address_1 = $order->get_shipping_address_1();
-        $shipping_address_2 = $order->get_shipping_address_2();
-        $shipping_city = $order->get_shipping_city();
-        $shipping_state = $this->lddfw_states( $order->get_shipping_state() );
-        $shipping_postcode = $order->get_shipping_postcode();
-        $shipping_country = $order->get_shipping_country();
-        if ( '' !== $shipping_country ) {
-            $shipping_country = WC()->countries->countries[$shipping_country];
-        }
         $customer_note = $order->get_customer_note();
         $payment_method = $order->get_payment_method_title();
-        
-        if ( in_array( 'woocommerce-extra-checkout-fields-for-brazil', LDDFW_PLUGINS ) ) {
-            // Add shipping number to address.
-            $shipping_number = get_post_meta( $lddfw_order_id, '_shipping_number', true );
-            $shipping_address_1 .= ' ' . $shipping_number;
-            // Add shipping number to address.
-            $billing_number = get_post_meta( $lddfw_order_id, '_billing_number', true );
-            $billing_address_1 .= ' ' . $billing_number;
-        }
-        
-        // Format billing address.
-        $billing_full_name = $billing_first_name . ' ' . $billing_last_name . '<br>';
-        if ( '' !== $billing_company ) {
-            $billing_full_name .= $billing_company . '<br>';
-        }
-        $billing_address = $billing_address_1 . ' ';
-        if ( '' !== $billing_address_2 ) {
-            $billing_address .= ', ' . $billing_address_2 . ' ';
-        }
-        $billing_address .= '<br>' . $billing_city;
-        if ( '' !== $billing_state || '' !== $billing_postcode ) {
-            $billing_address .= ', ';
-        }
-        if ( '' !== $billing_state ) {
-            $billing_address .= $billing_state . ' ';
-        }
-        if ( '' !== $billing_postcode ) {
-            $billing_address .= $billing_postcode . ' ';
-        }
-        if ( '' !== $billing_country ) {
-            $billing_address .= '<br>' . $billing_country;
-        }
-        
-        if ( isset( $shipping_address_1 ) && '' !== $shipping_address_1 ) {
-            // Format shipping address.
-            $shipping_full_name = $shipping_first_name . ' ' . $shipping_last_name . ' <br>';
-            if ( '' !== $shipping_company ) {
-                $shipping_full_name .= $shipping_company . ' <br>';
-            }
-            $shipping_address = $shipping_address_1 . ' ';
-            if ( '' !== $shipping_address_2 ) {
-                $shipping_address .= ',' . $shipping_address_2 . ' ';
-            }
-            $shipping_address .= '<br>' . $shipping_city;
-            if ( '' !== $shipping_state || '' !== $shipping_postcode ) {
-                $shipping_address .= ', ';
-            }
-            if ( '' !== $shipping_state ) {
-                $shipping_address .= $shipping_state . ' ';
-            }
-            if ( '' !== $shipping_postcode ) {
-                $shipping_address .= $shipping_postcode . ' ';
-            }
-            if ( '' !== $shipping_country ) {
-                $shipping_address .= '<br>' . $shipping_country;
-            }
-        } else {
-            $shipping_full_name = $billing_full_name;
-            $shipping_address = $billing_address;
-        }
-        
+        $billing_first_name = $order->get_billing_first_name();
+        $billing_last_name = $order->get_billing_last_name();
+        $billing_phone = $order->get_billing_phone();
+        // Get and fromat billing address.
+        $billing_array = $this->lddfw_order_address( 'billing', $order, $lddfw_order_id );
+        $billing_address = lddfw_format_address( 'address', $billing_array );
+        // Get and fromat shipping address.
+        $shipping_array = $this->lddfw_order_address( 'shipping', $order, $lddfw_order_id );
+        $shipping_address = lddfw_format_address( 'address', $shipping_array );
         // Waze buttons.
-        $shipping_direction_address = str_replace( '<br>', '', $shipping_address );
-        $shipping_direction_address = str_replace( ',', '', $shipping_direction_address );
+        $shipping_direction_address = lddfw_format_address( 'map_address', $shipping_array );
         $navigation_address = rawurlencode( $shipping_direction_address );
-        $shipping_direction_address = str_replace( '  ', ' ', $shipping_direction_address );
-        $shipping_direction_address = str_replace( ' ', '+', $shipping_direction_address );
         $store = new LDDFW_Store();
         $failed_date = get_post_meta( $lddfw_order_id, 'lddfw_failed_attempt_date', true );
         $delivered_date = get_post_meta( $lddfw_order_id, 'lddfw_delivered_date', true );
@@ -200,7 +117,7 @@ class LDDFW_Order
             'currency' => $order->get_currency(),
         ) ) );
         
-        if ( '' !== $refund && '0' != strval( $refund ) ) {
+        if ( '' !== $refund && '0' !== strval( $refund ) ) {
             $formatted_total = '<strike>' . $formatted_total . '</strike>';
             $formatted_total .= ' ' . lddfw_price( $driver_prices_permission, wc_price( $total - $refund, array(
                 'currency' => $order->get_currency(),
@@ -225,7 +142,7 @@ class LDDFW_Order
         // Shipping address.
         $html .= '<div id="lddfw_shipping_address" class="lddfw_box">
 					<h3 class="lddfw_title">
-					<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="map-marker-alt" class="svg-inline--fa fa-map-marker-alt fa-w-12" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"></path></svg> ' . esc_html( __( 'Shipping Address', 'lddfw' ) ) . '</h3>' . $shipping_full_name . ' ' . $shipping_address;
+					<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="map-marker-alt" class="svg-inline--fa fa-map-marker-alt fa-w-12" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"></path></svg> ' . esc_html( __( 'Shipping Address', 'lddfw' ) ) . '</h3>' . $shipping_address;
         // Map button.
         if ( '' === $lddfw_google_api_key ) {
             $html .= '<div class="row" id="lddfw_navigation_buttons">
@@ -277,7 +194,7 @@ class LDDFW_Order
         if ( '' !== $billing_first_name ) {
             $html .= '<div class="lddfw_box">
 					<h3 class="lddfw_title"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="address-card" class="svg-inline--fa fa-address-card fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M528 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-352 96c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zm112 236.8c0 10.6-10 19.2-22.4 19.2H86.4C74 384 64 375.4 64 364.8v-19.2c0-31.8 30.1-57.6 67.2-57.6h5c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h5c37.1 0 67.2 25.8 67.2 57.6v19.2zM512 312c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16z"></path></svg> ' . esc_html( __( 'Billing Address', 'lddfw' ) ) . '</h3>
-					' . $billing_full_name . $billing_address;
+					' . $billing_address;
             $html .= '</div>';
         }
         
@@ -289,15 +206,15 @@ class LDDFW_Order
 			<div class="row">';
         $lddfw_driverid = get_post_meta( $lddfw_order_id, 'lddfw_driverid', true );
         $user = get_userdata( $lddfw_driverid );
-        $lddfw_driver_name = $user->display_name;
+        $lddfw_driver_name = ( !empty($user) ? $user->display_name : '' );
         $lddfw_driver_note = get_post_meta( $lddfw_order_id, 'lddfw_driver_note', true );
-        // Driver name
+        // Driver name.
         if ( '' !== $lddfw_driver_name ) {
             $html .= '<div class="col-12">
 							<p>' . esc_html( __( 'Name', 'lddfw' ) ) . ': ' . esc_html( $lddfw_driver_name ) . '</p>
 						</div>';
         }
-        // Driver note
+        // Driver note.
         if ( '' !== $lddfw_driver_note ) {
             $html .= '<div class="col-12">
 				<p>
@@ -541,7 +458,7 @@ class LDDFW_Order
 							<div class="col-12">
 							' . $this->lddfw_order_delivery_proof_bar() . '
 							</div>
-							<div class="col-6"><a href="' . esc_url( admin_url( "admin-ajax.php" ) ) . '" delivery="" id="lddfw_driver_complete_btn" order_id="' . esc_attr( $lddfw_order_id ) . '" driver_id="' . esc_attr( $driver_id ) . '"  failed_status="' . esc_attr( get_option( 'lddfw_failed_attempt_status', '' ) ) . '"  delivered_status="' . esc_attr( get_option( 'lddfw_delivered_status', '' ) ) . '" class="lddfw_btn btn btn-block btn-lg btn-primary">' . esc_html( __( 'Done', 'lddfw' ) ) . '</a></div>
+							<div class="col-6"><a href="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" delivery="" id="lddfw_driver_complete_btn" order_id="' . esc_attr( $lddfw_order_id ) . '" driver_id="' . esc_attr( $driver_id ) . '"  failed_status="' . esc_attr( get_option( 'lddfw_failed_attempt_status', '' ) ) . '"  delivered_status="' . esc_attr( get_option( 'lddfw_delivered_status', '' ) ) . '" class="lddfw_btn btn btn-block btn-lg btn-primary">' . esc_html( __( 'Done', 'lddfw' ) ) . '</a></div>
 							<div class="col-6"><a href="#" id="lddfw_driver_cancel_btn" class="lddfw_btn btn btn-block btn-lg btn-secondary">' . esc_html( __( 'Cancel', 'lddfw' ) ) . '</a></div>
 			 			</div>
 					</div>
@@ -667,7 +584,9 @@ class LDDFW_Order
                     '_line_tax',
                     'method_id',
                     'cost',
-                    '_reduced_stock'
+                    '_reduced_stock',
+                    '_wc_cog_item_cost',
+                    '_wc_cog_item_total_cost'
                 ) );
                 foreach ( $items as $item_id => $item_data ) {
                     $product_id = $item_data['product_id'];
@@ -680,7 +599,7 @@ class LDDFW_Order
                         if ( 0 !== $variation_id ) {
                             $product = wc_get_product( $variation_id );
                             
-                            if ( $product !== false ) {
+                            if ( false !== $product ) {
                                 $product_description = $product->get_description();
                                 $product_image = $product->get_image();
                             }
@@ -688,7 +607,7 @@ class LDDFW_Order
                         } else {
                             $product = wc_get_product( $product_id );
                             
-                            if ( $product !== false ) {
+                            if ( false !== $product ) {
                                 $product_description = $product->get_short_description();
                                 $product_image = $product->get_image();
                             }
@@ -716,9 +635,10 @@ class LDDFW_Order
                         'currency' => $order->get_currency(),
                     ) ) );
                     $product_html .= $item_name . '<br>X ' . $item_quantity;
-                    //Add Meta Date to product.
+                    // Add Meta data to product.
+                    $meta_data = $item_data->get_formatted_meta_data( '' );
                     
-                    if ( $meta_data = $item_data->get_formatted_meta_data( '' ) ) {
+                    if ( !empty($meta_data) ) {
                         $product_html .= '<div class="item-variation">';
                         foreach ( $meta_data as $meta_id => $meta ) {
                             if ( in_array( $meta->key, $hidden_order_itemmeta, true ) ) {
@@ -799,7 +719,7 @@ class LDDFW_Order
                 $formatted_total = lddfw_price( $driver_prices_permission, wc_price( $total, array(
                     'currency' => $order->get_currency(),
                 ) ) );
-                $product_html .= '<tr> <th colspan="2">' . __( 'Total', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">' . $formatted_total . '</td>';
+                $product_html .= '<tr> <th colspan="2">' . __( 'Total', 'lddfw' ) . '</th><td class="lddfw_total_col">' . $formatted_total . '</td>';
                 $refund = $order->get_total_refunded();
                 
                 if ( '' !== $refund ) {
@@ -809,8 +729,8 @@ class LDDFW_Order
                     $formatted_net_total = lddfw_price( $driver_prices_permission, wc_price( $total - $refund, array(
                         'currency' => $order->get_currency(),
                     ) ) );
-                    $product_html .= '<tr style="color:#ca0303"> <th colspan="2">' . __( 'Refund', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">-' . $formatted_refund . '</td>';
-                    $product_html .= '<tr> <th colspan="2">' . __( 'Net Total', 'lddfw' ) . '</th>' . ' <td class="lddfw_total_col">' . $formatted_net_total . '</td>';
+                    $product_html .= '<tr style="color:#ca0303"> <th colspan="2">' . __( 'Refund', 'lddfw' ) . '</th><td class="lddfw_total_col">-' . $formatted_refund . '</td>';
+                    $product_html .= '<tr> <th colspan="2">' . __( 'Net Total', 'lddfw' ) . '</th><td class="lddfw_total_col">' . $formatted_net_total . '</td>';
                 }
             
             }
@@ -822,30 +742,145 @@ class LDDFW_Order
     }
     
     /**
+     * Get order address.
+     *
+     * @since 1.7.4
+     * @param string $type address type.
+     * @param object $order order object.
+     * @param int    $orderid order number.
+     * @return string
+     */
+    public function lddfw_order_address( $type, $order, $orderid )
+    {
+        $billing_address_1 = $order->get_billing_address_1();
+        $billing_address_2 = $order->get_billing_address_2();
+        $billing_city = $order->get_billing_city();
+        $billing_postcode = $order->get_billing_postcode();
+        $billing_country = $order->get_billing_country();
+        $billing_first_name = $order->get_billing_first_name();
+        $billing_last_name = $order->get_billing_last_name();
+        $billing_company = $order->get_billing_company();
+        $billing_country = $order->get_billing_country();
+        $billing_state = self::lddfw_states( $billing_country, $order->get_billing_state() );
+        if ( '' !== $billing_country ) {
+            $billing_country = WC()->countries->countries[$billing_country];
+        }
+        
+        if ( 'shipping' === $type ) {
+            $shipping_first_name = $order->get_shipping_first_name();
+            $shipping_last_name = $order->get_shipping_last_name();
+            $shipping_address_1 = $order->get_shipping_address_1();
+            $shipping_address_2 = $order->get_shipping_address_2();
+            $shipping_city = $order->get_shipping_city();
+            $shipping_postcode = $order->get_shipping_postcode();
+            $shipping_company = $order->get_shipping_company();
+            $shipping_country = $order->get_shipping_country();
+            $shipping_state = self::lddfw_states( $shipping_country, $order->get_shipping_state() );
+            if ( '' !== $shipping_country ) {
+                $shipping_country = WC()->countries->countries[$shipping_country];
+            }
+        }
+        
+        // Add Extra checkout fields for brazil.
+        
+        if ( in_array( 'woocommerce-extra-checkout-fields-for-brazil', LDDFW_PLUGINS, true ) ) {
+            
+            if ( 'shipping' === $type ) {
+                // Add shipping number to address.
+                $shipping_number = get_post_meta( $orderid, '_shipping_number', true );
+                if ( '' !== $shipping_number && false !== $shipping_number ) {
+                    $shipping_address_1 .= ' ' . $shipping_number;
+                }
+            }
+            
+            // Add shipping number to address.
+            $billing_number = get_post_meta( $orderid, '_billing_number', true );
+            if ( '' !== $billing_number && false !== $billing_number ) {
+                $billing_address_1 .= ' ' . $billing_number;
+            }
+        }
+        
+        
+        if ( 'shipping' === $type ) {
+            /**
+             * If shipping info is missing if show the billing info.
+             */
+            
+            if ( '' === $shipping_first_name && '' === $shipping_address_1 ) {
+                $shipping_first_name = $billing_first_name;
+                $shipping_last_name = $billing_last_name;
+                $shipping_address_1 = $billing_address_1;
+                $shipping_address_2 = $billing_address_2;
+                $shipping_city = $billing_city;
+                $shipping_state = $billing_state;
+                $shipping_postcode = $billing_postcode;
+                $shipping_country = $billing_country;
+                $shipping_company = $billing_company;
+            }
+            
+            $array = array(
+                'first_name' => $shipping_first_name,
+                'last_name'  => $shipping_last_name,
+                'company'    => $shipping_company,
+                'street_1'   => $shipping_address_1,
+                'street_2'   => $shipping_address_2,
+                'city'       => $shipping_city,
+                'zip'        => $shipping_postcode,
+                'country'    => $shipping_country,
+                'state'      => $shipping_state,
+            );
+        }
+        
+        if ( 'billing' === $type ) {
+            $array = array(
+                'first_name' => $billing_first_name,
+                'last_name'  => $billing_last_name,
+                'company'    => $billing_company,
+                'street_1'   => $billing_address_1,
+                'street_2'   => $billing_address_2,
+                'city'       => $billing_city,
+                'zip'        => $billing_postcode,
+                'country'    => $billing_country,
+                'state'      => $billing_state,
+            );
+        }
+        return $array;
+    }
+    
+    /**
      * Get the state.
      *
      * @since 1.5.0
+     * @param string $country country code.
      * @param string $state state name/code.
      * @return string
      */
-    public static function lddfw_states( $state )
+    public static function lddfw_states( $country, $state )
     {
-        if ( in_array( 'comunas-de-chile-para-woocommerce', LDDFW_PLUGINS ) ) {
-            // Get chile states.
-            
-            if ( function_exists( 'comunas_de_chile' ) ) {
-                $chile_states = comunas_de_chile( array() );
-                if ( is_array( $chile_states ) ) {
-                    if ( array_key_exists( 'CL', $chile_states ) ) {
-                        if ( array_key_exists( $state, $chile_states['CL'] ) ) {
-                            $state = $chile_states['CL'][$state];
+        $result = '';
+        // Show state for USA.
+        
+        if ( 'US' === $country || 'United States (US)' === $country ) {
+            $result = $state;
+        } elseif ( 'CL' === $country || 'Chile' === $country ) {
+            if ( in_array( 'comunas-de-chile-para-woocommerce', LDDFW_PLUGINS, true ) ) {
+                // Get chile states.
+                
+                if ( function_exists( 'comunas_de_chile' ) ) {
+                    $chile_states = comunas_de_chile( array() );
+                    if ( is_array( $chile_states ) ) {
+                        if ( array_key_exists( 'CL', $chile_states ) ) {
+                            if ( array_key_exists( $state, $chile_states['CL'] ) ) {
+                                $result = $chile_states['CL'][$state];
+                            }
                         }
                     }
                 }
+            
             }
-        
         }
-        return $state;
+        
+        return $result;
     }
 
 }

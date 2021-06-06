@@ -37,7 +37,7 @@ class LDDFW_Password {
 				$error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a delivery driver on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'lddfw' );
 			} else {
 				if ( isset( $_POST['lddfw_user_email'] ) ) {
-					$email = sanitize_text_field( wp_unslash( $_POST['lddfw_user_email'] ) );
+					$email = sanitize_email( wp_unslash( $_POST['lddfw_user_email'] ) );
 				}
 				if ( empty( $email ) ) {
 					// email is empty.
@@ -271,7 +271,7 @@ class LDDFW_Password {
 		<div class="container">
 			<div class="row">
 				<div class="col-12">
-					<form method="post" name="lddfw_new_password_frm" id="lddfw_new_password_frm" action="' . esc_url( admin_url( "admin-ajax.php" ) ) . '" nextpage="' . lddfw_drivers_page_url( "lddfw_screen=dashboard" ) . '">
+					<form method="post" name="lddfw_new_password_frm" id="lddfw_new_password_frm" action="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" nextpage="' . lddfw_drivers_page_url( 'lddfw_screen=dashboard' ) . '">
 					<h1>' . esc_html( __( 'Create a new password.', 'lddfw' ) ) . '</h1>
 					<div class="lddfw_alert_wrap"></div>
 					<input type="text" autocapitalize=off class="form-control form-control-lg" placeholder="' . __( 'New password', 'lddfw' ) . '" name="lddfw_new_password"  id="lddfw_new_password" value="">

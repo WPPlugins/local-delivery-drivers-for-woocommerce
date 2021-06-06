@@ -39,7 +39,7 @@ add_action( 'add_meta_boxes', 'lddfw_metaboxes' );
 function lddfw_metaboxes_build()
 {
     global  $post ;
-    echo  '<input type="hidden" name="lddfw_metaboxes_key" id="lddfw_metaboxes_key" value="' . esc_attr( wp_create_nonce( "lddfw-save-order" ) ) . '" />' ;
+    echo  '<input type="hidden" name="lddfw_metaboxes_key" id="lddfw_metaboxes_key" value="' . esc_attr( wp_create_nonce( 'lddfw-save-order' ) ) . '" />' ;
     $lddfw_driverid = get_post_meta( $post->ID, 'lddfw_driverid', true );
     echo  '<div class="lddfw-driver-box">
 	<label>' . esc_html( __( 'Driver', 'lddfw' ) ) . '</label>' ;
@@ -61,7 +61,7 @@ function lddfw_metaboxes_build()
     
     $lddfw_delivered_date = get_post_meta( $post->ID, 'lddfw_delivered_date', true );
     
-    if ( '' != $lddfw_delivered_date ) {
+    if ( '' !== $lddfw_delivered_date ) {
         echo  '<p><label>' . esc_html( __( 'Delivered Date', 'lddfw' ) ) . '</label><br>' ;
         echo  $lddfw_delivered_date ;
         echo  '</p>' ;
@@ -69,7 +69,7 @@ function lddfw_metaboxes_build()
     
     $lddfw_failed_attempt_date = get_post_meta( $post->ID, 'lddfw_failed_attempt_date', true );
     
-    if ( '' != $lddfw_failed_attempt_date ) {
+    if ( '' !== $lddfw_failed_attempt_date ) {
         echo  '<p><label>' . esc_html( __( 'Failed Attempt Date', 'lddfw' ) ) . '</label><br>' ;
         echo  $lddfw_failed_attempt_date ;
         echo  '</p>' ;
@@ -79,7 +79,7 @@ function lddfw_metaboxes_build()
 }
 
 /**
- * Drivers selectbox
+ * Drivers selectbox.
  *
  * @param object $drivers drivers object.
  * @param int    $driver_id user id number.
@@ -122,7 +122,7 @@ function lddfw_driver_drivers_selectbox(
             $last_availability = $availability;
         }
         
-        if ( '1' === $driver_account || '1' != $driver_account && intval( $driver_id ) === $driver->ID ) {
+        if ( '1' === $driver_account || '1' !== $driver_account && intval( $driver_id ) === $driver->ID ) {
             echo  '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>' ;
         }
     }
@@ -138,10 +138,15 @@ function lddfw_driver_drivers_selectbox(
 function lddfw_driver_save_order_details( $post_id, $post )
 {
     $driver = new LDDFW_Driver();
-    if ( !isset( $_POST['lddfw_metaboxes_key'] ) || !wp_verify_nonce( $_POST['lddfw_metaboxes_key'], 'lddfw-save-order' ) ) {
+    if ( !isset( $_POST['lddfw_metaboxes_key'] ) || !wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['lddfw_metaboxes_key'] ) ), 'lddfw-save-order' ) ) {
         return $post->ID;
     }
-    $lddfw_driver_order_meta['lddfw_driverid'] = $_POST['lddfw_driverid'];
+    
+    if ( isset( $_POST['lddfw_driverid'] ) ) {
+        $lddfw_driverid = sanitize_text_field( wp_unslash( $_POST['lddfw_driverid'] ) );
+        $lddfw_driver_order_meta['lddfw_driverid'] = $lddfw_driverid;
+    }
+    
     foreach ( $lddfw_driver_order_meta as $key => $value ) {
         /**
          * Cycle through the $thccbd_meta array!

@@ -16,7 +16,7 @@
  * Plugin Name:       Local Delivery Drivers for WooCommerce
  * Plugin URI:        https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/
  * Description:       Improve the way you deliver, manage drivers, assign drivers to orders, and with premium version much more, send SMS and email notifications, routes planning, navigation & more!
- * Version:           1.7.0
+ * Version:           1.7.4
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -25,7 +25,6 @@
  * Domain Path:       /languages
  * WC requires at least: 3.0
  * WC tested up to: 4.8
- *
  *
  */
 // If this file is called directly, abort.
@@ -83,7 +82,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'LDDFW_VERSION', '1.7.0' );
+    define( 'LDDFW_VERSION', '1.7.4' );
     /**
      * Define delivery driver page id.
      */
@@ -102,26 +101,29 @@ if ( !function_exists( 'lddfw_activate' ) ) {
     $lddfw_plugins = array();
     $lddfw_multivendor = '';
     if ( is_plugin_active( 'woocommerce-extra-checkout-fields-for-brazil/woocommerce-extra-checkout-fields-for-brazil.php' ) ) {
-        //Brazil checkout fields.
-        $lddfw_plugins[] = "woocommerce-extra-checkout-fields-for-brazil";
+        // Brazil checkout fields.
+        $lddfw_plugins[] = 'woocommerce-extra-checkout-fields-for-brazil';
     }
     if ( is_plugin_active( 'comunas-de-chile-para-woocommerce/woocoomerce-comunas.php' ) ) {
-        //Chile states.
-        $lddfw_plugins[] = "comunas-de-chile-para-woocommerce";
+        // Chile states.
+        $lddfw_plugins[] = 'comunas-de-chile-para-woocommerce';
     }
     define( 'LDDFW_PLUGINS', $lddfw_plugins );
     /**
      * Define multivendor plugin.
      */
-    define( 'LDDFW_MULTIVENDOR', ( in_array( $lddfw_multivendor, LDDFW_PLUGINS ) ? $lddfw_multivendor : '' ) );
+    define( 'LDDFW_MULTIVENDOR', ( in_array( $lddfw_multivendor, LDDFW_PLUGINS, true ) ? $lddfw_multivendor : '' ) );
     /**
      * The code that runs during plugin activation.
      * This action is documented in includes/class-lddfw-activator.php
+     *
+     * @param array $network_wide network wide.
      */
-    function lddfw_activate()
+    function lddfw_activate( $network_wide )
     {
         include_once plugin_dir_path( __FILE__ ) . 'includes/class-lddfw-activator.php';
-        LDDFW_Activator::activate();
+        $activator = new LDDFW_Activator();
+        $activator->activate( $network_wide );
     }
     
     /**
@@ -152,10 +154,10 @@ if ( !function_exists( 'lddfw_activate' ) ) {
     {
         return '
 		<div class="lddfw_premium-feature-content"><div class="lddfw_title premium_feature_title">
-		 <h2>' . esc_html( __( "Premium Feature", "lddfw" ) ) . '</h2>
-		 <p>' . esc_html( __( "You Discovered a Premium Feature!", "lddfw" ) ) . '</p>
+		 <h2>' . esc_html( __( 'Premium Feature', 'lddfw' ) ) . '</h2>
+		 <p>' . esc_html( __( 'You Discovered a Premium Feature!', 'lddfw' ) ) . '</p>
 		</div>
-		 <p class="lddfw_content-subtitle">' . esc_html( __( "With premium version you will be able to:", "lddfw" ) ) . '</p>
+		 <p class="lddfw_content-subtitle">' . esc_html( __( 'With premium version you will be able to:', 'lddfw' ) ) . '</p>
 		' . $html . '</div>';
     }
     
@@ -193,7 +195,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
     {
         $result = $value;
         if ( lddfw_is_free() ) {
-            $result = '<svg style="color:#ffc106" width=20 aria-hidden="true" focusable="false" data-prefix="fas" data-icon="star" class=" lddfw_premium_iconsvg-inline--fa fa-star fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"> <title>' . esc_attr( 'Premium Feature', 'lddfw' ) . '</title><path fill="currentColor" d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.3 23.2 46 46.4 33.7L288 439.6l130.7 68.7c23.2 12.2 50.9-7.4 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"></path></svg>';
+            $result = '<svg style="color:#ffc106" width=20 aria-hidden="true" focusable="false" data-prefix="fas" data-icon="star" class=" lddfw_premium_iconsvg-inline--fa fa-star fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"> <title>' . esc_attr__( 'Premium Feature', 'lddfw' ) . '</title><path fill="currentColor" d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.3 23.2 46 46.4 33.7L288 439.6l130.7 68.7c23.2 12.2 50.9-7.4 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"></path></svg>';
         }
         return $result;
     }
@@ -216,6 +218,8 @@ if ( !function_exists( 'lddfw_activate' ) ) {
     /**
      * Prices
      *
+     * @param boolean $permission driver permission.
+     * @param string  $price price.
      * @since 1.6.7
      * @return html
      */
@@ -258,6 +262,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
     /**
      * Get delivery driver page url.
      *
+     * @param string $params params.
      * @since 1.0.0
      */
     function lddfw_drivers_page_url( $params )
@@ -272,7 +277,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
                 $link = esc_url( $link ) . '?' . $params;
             }
             
-            $link .= '&rnd=' . rand();
+            $link .= '&rnd=' . wp_rand( 10000, 999999 );
         }
         
         return $link;
@@ -332,29 +337,24 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      *
      * @since 1.0.0
      * @param string $format address format.
-     * @param array $array address array.
+     * @param array  $array address array.
      * @return string
      */
     function lddfw_format_address( $format, $array )
     {
-        $address_1 = $array["street_1"];
-        $address_2 = $array["street_2"];
-        $city = $array["city"];
-        $postcode = $array["zip"];
-        $country = $array["country"];
-        $state = $array["state"];
+        $address_1 = $array['street_1'];
+        $address_2 = $array['street_2'];
+        $city = $array['city'];
+        $postcode = $array['zip'];
+        $country = $array['country'];
+        $state = $array['state'];
         
         if ( 'map_address' === $format ) {
-            // Show state only for USA
-            if ( 'US' !== $array["country"] && 'United States (US)' !== $array["country"] ) {
+            // Show state only for USA.
+            if ( 'US' !== $array['country'] && 'United States (US)' !== $array['country'] ) {
                 $state = '';
             }
             $address = $address_1 . ', ';
-            /*
-            	if ( ! empty( $address_2 ) ) {
-            		$address .= ', ' . $address_2 . ', ';
-            	}
-            */
             $address .= $city;
             if ( !empty($state) || !empty($postcode) ) {
                 $address .= ', ';
@@ -375,8 +375,8 @@ if ( !function_exists( 'lddfw_activate' ) ) {
         
         
         if ( 'address_line' === $format ) {
-            // Show state only for USA
-            if ( 'US' !== $array["country"] && 'United States (US)' !== $array["country"] ) {
+            // Show state only for USA.
+            if ( 'US' !== $array['country'] && 'United States (US)' !== $array['country'] ) {
                 $state = '';
             }
             $address = $address_1 . ', ';
@@ -400,16 +400,20 @@ if ( !function_exists( 'lddfw_activate' ) ) {
         
         if ( 'address' === $format ) {
             // Format address.
+            // Show state only for USA.
+            if ( 'US' !== $array['country'] && 'United States (US)' !== $array['country'] ) {
+                $state = '';
+            }
             $address = '';
             
-            if ( !empty($array["first_name"]) ) {
-                $first_name = $array["first_name"];
-                $last_name = $array["last_name"];
+            if ( !empty($array['first_name']) ) {
+                $first_name = $array['first_name'];
+                $last_name = $array['last_name'];
                 $address = $first_name . ' ' . $last_name . '<br>';
             }
             
-            if ( !empty($array["company"]) ) {
-                $address .= $array["company"] . '<br>';
+            if ( !empty($array['company']) ) {
+                $address .= $array['company'] . '<br>';
             }
             $address .= $address_1;
             if ( !empty($address_2) ) {
@@ -431,6 +435,27 @@ if ( !function_exists( 'lddfw_activate' ) ) {
             return $address;
         }
     
+    }
+    
+    /**
+     * Function that clear_cache.
+     *
+     * @param string $type type.
+     * @param int    $driver_id driver id.
+     * @since 1.7.3
+     * @return void
+     */
+    function lddfw_delete_cache( $type, $driver_id )
+    {
+        // Delete driver cache.
+        if ( 'driver' === $type ) {
+            
+            if ( '' !== $driver_id && '-1' !== $driver_id && false !== $driver_id ) {
+                $transient_key = 'lddfw-driver-' . $driver_id . '-orders-count-' . date_i18n( 'Y-m-d' );
+                delete_transient( $transient_key );
+            }
+        
+        }
     }
     
     /**

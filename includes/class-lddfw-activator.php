@@ -28,7 +28,7 @@ class LDDFW_Activator
      *
      * @since 1.0.0
      */
-    public static function activate()
+    public function lddfw_set_options()
     {
         // Create a delivery driver role.
         add_role( 'driver', 'Delivery driver', array(
@@ -75,6 +75,30 @@ class LDDFW_Activator
         add_option( 'lddfw_delivery_dropoff_1', __( 'Delivered to the customer.', 'lddfw' ) );
         add_option( 'lddfw_delivery_dropoff_2', __( 'Left at the front door.', 'lddfw' ) );
         add_option( 'lddfw_delivery_dropoff_3', __( 'Left with the neighbor.', 'lddfw' ) );
+    }
+    
+    /**
+     * Short Description. (use period)
+     *
+     * @param array $network_wide network_wide array.
+     * @since 1.0.0
+     */
+    public function activate( $network_wide )
+    {
+        
+        if ( is_multisite() && $network_wide ) {
+            // Run the code for all sites in a Multisite network.
+            foreach ( get_sites( array(
+                'fields' => 'ids',
+            ) ) as $blog_id ) {
+                switch_to_blog( $blog_id );
+                $this->lddfw_set_options();
+            }
+            restore_current_blog();
+        } else {
+            $this->lddfw_set_options();
+        }
+    
     }
 
 }

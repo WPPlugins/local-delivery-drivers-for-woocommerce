@@ -68,7 +68,7 @@ class LDDFW_Admin
          * between the defined hooks and the functions defined in this
          * class.
          */
-        $page = ( isset( $_GET['page'] ) ? $_GET['page'] : '' );
+        $page = ( isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '' );
         if ( 'lddfw-reports' === $page ) {
             wp_enqueue_style(
                 'lddfw-jquery-ui',
@@ -106,9 +106,9 @@ class LDDFW_Admin
          * class.
          */
         $script_array = array( 'jquery' );
-        $page = ( isset( $_GET['page'] ) ? $_GET['page'] : '' );
+        $page = ( isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '' );
         if ( 'lddfw-reports' === $page ) {
-            // add date picker script
+            // Add date picker script.
             $script_array = array( 'jquery', 'jquery-ui-core', 'jquery-ui-datepicker' );
         }
         wp_enqueue_script(
@@ -387,18 +387,21 @@ class LDDFW_Admin
         $order
     )
     {
+        // Get order delivery driver.
+        $order_driverid = get_post_meta( $order_id, 'lddfw_driverid', true );
+        // Delete driver cache.
+        lddfw_delete_cache( 'driver', $order_driverid );
         if ( get_option( 'lddfw_processing_status', true ) === 'wc-' . $status_to ) {
         }
         if ( get_option( 'lddfw_out_for_delivery_status', '' ) === 'wc-' . $status_to ) {
         }
         
         if ( get_option( 'lddfw_delivered_status', '' ) === 'wc-' . $status_to ) {
-            $order_driverid = $order->get_meta( 'lddfw_driverid' );
             // Update delivered date.
             update_post_meta( $order_id, 'lddfw_delivered_date', date_i18n( 'Y-m-d H:i:s' ) );
             
             if ( '' !== $order_driverid ) {
-                // Delete route meta
+                // Delete route meta.
                 delete_post_meta( $order_id, 'lddfw_order_origin' );
                 delete_post_meta( $order_id, 'lddfw_order_sort' );
             }
@@ -409,7 +412,7 @@ class LDDFW_Admin
         if ( get_option( 'lddfw_failed_attempt_status', '' ) === 'wc-' . $status_to ) {
             // Update failed attempt date.
             update_post_meta( $order_id, 'lddfw_failed_attempt_date', date_i18n( 'Y-m-d H:i:s' ) );
-            // Delete route meta
+            // Delete route meta.
             delete_post_meta( $order_id, 'lddfw_order_origin' );
             delete_post_meta( $order_id, 'lddfw_order_sort' );
         }
@@ -481,8 +484,8 @@ class LDDFW_Admin
      */
     public function lddfw_settings_init()
     {
-        //Get settings tab
-        $tab = ( isset( $_GET['tab'] ) ? $_GET['tab'] : '' );
+        // Get settings tab.
+        $tab = ( isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : '' );
         register_setting( 'lddfw', 'lddfw_google_api_key' );
         register_setting( 'lddfw', 'lddfw_google_api_key_server' );
         register_setting( 'lddfw', 'lddfw_dispatch_phone_number' );
@@ -501,11 +504,11 @@ class LDDFW_Admin
         if ( '' === $lddfw_driver_assigned_status ) {
             update_option( 'lddfw_driver_assigned_status', 'wc-driver-assigned' );
         }
-        // Admin notices
+        // Admin notices.
         add_action( 'admin_notices', array( $this, 'lddfw_admin_notices' ) );
         
-        if ( $tab === "" ) {
-            // General Settings
+        if ( '' === $tab ) {
+            // General Settings.
             add_settings_section(
                 'lddfw_setting_section',
                 '',
@@ -605,7 +608,7 @@ class LDDFW_Admin
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Drivers Panel Branding - Add Your Logo and Colors.', 'lddfw' ) . '
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Custom Fields - Add Custom Fields to the Delivery Panel from Third-party Plugins.', 'lddfw' ) . '
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Proof of Delivery - Customer Signature and Delivery Photo.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Driver details - Photo, Vehicle Type, Licence Plate.', 'lddfw' ) . '
+			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Driver details - Photo, Vehicle Type, License Plate.', 'lddfw' ) . '
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Customer gets Driver Details and Phone Number.', 'lddfw' ) . '
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Admin drivers routes map.', 'lddfw' ) . '
 			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Multivendor Marketplace Support (DOKAN, WCFM, WCMP)', 'lddfw' ) . '
@@ -746,7 +749,7 @@ class LDDFW_Admin
         ?>
 		<p class="description" id="lddfw-gooogle-api-key-description"><?php 
         echo  sprintf(
-            esc_html( __( 'In order to use the Google Maps API, we need to create two keys for application restrictions purposes.%s For more information on how to create the Google API key %sclick here%s.', 'lddfw' ) ),
+            esc_html( __( 'In order to use the Google Maps API, we need to create two keys for application restrictions purposes.%1$s For more information on how to create the Google API key %2$sclick here%3$s.', 'lddfw' ) ),
             '<br>',
             '<a href="https://powerfulwp.com/docs/local-delivery-drivers-for-woocommerce-premium/getting-started/how-to-generate-and-set-google-maps-api-keys/" target="_blank">',
             '</a>'
@@ -963,17 +966,21 @@ class LDDFW_Admin
      */
     public function lddfw_settings()
     {
-        //Default variables.
+        // Default variables.
         $settings_title = esc_html( __( 'General Settings', 'lddfw' ) );
-        //Get the current tab from the $_GET param
-        $current_tab = ( isset( $_GET['tab'] ) ? $_GET['tab'] : '' );
-        //Tabs array
+        // Get the current tab from the $_GET param.
+        $current_tab = ( isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : '' );
+        // Tabs array.
         $tabs = array( array(
             'slug'  => '',
             'label' => esc_html( __( 'General settings', 'lddfw' ) ),
             'title' => esc_html( __( 'General settings', 'lddfw' ) ),
             'url'   => '?page=lddfw-settings',
         ) );
+        // Tabs filter.
+        if ( has_filter( 'lddfw_settings_tabs' ) ) {
+            $tabs = apply_filters( 'lddfw_settings_tabs', $tabs );
+        }
         foreach ( $tabs as $tab ) {
             
             if ( $current_tab === $tab['slug'] ) {
@@ -989,7 +996,21 @@ class LDDFW_Admin
         echo  $settings_title ;
         ?></h1>
 			<?php 
-        echo  LDDFW_Admin::lddfw_admin_plugin_bar() ;
+        echo  self::lddfw_admin_plugin_bar() ;
+        
+        if ( 1 < count( $tabs ) ) {
+            ?>
+							<nav class="nav-tab-wrapper">
+						<?php 
+            foreach ( $tabs as $tab ) {
+                $url = ( '' !== $tab['slug'] ? 'admin.php?page=lddfw-settings&tab=' . esc_attr( $tab['slug'] ) : 'admin.php?page=lddfw-settings' );
+                echo  '<a href="' . esc_html( admin_url( $url ) ) . '" class="nav-tab ' . (( $current_tab === $tab['slug'] ? 'nav-tab-active' : '' )) . '">' . esc_html( $tab['label'] ) . '</a>' ;
+            }
+            ?>
+							</nav>
+						<?php 
+        }
+        
         echo  '<hr class="wp-header-end">' ;
         foreach ( $tabs as $tab ) {
             
@@ -1068,7 +1089,7 @@ class LDDFW_Admin
      * Admin plugin bar.
      *
      * @since 1.1.0
-     * @return void
+     * @return html
      */
     static function lddfw_admin_plugin_bar()
     {
@@ -1106,8 +1127,8 @@ class LDDFW_Admin
     {
         
         if ( lddfw_is_free() ) {
-            $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( "View drivers' routes on a map.", "lddfw" ) ) . '
-					<hr>' . lddfw_premium_feature( '' ) . ' ' . esc_html( __( "View routes' duration and distance.", "lddfw" ) ) . '
+            $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( "View drivers' routes on a map.", 'lddfw' ) ) . '
+					<hr>' . lddfw_premium_feature( '' ) . ' ' . esc_html( __( "View routes' duration and distance.", 'lddfw' ) ) . '
 					<hr>
 					<img style="max-width:100%" src="' . plugins_url() . '/' . LDDFW_FOLDER . '/public/images/routes-preview.png?ver=' . LDDFW_VERSION . '">
 					';
@@ -1116,10 +1137,16 @@ class LDDFW_Admin
     
     }
     
+    /**
+     * Users list columns.
+     *
+     * @param array $column column.
+     * @return array
+     */
     public function lddfw_users_list_columns( $column )
     {
         
-        if ( isset( $_GET['role'] ) && $_GET['role'] === 'driver' ) {
+        if ( isset( $_GET['role'] ) && 'driver' === $_GET['role'] ) {
             $column['lddfw_driver_availability'] = 'Availability';
             $column['lddfw_driver_claim'] = 'Claim orders';
             $column['lddfw_driver_account'] = 'Account';
@@ -1128,6 +1155,15 @@ class LDDFW_Admin
         return $column;
     }
     
+    /**
+     * Users list columns.
+     *
+     * @param string $val value.
+     * @param string $column_name column name.
+     * @param int    $user_id user id.
+     * @since 1.1.2
+     * @return html
+     */
     public function lddfw_users_list_columns_raw( $val, $column_name, $user_id )
     {
         $availability_icon = '';
@@ -1157,9 +1193,10 @@ class LDDFW_Admin
         switch ( $column ) {
             case 'Driver':
                 $lddfw_driverid = get_post_meta( $post_id, 'lddfw_driverid', true );
-                $first_name = get_user_meta( $lddfw_driverid, 'first_name', true );
-                $last_name = get_user_meta( $lddfw_driverid, 'last_name', true );
-                echo  esc_html( $first_name . ' ' . $last_name ) ;
+                $user = get_user_by( 'id', $lddfw_driverid );
+                if ( !empty($user) ) {
+                    echo  esc_html( $user->display_name ) ;
+                }
                 break;
         }
     }
@@ -1339,7 +1376,7 @@ class LDDFW_Admin
 			</tr>
 			<tr>
 				<th><label for="lddfw_driver_licence_plate"><?php 
-            echo  esc_html( __( 'Licence Plate', 'lddfw' ) ) ;
+            echo  esc_html( __( 'License Plate', 'lddfw' ) ) ;
             ?></label></th>
 				<td>
 				<?php 
@@ -1350,6 +1387,8 @@ class LDDFW_Admin
 			</tr>
 			</table>
 			<?php 
+            // Add action.
+            do_action( 'lddfw_driver_fields', $user );
         }
     
     }
@@ -1404,8 +1443,8 @@ class LDDFW_Admin
         echo  '<div class="driver_app">
 				<img alt="' . esc_attr__( 'Drivers app', 'lddfw' ) . '" title="' . esc_attr__( 'Drivers app', 'lddfw' ) . '" src="' . esc_attr( plugins_url() . '/' . LDDFW_FOLDER . '/public/images/drivers_app.png?ver=' . LDDFW_VERSION ) . '">
 				<p>
-					<b><a target="_blank" href="' . lddfw_drivers_page_url( '' ) . '">' . lddfw_drivers_page_url( '' ) . '</a></b><br>' . sprintf( esc_html( __( 'The link above is the delivery driver\'s Mobile-Friendly panel URL. %s The delivery drivers can access it from their mobile phones. %s', 'lddfw' ) ), '<br>', '<br>' ) . sprintf(
-            esc_html( __( 'Notice: If you want to be logged in as an administrator and to check the drivers\' panel on the same device, %s %syou must work with two different browsers otherwise you will log out from the admin panel and the drivers\' panel won\'t function correctly.%s', 'lddfw' ) ),
+					<b><a target="_blank" href="' . lddfw_drivers_page_url( '' ) . '">' . lddfw_drivers_page_url( '' ) . '</a></b><br>' . sprintf( esc_html( __( 'The link above is the delivery driver\'s Mobile-Friendly panel URL. %1$s The delivery drivers can access it from their mobile phones. %2$s', 'lddfw' ) ), '<br>', '<br>' ) . sprintf(
+            esc_html( __( 'Notice: If you want to be logged in as an administrator and to check the drivers\' panel on the same device, %1$s %2$syou must work with two different browsers otherwise you will log out from the admin panel and the drivers\' panel won\'t function correctly.%3$s', 'lddfw' ) ),
             '<br>',
             '<b>',
             '</b>'
@@ -1432,9 +1471,12 @@ class LDDFW_Admin
     }
     
     /**
-     * Exclude custom fields
+     * Exclude custom fields.
      *
+     * @param array  $protected fields array.
+     * @param string $meta_key meta key.
      * @since 1.3.0
+     * @return array
      */
     public function lddfw_exclude_custom_fields( $protected, $meta_key )
     {
@@ -1449,7 +1491,7 @@ class LDDFW_Admin
                 'lddfw_failed_attempt_date',
                 'lddfw_delivered_date',
                 'lddfw_driverid'
-            ) ) ) {
+            ), true ) ) {
                 return true;
             }
         }

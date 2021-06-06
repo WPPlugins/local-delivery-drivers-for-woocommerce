@@ -574,7 +574,7 @@ msgid "Proof of Delivery - Customer Signature and Delivery Photo."
 msgstr ""
 
 #: admin/class-lddfw-admin.php:1347
-msgid "Driver details - Photo, Vehicle Type, Licence Plate."
+msgid "Driver details - Photo, Vehicle Type, License Plate."
 msgstr ""
 "Détails du conducteur - photo, type de véhicule, plaque d'immatriculation."
 
@@ -1130,7 +1130,7 @@ msgstr "Écrivez le type / modèle de véhicule du conducteur."
 
 #: admin/class-lddfw-admin.php:2568 admin/class-lddfw-admin.php:2575
 #: includes/class-lddfw-driver.php:482 includes/class-lddfw-driver.php:484
-msgid "Licence Plate"
+msgid "License Plate"
 msgstr "License Plate"
 
 #: admin/class-lddfw-admin.php:2614
@@ -1846,7 +1846,7 @@ msgid "Distance"
 msgstr "Distance"
 
 #: includes/class-lddfw-orders.php:521 includes/class-lddfw-orders.php:605
-msgid "Auto - Fartest / Last address on route."
+msgid "Auto - Farthest / Last address on route."
 msgstr ""
 
 #: includes/class-lddfw-orders.php:585

@@ -1,17 +1,5 @@
 <?php
 
-/**
- * The index file of the plugin.
- *
- * This file shows all driver screen.
- *
- * @link    http://www.powerfulwp.com
- * @since   1.0.0
- * @package LDDFW
- *
- * Description:       Woocommerce Delivery Drivers.
- * Version:           1.0.0
- */
 // If this file is called directly, abort.
 if ( !defined( 'WPINC' ) ) {
     die;

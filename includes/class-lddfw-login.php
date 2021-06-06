@@ -28,7 +28,7 @@ class LDDFW_Login
      */
     public static function lddfw_logout()
     {
-        //Set availability off.
+        // Set availability off.
         $user = wp_get_current_user();
         
         if ( in_array( 'driver', (array) $user->roles, true ) ) {
@@ -88,6 +88,8 @@ class LDDFW_Login
     /**
      * User login.
      *
+     * @param object $user user object.
+     * @param string $password password.
      * @since 1.5.0
      */
     public static function lddfw_user_login( $user, $password )
@@ -102,6 +104,8 @@ class LDDFW_Login
         wp_set_current_user( $user_id, $user_login );
         wp_set_auth_cookie( $user_id, true, false );
         do_action( 'wp_login', $user_login, $user );
+        // Perform the login.
+        $user = wp_signon( $creds, is_ssl() );
     }
     
     /**
@@ -123,7 +127,7 @@ class LDDFW_Login
                 $error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a delivery driver on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'lddfw' );
             } else {
                 if ( isset( $_POST['lddfw_login_email'] ) ) {
-                    $email = sanitize_text_field( wp_unslash( $_POST['lddfw_login_email'] ) );
+                    $email = sanitize_email( wp_unslash( $_POST['lddfw_login_email'] ) );
                 }
                 if ( isset( $_POST['lddfw_login_password'] ) ) {
                     $password = sanitize_text_field( wp_unslash( $_POST['lddfw_login_password'] ) );

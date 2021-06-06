@@ -52,7 +52,8 @@ class LDDFW_Driver
     /**
      *  Get driver driving mode
      *
-     * @param int $driver_id The driver ID.
+     * @param int    $driver_id The driver ID.
+     * @param string $type mode type.
      * @return string
      */
     public static function get_driver_driving_mode( $driver_id, $type )
@@ -74,9 +75,13 @@ class LDDFW_Driver
     {
         $order = new WC_Order( $order_id );
         $order_driverid = get_post_meta( $order_id, 'lddfw_driverid', true );
+        // Delete driver cache.
+        lddfw_delete_cache( 'driver', $order_driverid );
+        $driver = get_userdata( $driver_id );
         
-        if ( $driver_id !== $order_driverid && '-1' !== $driver_id && '' !== $driver_id ) {
-            $driver = get_userdata( $driver_id );
+        if ( !empty($driver) && $driver_id !== $order_driverid && '-1' !== $driver_id && '' !== $driver_id ) {
+            // Delete driver cache.
+            lddfw_delete_cache( 'driver', $driver_id );
             $driver_name = $driver->display_name;
             $note = __( 'Delivery driver has been assigned to order.', 'lddfw' );
             $user_note = '';
@@ -308,7 +313,7 @@ class LDDFW_Driver
                 $error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a vendor on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'lddfw' );
             } else {
                 $driver_id = ( isset( $_POST['lddfw_driverid'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driverid'] ) ) : '' );
-                $email = ( isset( $_POST['lddfw_email'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_email'] ) ) : '' );
+                $email = ( isset( $_POST['lddfw_email'] ) ? sanitize_email( wp_unslash( $_POST['lddfw_email'] ) ) : '' );
                 $first_name = ( isset( $_POST['lddfw_first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_first_name'] ) ) : '' );
                 $last_name = ( isset( $_POST['lddfw_last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_last_name'] ) ) : '' );
                 $phone = ( isset( $_POST['lddfw_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_phone'] ) ) : '' );
@@ -367,13 +372,13 @@ class LDDFW_Driver
                                                     if ( '' === $country ) {
                                                         $error = __( 'Country is empty.', 'lddfw' );
                                                     } else {
-                                                        wp_update_user( [
+                                                        wp_update_user( array(
                                                             'ID'         => $driver_id,
                                                             'first_name' => $first_name,
                                                             'last_name'  => $last_name,
                                                             'user_email' => $email,
                                                             'nickname'   => $first_name . ' ' . $last_name,
-                                                        ] );
+                                                        ) );
                                                         update_user_meta( $driver_id, 'billing_first_name', $first_name );
                                                         update_user_meta( $driver_id, 'billing_last_name', $last_name );
                                                         update_user_meta( $driver_id, 'billing_company', $company );
@@ -395,7 +400,7 @@ class LDDFW_Driver
                                                             // Log user again.
                                                             LDDFW_Login::lddfw_user_login( $user, $password );
                                                             $_set_cookies = true;
-                                                            // for the closures
+                                                            // for the closures.
                                                             // Set the (secure) auth cookie immediately.
                                                             add_action(
                                                                 'set_auth_cookie',

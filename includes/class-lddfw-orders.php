@@ -30,32 +30,40 @@ class LDDFW_Orders
     public function lddfw_orders_count_query( $driver_id )
     {
         global  $wpdb ;
-        $query = $wpdb->get_results( $wpdb->prepare( 'select post_status , count(*) as orders from ' . $wpdb->prefix . 'posts p
-				inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\' and pm.meta_value = %s
-				left join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
-				where post_type=\'shop_order\' and
-				(
-					post_status in (%s,%s,%s) or
-					( post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
-				)
-				group by post_status', array(
-            $driver_id,
-            get_option( 'lddfw_driver_assigned_status', '' ),
-            get_option( 'lddfw_out_for_delivery_status', '' ),
-            get_option( 'lddfw_failed_attempt_status', '' ),
-            get_option( 'lddfw_delivered_status', '' ),
-            date_i18n( 'Y-m-d' ),
-            date_i18n( 'Y-m-d' )
-        ) ) );
-        // db call ok; no-cache ok.
-        return $query;
+        // Get cache.
+        $transient_key = 'lddfw-driver-' . $driver_id . '-orders-count-' . date_i18n( 'Y-m-d' );
+        $orders_count = get_transient( $transient_key );
+        
+        if ( false === $orders_count ) {
+            $orders_count = $wpdb->get_results( $wpdb->prepare( 'select post_status , count(*) as orders from ' . $wpdb->prefix . 'posts p
+					inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\' and pm.meta_value = %s
+					left join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
+					where post_type=\'shop_order\' and
+					(
+						post_status in (%s,%s,%s) or
+						( post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
+					)
+					group by post_status', array(
+                $driver_id,
+                get_option( 'lddfw_driver_assigned_status', '' ),
+                get_option( 'lddfw_out_for_delivery_status', '' ),
+                get_option( 'lddfw_failed_attempt_status', '' ),
+                get_option( 'lddfw_delivered_status', '' ),
+                date_i18n( 'Y-m-d' ),
+                date_i18n( 'Y-m-d' )
+            ) ) );
+            // db call ok.
+            // Set cache.
+            Set_transient( $transient_key, $orders_count, 30 * MINUTE_IN_SECONDS );
+        }
+        
+        return $orders_count;
     }
     
     /**
-     * drivers orders dashboard report.
+     * Drivers orders dashboard report.
      *
      * @since 1.0.0
-     * @param int $driver_id driver user id.
      * @return html
      */
     public function lddfw_drivers_orders_dashboard_report_query()
@@ -64,7 +72,7 @@ class LDDFW_Orders
         $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value driver_id , post_status, u.display_name driver_name , count(*) as orders 
 				from ' . $wpdb->prefix . 'posts p
 				inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
-				inner join ' . $wpdb->prefix . 'users u on u.id = pm.meta_value
+				inner join ' . $wpdb->base_prefix . 'users u on u.id = pm.meta_value
 				left join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
 				where post_type=\'shop_order\' and
 				(
@@ -85,10 +93,9 @@ class LDDFW_Orders
     }
     
     /**
-     * dashboard claim report query.
+     * Dashboard claim report query.
      *
      * @since 1.0.0
-     * @param int $driver_id driver user id.
      * @return html
      */
     public function lddfw_claim_orders_dashboard_report_query()
@@ -257,6 +264,7 @@ class LDDFW_Orders
         $params = array(
             'posts_per_page' => $posts_per_page,
             'paged'          => $paged,
+            'fields'         => 'ids',
             'post_status'    => $status,
             'post_type'      => 'shop_order',
             'meta_query'     => array(
@@ -299,72 +307,16 @@ class LDDFW_Orders
         
         if ( $wc_query->have_posts() ) {
             $html .= '<div id="lddfw_orders_table" sort_url="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '">';
+            $lddfw_order = new LDDFW_Order();
             while ( $wc_query->have_posts() ) {
                 $wc_query->the_post();
                 $orderid = get_the_ID();
                 $order = new WC_Order( $orderid );
-                $billing_address_1 = $order->get_billing_address_1();
-                $billing_address_2 = $order->get_billing_address_2();
-                $billing_city = $order->get_billing_city();
-                $billing_state = LDDFW_Order::lddfw_states( $order->get_billing_state() );
-                $billing_postcode = $order->get_billing_postcode();
-                $billing_country = $order->get_billing_country();
-                $billing_first_name = $order->get_billing_first_name();
-                $billing_last_name = $order->get_billing_last_name();
-                $billing_company = $order->get_billing_company();
-                $shipping_first_name = $order->get_shipping_first_name();
-                $shipping_last_name = $order->get_shipping_last_name();
-                $shipping_address_1 = $order->get_shipping_address_1();
-                $shipping_address_2 = $order->get_shipping_address_2();
-                $shipping_city = $order->get_shipping_city();
-                $shipping_state = LDDFW_Order::lddfw_states( $order->get_shipping_state() );
-                $shipping_postcode = $order->get_shipping_postcode();
-                $shipping_country = $order->get_shipping_country();
-                $shipping_company = $order->get_shipping_company();
-                
-                if ( in_array( "woocommerce-extra-checkout-fields-for-brazil", LDDFW_PLUGINS ) ) {
-                    // Add shipping number to address.
-                    $shipping_number = get_post_meta( $orderid, '_shipping_number', true );
-                    $shipping_address_1 .= ' ' . $shipping_number;
-                    // Add shipping number to address.
-                    $billing_number = get_post_meta( $orderid, '_billing_number', true );
-                    $billing_address_1 .= ' ' . $billing_number;
-                }
-                
-                /**
-                 * If shipping info is missing if show the billing info
-                 */
-                
-                if ( '' === $shipping_first_name && '' === $shipping_address_1 ) {
-                    $shipping_first_name = $billing_first_name;
-                    $shipping_last_name = $billing_last_name;
-                    $shipping_address_1 = $billing_address_1;
-                    $shipping_address_2 = $billing_address_2;
-                    $shipping_city = $billing_city;
-                    $shipping_state = $billing_state;
-                    $shipping_postcode = $billing_postcode;
-                    $shipping_country = $billing_country;
-                    $shipping_company = $billing_company;
-                }
-                
                 $seller_id = $store->lddfw_order_seller( $order );
-                if ( '' !== $shipping_country ) {
-                    $shipping_country = WC()->countries->countries[$shipping_country];
-                }
-                $array = [
-                    "first_name" => $shipping_first_name,
-                    "last_name"  => $shipping_last_name,
-                    "company"    => $shipping_company,
-                    "street_1"   => $shipping_address_1,
-                    "street_2"   => $shipping_address_2,
-                    "city"       => $shipping_city,
-                    "zip"        => $shipping_postcode,
-                    "country"    => $shipping_country,
-                    "state"      => $shipping_state,
-                ];
-                // Format address.
-                $shipping_map_address = lddfw_format_address( 'map_address', $array );
-                $shipping_address = lddfw_format_address( 'address', $array );
+                // Get and fromat shipping address.
+                $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
+                $shipping_map_address = lddfw_format_address( 'map_address', $shipping_array );
+                $shipping_address = lddfw_format_address( 'address', $shipping_array );
                 // Distance from origin.
                 $distance = '';
                 $origin_distance = get_post_meta( $orderid, '_lddfw_origin_distance', true );
@@ -418,72 +370,16 @@ class LDDFW_Orders
         $wc_query = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_failed_attempt_status', '' ) );
         
         if ( $wc_query->have_posts() ) {
+            $lddfw_order = new LDDFW_Order();
             while ( $wc_query->have_posts() ) {
                 $wc_query->the_post();
                 $orderid = get_the_ID();
                 $order = new WC_Order( $orderid );
-                $billing_address_1 = $order->get_billing_address_1();
-                $billing_address_2 = $order->get_billing_address_2();
-                $billing_city = $order->get_billing_city();
-                $billing_state = LDDFW_Order::lddfw_states( $order->get_billing_state() );
-                $billing_postcode = $order->get_billing_postcode();
-                $billing_country = $order->get_billing_country();
-                $billing_first_name = $order->get_billing_first_name();
-                $billing_last_name = $order->get_billing_last_name();
-                $billing_company = $order->get_billing_company();
-                $shipping_company = $order->get_shipping_company();
-                $shipping_first_name = $order->get_shipping_first_name();
-                $shipping_last_name = $order->get_shipping_last_name();
-                $shipping_address_1 = $order->get_shipping_address_1();
-                $shipping_address_2 = $order->get_shipping_address_2();
-                $shipping_city = $order->get_shipping_city();
-                $shipping_state = LDDFW_Order::lddfw_states( $order->get_shipping_state() );
-                $shipping_postcode = $order->get_shipping_postcode();
-                $shipping_country = $order->get_shipping_country();
-                
-                if ( in_array( "woocommerce-extra-checkout-fields-for-brazil", LDDFW_PLUGINS ) ) {
-                    // Add shipping number to address.
-                    $shipping_number = get_post_meta( $orderid, '_shipping_number', true );
-                    $shipping_address_1 .= ' ' . $shipping_number;
-                    // Add shipping number to address.
-                    $billing_number = get_post_meta( $orderid, '_billing_number', true );
-                    $billing_address_1 .= ' ' . $billing_number;
-                }
-                
-                /**
-                 * If shipping info is missing if show the billing info
-                 */
-                
-                if ( '' === $shipping_first_name && '' === $shipping_address_1 ) {
-                    $shipping_first_name = $billing_first_name;
-                    $shipping_last_name = $billing_last_name;
-                    $shipping_address_1 = $billing_address_1;
-                    $shipping_address_2 = $billing_address_2;
-                    $shipping_city = $billing_city;
-                    $shipping_state = $billing_state;
-                    $shipping_postcode = $billing_postcode;
-                    $shipping_country = $billing_country;
-                    $shipping_company = $billing_company;
-                }
-                
+                // Get and fromat shipping address.
+                $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
+                $shipping_address = lddfw_format_address( 'address', $shipping_array );
                 $delivered_date = get_post_meta( $orderid, 'lddfw_delivered_date', true );
                 $failed_date = get_post_meta( $orderid, 'lddfw_failed_attempt_date', true );
-                if ( '' !== $shipping_country ) {
-                    $shipping_country = WC()->countries->countries[$shipping_country];
-                }
-                $array = [
-                    "first_name" => $shipping_first_name,
-                    "last_name"  => $shipping_last_name,
-                    "company"    => $shipping_company,
-                    "street_1"   => $shipping_address_1,
-                    "street_2"   => $shipping_address_2,
-                    "city"       => $shipping_city,
-                    "zip"        => $shipping_postcode,
-                    "country"    => $shipping_country,
-                    "state"      => $shipping_state,
-                ];
-                // Format address.
-                $shipping_address = lddfw_format_address( 'address', $array );
                 // Distance from origin.
                 $distance = '';
                 $origin_distance = get_post_meta( $orderid, '_lddfw_origin_distance', true );
@@ -506,7 +402,7 @@ class LDDFW_Orders
                 if ( '' !== $delivered_date ) {
                     $html .= '<a class=\'lddfw_order_failed_date lddfw_line\' href=\'' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '\'>' . esc_html( __( 'Failed Date', 'lddfw' ) ) . ': ' . date( $date_format . ' ' . $time_format, strtotime( $failed_date ) ) . '</a>';
                 }
-                $html .= '<input style="display:none" orderid="' . $orderid . '" type="checkbox" value="' . str_replace( "'", '', $shipping_address_1 . ' ' . $shipping_city ) . '" class="lddfw_address_chk">
+                $html .= '<input style="display:none" orderid="' . $orderid . '" type="checkbox" value="' . $orderid . '" class="lddfw_address_chk">
 						</div>
 					</div>
 				</div>';
@@ -533,70 +429,14 @@ class LDDFW_Orders
         $wc_query = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_driver_assigned_status', '' ) );
         
         if ( $wc_query->have_posts() ) {
+            $lddfw_order = new LDDFW_Order();
             while ( $wc_query->have_posts() ) {
                 $wc_query->the_post();
                 $orderid = get_the_ID();
                 $order = new WC_Order( $orderid );
-                $billing_address_1 = $order->get_billing_address_1();
-                $billing_address_2 = $order->get_billing_address_2();
-                $billing_city = $order->get_billing_city();
-                $billing_state = LDDFW_Order::lddfw_states( $order->get_billing_state() );
-                $billing_postcode = $order->get_billing_postcode();
-                $billing_country = $order->get_billing_country();
-                $billing_first_name = $order->get_billing_first_name();
-                $billing_last_name = $order->get_billing_last_name();
-                $billing_company = $order->get_billing_company();
-                $shipping_company = $order->get_shipping_company();
-                $shipping_first_name = $order->get_shipping_first_name();
-                $shipping_last_name = $order->get_shipping_last_name();
-                $shipping_address_1 = $order->get_shipping_address_1();
-                $shipping_address_2 = $order->get_shipping_address_2();
-                $shipping_city = $order->get_shipping_city();
-                $shipping_state = LDDFW_Order::lddfw_states( $order->get_shipping_state() );
-                $shipping_postcode = $order->get_shipping_postcode();
-                $shipping_country = $order->get_shipping_country();
-                
-                if ( in_array( "woocommerce-extra-checkout-fields-for-brazil", LDDFW_PLUGINS ) ) {
-                    // Add shipping number to address.
-                    $shipping_number = get_post_meta( $orderid, '_shipping_number', true );
-                    $shipping_address_1 .= ' ' . $shipping_number;
-                    // Add shipping number to address.
-                    $billing_number = get_post_meta( $orderid, '_billing_number', true );
-                    $billing_address_1 .= ' ' . $billing_number;
-                }
-                
-                /**
-                 * If shipping info is missing if show the billing info
-                 */
-                
-                if ( '' === $shipping_first_name && '' === $shipping_address_1 ) {
-                    $shipping_first_name = $billing_first_name;
-                    $shipping_last_name = $billing_last_name;
-                    $shipping_address_1 = $billing_address_1;
-                    $shipping_address_2 = $billing_address_2;
-                    $shipping_city = $billing_city;
-                    $shipping_state = $billing_state;
-                    $shipping_postcode = $billing_postcode;
-                    $shipping_country = $billing_country;
-                    $shipping_company = $billing_company;
-                }
-                
-                if ( '' !== $shipping_country ) {
-                    $shipping_country = WC()->countries->countries[$shipping_country];
-                }
-                $array = [
-                    "first_name" => $shipping_first_name,
-                    "last_name"  => $shipping_last_name,
-                    "company"    => $shipping_company,
-                    "street_1"   => $shipping_address_1,
-                    "street_2"   => $shipping_address_2,
-                    "city"       => $shipping_city,
-                    "zip"        => $shipping_postcode,
-                    "country"    => $shipping_country,
-                    "state"      => $shipping_state,
-                ];
-                // Format address.
-                $shipping_address = lddfw_format_address( 'address', $array );
+                // Get and fromat shipping address.
+                $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
+                $shipping_address = lddfw_format_address( 'address', $shipping_array );
                 ++$counter;
                 $html .= '
 					<div class="lddfw_box lddfw_multi_checkbox">
@@ -667,77 +507,21 @@ class LDDFW_Orders
                     if ( strpos( $page, 'current' ) !== false ) {
                         $html .= ' active';
                     }
-                    $html .= "'> " . str_replace( "page-numbers", "page-link", $page ) . "</li>";
+                    $html .= "'> " . str_replace( 'page-numbers', 'page-link', $page ) . '</li>';
                 }
-                $html .= "</nav></div>";
+                $html .= '</nav></div>';
             }
             
             // Results.
+            $lddfw_order = new LDDFW_Order();
             while ( $wc_query->have_posts() ) {
                 $wc_query->the_post();
                 $orderid = get_the_ID();
                 $order = new WC_Order( $orderid );
-                $billing_address_1 = $order->get_billing_address_1();
-                $billing_address_2 = $order->get_billing_address_2();
-                $billing_city = $order->get_billing_city();
-                $billing_state = LDDFW_Order::lddfw_states( $order->get_billing_state() );
-                $billing_postcode = $order->get_billing_postcode();
-                $billing_country = $order->get_billing_country();
-                $billing_first_name = $order->get_billing_first_name();
-                $billing_last_name = $order->get_billing_last_name();
-                $billing_company = $order->get_billing_company();
-                $shipping_company = $order->get_shipping_company();
-                $shipping_first_name = $order->get_shipping_first_name();
-                $shipping_last_name = $order->get_shipping_last_name();
-                $shipping_address_1 = $order->get_shipping_address_1();
-                $shipping_address_2 = $order->get_shipping_address_2();
-                $shipping_city = $order->get_shipping_city();
-                $shipping_state = LDDFW_Order::lddfw_states( $order->get_shipping_state() );
-                $shipping_postcode = $order->get_shipping_postcode();
-                $shipping_country = $order->get_shipping_country();
-                
-                if ( in_array( "woocommerce-extra-checkout-fields-for-brazil", LDDFW_PLUGINS ) ) {
-                    // Add shipping number to address.
-                    $shipping_number = get_post_meta( $orderid, '_shipping_number', true );
-                    $shipping_address_1 .= ' ' . $shipping_number;
-                    // Add shipping number to address.
-                    $billing_number = get_post_meta( $orderid, '_billing_number', true );
-                    $billing_address_1 .= ' ' . $billing_number;
-                }
-                
-                /**
-                 * If shipping info is missing if show the billing info
-                 */
-                
-                if ( '' === $shipping_first_name && '' === $shipping_address_1 ) {
-                    $shipping_first_name = $billing_first_name;
-                    $shipping_last_name = $billing_last_name;
-                    $shipping_address_1 = $billing_address_1;
-                    $shipping_address_2 = $billing_address_2;
-                    $shipping_city = $billing_city;
-                    $shipping_state = $billing_state;
-                    $shipping_postcode = $billing_postcode;
-                    $shipping_country = $billing_country;
-                    $shipping_company = $billing_company;
-                }
-                
+                // Get and fromat shipping address.
+                $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
+                $shipping_address = lddfw_format_address( 'address', $shipping_array );
                 $delivered_date = get_post_meta( $orderid, 'lddfw_delivered_date', true );
-                if ( '' !== $shipping_country ) {
-                    $shipping_country = WC()->countries->countries[$shipping_country];
-                }
-                $array = [
-                    "first_name" => $shipping_first_name,
-                    "last_name"  => $shipping_last_name,
-                    "company"    => $shipping_company,
-                    "street_1"   => $shipping_address_1,
-                    "street_2"   => $shipping_address_2,
-                    "city"       => $shipping_city,
-                    "zip"        => $shipping_postcode,
-                    "country"    => $shipping_country,
-                    "state"      => $shipping_state,
-                ];
-                // Format address.
-                $shipping_address = lddfw_format_address( 'address', $array );
                 // Distance from origin.
                 $distance = '';
                 $origin_distance = get_post_meta( $orderid, '_lddfw_origin_distance', true );
@@ -760,7 +544,7 @@ class LDDFW_Orders
                 if ( '' !== $delivered_date ) {
                     $html .= '<a class="lddfw_order_delivered_date lddfw_line" href="' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '">' . esc_html( __( 'Delivered Date', 'lddfw' ) ) . ': ' . date( $date_format . ' ' . $time_format, strtotime( $delivered_date ) ) . '</a>';
                 }
-                $html .= '<input style="display:none" orderid="' . $orderid . '" type="checkbox" value="' . str_replace( "'", '', $shipping_address_1 . ' ' . $shipping_city ) . '" class="address_chk">
+                $html .= '<input style="display:none" orderid="' . $orderid . '" type="checkbox" value="' . $orderid . '" class="address_chk">
 						</div>
 					</div>
 				</div>';
@@ -774,9 +558,9 @@ class LDDFW_Orders
                     if ( strpos( $page, 'current' ) !== false ) {
                         $html .= ' active';
                     }
-                    $html .= "'> " . str_replace( "page-numbers", "page-link", $page ) . "</li>";
+                    $html .= "'> " . str_replace( 'page-numbers', 'page-link', $page ) . '</li>';
                 }
-                $html .= "</nav></div>";
+                $html .= '</nav></div>';
             }
         
         } else {

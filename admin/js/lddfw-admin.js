@@ -14,14 +14,15 @@ jQuery(document).ready(
             }
         }
 
-        $("#lddfw_dates_range").change(function() {
-            lddfw_dates_range()
-        });
+        $("#lddfw_dates_range").change(
+            function() {
+                lddfw_dates_range()
+            }
+        );
 
         if ($("#lddfw_dates_range").length) {
             lddfw_dates_range();
         }
-
 
         
 
@@ -45,8 +46,6 @@ jQuery(document).ready(
                 checkbox_toggle($(this))
             }
         );
-
-
 
         $(".lddfw_copy_template_to_textarea").click(
             function() {

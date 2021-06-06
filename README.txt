@@ -12,6 +12,10 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Improve the way you deliver, manage drivers, assign drivers to orders, send SMS and email notifications, routes planning, navigation & more!
 
 == Description ==
+[youtube https://www.youtube.com/watch?v=lvMRSKTU0Ro]
+* The video includes premium features.
+## Improve the way you deliver, manage drivers, assign drivers to orders, send SMS and email notifications, routes planning, navigation & more!
+
 
 ## LOCAL DELIVERY DRIVERS FOR WOOCOMMERCE
 The Local Delivery Drivers for WooCommerce plugin let you assign delivery drivers to orders and lets delivery drivers manage their deliveries with a mobile-friendly panel.
@@ -65,9 +69,9 @@ For example:
 * Laundry and Dry Cleaning Services
 * Anything else
 
-## PREMIUM FEATURES
-
-[Local Delivery Drivers for WooCommerce Premium](https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/) includes the following additional features:
+## * PREMIUM FEATURES
+Check out the [Local Delivery Drivers for WooCommerce Premium](https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/) plugin.
+The premium plugin includes the following additional features:
 
 ## Fully Admin Drivers Dashboard.
 The dashboard lets you have a better view of all your drivers and orders.
@@ -126,7 +130,7 @@ This great feature lets you add order text custom fields to the driver’s panel
 
 ## Multivendor marketplace plugins support.
 The plugin support multivendor plugins like dokan, wcfm and wcmp.
-The drivers can see the vendor store info, call and navigate to their location.
+The drivers can see the vendors pickup addresses, call and navigate to their locations.
 
 ## SMS & EMAILS NOTIFICATIONS.
 Delivery drivers and customers are notified by emails and SMS,
@@ -136,6 +140,9 @@ SMS notifications are sending with the Twilio SMS provider.
 * SMS to the customer when the order is out for delivery.
 * Email to the delivery driver when a new order is assigned.
 * Email to the customer when the order is out for delivery and on the failed delivery attempt.
+* Email to the vendor when a new driver has been assigned to his order.
+* Email to the admin when a new driver has been claimed an order.
+
 
 ## DELIVERY DRIVER’S APPLICATION
 Delivery drivers can apply to become a delivery driver.
@@ -253,7 +260,7 @@ Not at all. This plugin is straightforward to use.
 * Add: Premium - Proof of Delivery - photo
 * Add: Premium - Customer order page - drivers details + call the driver
 * Add: Premium - Customer emails - drivers details + call the driver
-* Add: Premium - Drivers photo, veichel type, licence number.
+* Add: Premium - Drivers photo, veichel type, license number.
 
 = 1.3.1 =
 * Fix: Driver upload photo button.
@@ -330,6 +337,26 @@ Not at all. This plugin is straightforward to use.
 * Tweak: Premium - Enable auto-assigns and claim orders options for orders that contain virtual items.
 * Tweak: Premium - New Settings: Driver permission, show and hide prices, order products, commission on the driver panel.
 
+= 1.7.1 =
+* Fix: Premium - round commission.
+* Fix: Premium - texts.
+* Fix: Hide costs from order page.
+
+= 1.7.2 =
+* Fix: Premium - route error.
+
+= 1.7.4 =
+* Add: Texts.
+* Fix: Improve query performance.
+* Fix: Improve code quality.
+* Fix: PHP Notices.
+* Fix: Freemius SDK for add-ons.
+* Fix: WordPress coding standards.
+* Add: Premium - New custom field section - order pickup.  
+* Add: Premium - Route address statues.
+* Tweak: Premium - Multisite network support.
+* Tweak: Premium - New email notifications: email to the vendor when a delivery driver has been assigned to order.
+* Tweak: Premium - New email notifications: email to the admin when a new driver has been claimed order.
 
 == Upgrade Notice ==
 
@@ -393,7 +420,7 @@ Not at all. This plugin is straightforward to use.
 * Add: Premium - Proof of Delivery - photo
 * Add: Premium - Customer order page - drivers details + call the driver
 * Add: Premium - Customer emails - drivers details + call the driver
-* Add: Premium - Drivers photo, veichel type, licence number.
+* Add: Premium - Drivers photo, veichel type, license number.
 
 = 1.3.1 =
 * Fix: Driver upload photo button.
@@ -465,6 +492,15 @@ Not at all. This plugin is straightforward to use.
 * Tweak: Premium - New Commission - distance-based pricing.
 * Tweak: Premium - Enable auto-assigns and claim orders options for orders that contain virtual items.
 * Tweak: Premium - New Settings: Driver permission, show and hide prices, order products, commission on the driver panel.
+
+= 1.7.1 =
+* Fix: Premium - round commission.
+* Fix: Premium - texts.
+* Fix: Hide costs from order page.
+
+= 1.7.2 =
+* Fix: Premium - route error.
+
 
 
 
