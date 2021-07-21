@@ -159,9 +159,8 @@ class LDDFW_Screens
      */
     public function lddfw_out_for_delivery_screen( $driver_id )
     {
-        global  $lddfw_out_for_delivery_status_name ;
+        global  $lddfw_out_for_delivery_status_name, $lddfw_out_for_delivery_counter ;
         $orders = new LDDFW_Orders();
-        $orders_counter = $orders->lddfw_out_for_delivery_orders_counter( $driver_id );
         $title = $lddfw_out_for_delivery_status_name;
         $back_url = lddfw_drivers_page_url( 'lddfw_screen=dashboard' );
         $html = $this->lddfw_header( $title, $back_url );
@@ -329,16 +328,15 @@ class LDDFW_Screens
      */
     public function lddfw_assign_to_driver_screen( $driver_id )
     {
-        global  $lddfw_driver_assigned_status_name ;
+        global  $lddfw_driver_assigned_status_name, $lddfw_assign_to_driver_counter ;
         $title = $lddfw_driver_assigned_status_name;
         $back_url = lddfw_drivers_page_url( 'lddfw_screen=dashboard' );
         $html = $this->lddfw_header( $title, $back_url );
         $orders = new LDDFW_Orders();
-        $array = $orders->lddfw_assign_to_driver_count_query( $driver_id );
         $html .= '<div id="lddfw_content" class="container lddfw_page_content">
 		<div class="row">';
         
-        if ( !empty($array) ) {
+        if ( 0 < $lddfw_assign_to_driver_counter ) {
             $html .= '
 			<div class="col-12">
 				<h1>' . esc_html( __( 'Mark orders as out for delivery', 'lddfw' ) ) . '</h1>
@@ -360,7 +358,7 @@ class LDDFW_Screens
         $html .= ' </div>
 	  </div>
 	</div>';
-        if ( !empty($array) ) {
+        if ( 0 < $lddfw_assign_to_driver_counter ) {
             $html .= '
 		<div class="lddfw_footer_buttons">
 			<div class="container">
@@ -437,7 +435,6 @@ class LDDFW_Screens
         $html .= '</div>';
         // Driver report.
         $report = new LDDFW_Reports();
-        $refund_array = $report->lddfw_drivers_refund_query( $from_date, $to_date, $driver_id );
         $report_array = $report->lddfw_drivers_commission_query( $from_date, $to_date, $driver_id );
         $orders_price = 0;
         $shipping_price = 0;
@@ -519,7 +516,7 @@ class LDDFW_Screens
         // Check if valid order number.
         
         if ( get_post_type( $lddfw_order_id ) === 'shop_order' ) {
-            $order = new WC_Order( $lddfw_order_id );
+            $order = wc_get_order( $lddfw_order_id );
             $order_driverid = get_post_meta( $lddfw_order_id, 'lddfw_driverid', true );
             $order_status = $order->get_status();
             // Set back url.

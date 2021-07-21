@@ -1,0 +1,390 @@
+<?php
+/**
+ * Update post meta.
+ *
+ * @return void
+ */
+function lddfw_update_post_meta( $order_id, $key, $value ){
+	update_post_meta( $order_id, $key, $value );
+	lddfw_update_sync_order( $order_id, $key, $value );
+}
+
+/**
+ * Delete post meta.
+ *
+ * @return void
+ */
+function lddfw_delete_post_meta( $order_id, $key ){
+	delete_post_meta( $order_id, $key );
+	lddfw_update_sync_order( $order_id, $key, '0' );
+}
+
+/**
+ * Update a order row from sync table when a order is updated.
+ *
+ * @global object $wpdb
+ * @param type $order_id
+ */
+function lddfw_update_sync_order( $order_id, $key, $value ) {
+    global $wpdb;
+
+	$column ='';
+	switch ( $key ) {
+		case 'lddfw_order_sort':
+			$column = 'order_sort';
+			break;
+		case 'lddfw_delivered_date':
+			$column = 'delivered_date';
+			break;
+		case 'lddfw_driverid':
+			$column = 'driver_id';
+			break;
+		case 'lddfw_driver_commission':
+			$column = 'driver_commission';
+			break;
+		case 'order_refund_amount':
+			$column = 'order_refund_amount';
+			break;
+	}
+
+	if ( '' !== $column ){
+
+		if ( ! lddfw_is_order_already_exists( $order_id ) ) {
+			lddfw_insert_orderid_to_sync_order( $order_id );
+		}
+
+		$table_name  = $wpdb->prefix."lddfw_orders";
+		$wpdb->query( $wpdb->prepare("UPDATE $table_name
+			SET $column = %s
+			WHERE order_id = %s",$value, $order_id)
+		);
+	}
+}
+
+
+/**
+ * Update order row in sync table.
+ *
+ * @global object $wpdb
+ * @param type $order_id
+ */
+function lddfw_update_all_sync_order( $order ){
+	global $wpdb;
+	$table_name = $wpdb->prefix . 'lddfw_orders';
+	$store      = new LDDFW_Store();
+	$seller_id  = $store->lddfw_order_seller( $order );
+	$city 		= ( ! empty ( $order->get_shipping_city() ) ) ? $order->get_shipping_city() : $order->get_billing_city();
+	$refund 	= $order->get_total_refunded();
+	$wpdb->query( $wpdb->prepare("UPDATE $table_name
+	 SET
+			driver_id   = %d,
+			seller_id   = %d,
+			order_total = %f,
+			driver_commission = %f,
+			delivered_date = %s,
+			order_sort = %d,
+			order_refund_amount = %f,
+			order_shipping_amount = %f,
+			order_shipping_city = %s
+	 WHERE order_id = %s",
+	 		$order->get_meta('lddfw_driverid'),
+			$seller_id,
+		 	$order->get_total(),
+		 	$order->get_meta('lddfw_driver_commission'),
+		 	$order->get_meta('lddfw_delivered_date'),
+		 	$order->get_meta('lddfw_order_sort'),
+		 	$refund,
+		 	$order->get_shipping_total(),
+		 	$city,
+			$order->get_id() )
+		);
+
+}
+
+
+ /**
+     * Delete  orders and from lddfw sync table when a order is deleted
+     *
+     * @param int $post_id
+     */
+     function lddfw_admin_on_delete_order( $post_id ) {
+        $post = get_post( $post_id );
+
+        if ( 'shop_order' == $post->post_type ) {
+            lddfw_delete_sync_order( $post_id );
+
+            $sub_orders = get_children(
+                array(
+					'post_parent' => $post_id,
+					'post_type'   => 'shop_order',
+                )
+            );
+            if ( $sub_orders ) {
+                foreach ( $sub_orders as $order_post ) {
+					lddfw_delete_sync_order( $order_post->ID );
+                }
+            }
+        }
+    }
+
+
+/**
+ * Delete a order row from sync table when a order is deleted from WooCommerce.
+ *
+ * @global object $wpdb
+ * @param type $order_id
+ */
+function lddfw_delete_sync_order( $order_id ) {
+    global $wpdb;
+    $wpdb->delete( $wpdb->prefix . 'lddfw_orders', array( 'order_id' => $order_id ) );
+}
+
+/**
+ * Insert new order to sync table.
+ *
+ * @global object $wpdb
+ * @param type $order_id
+ */
+function lddfw_insert_sync_order_by_id( $order_id ) {
+	global $wpdb;
+	$order = wc_get_order( $order_id );
+
+	if ( lddfw_is_order_already_exists( $order_id ) ) {
+		lddfw_update_all_sync_order( $order );
+        return;
+    }
+
+	lddfw_insert_sync_order( $order );
+}
+
+
+/**
+ * Check if an order with same id is exists in database
+ *
+ * @param  int order_id
+ *
+ * @return boolean
+ */
+function lddfw_is_order_already_exists( $id ) {
+    global $wpdb;
+
+    if ( ! $id || ! is_numeric( $id ) ) {
+        return false;
+    }
+
+    $order_id = $wpdb->get_var( $wpdb->prepare( "SELECT order_id FROM {$wpdb->prefix}lddfw_orders WHERE order_id=%d LIMIT 1", $id ) );
+
+    return $order_id ? true : false;
+}
+
+
+/**
+ * Insert a order row to sync table.
+ *
+ * @global object $wpdb
+ * @param type $order_id
+ */
+function lddfw_insert_orderid_to_sync_order( $order_id ){
+	global $wpdb;
+	$table_name = $wpdb->prefix . 'lddfw_orders';
+	$wpdb->insert( $table_name, [ 'order_id' => $order_id, ], [ '%d' ]);
+}
+
+/**
+ * Insert a order row to sync table.
+ *
+ * @global object $wpdb
+ * @param type $order_id
+ */
+function lddfw_insert_sync_order( $order ){
+	global $wpdb;
+	$table_name = $wpdb->prefix . 'lddfw_orders';
+	$store      = new LDDFW_Store();
+	$seller_id = $store->lddfw_order_seller( $order );
+	$city 		= ( ! empty ( $order->get_shipping_city() ) ) ? $order->get_shipping_city() : $order->get_billing_city();
+	$order_date = ( ! empty ( $order->get_date_created() ) ) ? $order->get_date_created()->format( 'Y-m-d H:i:s' ) : '';
+	$order_status = $order->get_status();
+	// make sure order status contains "wc-" prefix
+	if ( stripos( $order_status, 'wc-' ) === false ) {
+		$order_status = 'wc-' . $order_status;
+	}
+
+	// Delete duplicate orders.
+	lddfw_delete_sync_order( $order->get_id() );
+
+	$wpdb->insert(
+		$table_name,
+		[
+			'order_id'     => $order->get_id(),
+			'driver_id'    => $order->get_meta('lddfw_driverid'),
+			'seller_id'    => $seller_id,
+			'order_total'  => $order->get_total(),
+			'driver_commission' => $order->get_meta('lddfw_driver_commission'),
+			'delivered_date' => $order->get_meta('lddfw_delivered_date'),
+			'order_sort' => $order->get_meta('lddfw_order_sort'),
+			'order_refund_amount' => $order->get_total_refunded(),
+			'order_shipping_amount' => $order->get_shipping_total(),
+			'order_shipping_city'=> $city,
+		],
+		[
+			'%d',
+			'%d',
+			'%d',
+			'%f',
+			'%f',
+			'%s',
+			'%d',
+			'%f',
+			'%f',
+			'%s',
+		]
+	);
+}
+
+	/**
+     * Create order sync table
+     *
+     * @return void
+     */
+    function lddfw_create_sync_table() {
+        global $wpdb;
+		include_once ABSPATH . 'wp-admin/includes/upgrade.php';
+
+		$sql = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}lddfw_orders` (
+          `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+          `order_id` bigint(20) DEFAULT 0,
+          `driver_id` bigint(20) DEFAULT 0,
+		  `seller_id` bigint(20) DEFAULT 0,
+		  `order_total` decimal(19,4) DEFAULT 0,
+		  `order_refund_amount` decimal(19,4) DEFAULT 0,
+		  `order_sort` bigint(20) DEFAULT 0,
+		  `order_shipping_amount` decimal(19,4) DEFAULT 0,
+		  `order_shipping_city` varchar(200) DEFAULT NULL,
+		  `driver_commission` decimal(19,4) DEFAULT 0,
+		  `delivered_date` varchar(50) DEFAULT NULL,
+          PRIMARY KEY (`id`),
+          KEY `order_id` (`order_id`),
+          KEY `driver_id` (`driver_id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+        dbDelta( $sql );
+    }
+
+	/**
+     * Check plugin db
+     *
+     * @return void
+     */
+	function lddfw_update_db_check(){
+		if ( '2' !== get_option( 'lddfw_sync_table', '' ) ) {
+			lddfw_create_sync_table();
+			lddfw_sync_table();
+		}
+	}
+
+	/**
+     * Sync table
+     *
+     * @return void
+     */
+	function lddfw_sync_table() {
+		global $wpdb;
+
+			// If plugin has been upgraded we sync table once.
+			if ( '2' !== get_option( 'lddfw_sync_table', '' ) ) {
+				$wpdb->query( "TRUNCATE TABLE {$wpdb->prefix}lddfw_orders" );
+
+				// Sync plugin data.
+				$wpdb->query( '
+				insert into ' .  $wpdb->prefix . 'lddfw_orders (
+					order_id,
+					driver_id,
+					delivered_date,
+					driver_commission,
+					order_sort
+				)
+				select p.ID,
+				pm.meta_value,
+				pm2.meta_value,
+				IFNULL ( pm3.meta_value , 0 ),
+				IFNULL ( pm4.meta_value , 0)
+				from ' . $wpdb->prefix . 'posts p
+				inner join ' . $wpdb->prefix . 'postmeta pm on p.ID = pm.post_id and pm.meta_key = \'lddfw_driverid\' and pm.meta_value <> \'\'
+				left join ' . $wpdb->prefix . 'postmeta pm2 on p.ID = pm2.post_id and pm2.meta_key = \'lddfw_delivered_date\'
+				left join ' . $wpdb->prefix . 'postmeta pm3 on p.ID = pm3.post_id and pm3.meta_key = \'lddfw_driver_commission\'
+				left join ' . $wpdb->prefix . 'postmeta pm4 on p.ID = pm4.post_id and pm4.meta_key = \'lddfw_order_sort\'
+				group by p.ID');
+
+
+				//Remove duplicate orders.
+				$wpdb->query( 'delete t1 from ' . $wpdb->prefix . 'lddfw_orders t1 
+				INNER JOIN ' . $wpdb->prefix . 'lddfw_orders t2
+				WHERE
+    			t1.id < t2.id AND
+    			t1.order_id = t2.order_id');
+
+				// Sync order data.
+				$wpdb->query( 'UPDATE ' .  $wpdb->prefix . 'lddfw_orders o
+				left join ' . $wpdb->prefix . 'postmeta pm4 on o.order_id = pm4.post_id and pm4.meta_key = \'_order_total\'
+				left join ' . $wpdb->prefix . 'postmeta pm5 on o.order_id = pm5.post_id and pm5.meta_key = \'_order_shipping\'
+				left join ' . $wpdb->prefix . 'posts p2 on o.order_id=p2.post_parent and p2.post_type = \'shop_order_refund\'
+				left join ' . $wpdb->prefix . 'postmeta pm6 on p2.id=pm6.post_id and pm6.meta_key = \'_refund_amount\'
+				SET
+				o.order_total           = IFNULL ( pm4.meta_value , 0),
+				o.order_shipping_amount = IFNULL ( pm5.meta_value , 0),
+				o.order_refund_amount   = IFNULL ( pm6.meta_value , 0)
+				');
+
+
+				// Sync order shipping cities.
+				$wpdb->query( 'UPDATE ' .  $wpdb->prefix . 'lddfw_orders o
+				left join ' . $wpdb->prefix . 'postmeta pm4 on o.order_id = pm4.post_id and pm4.meta_key = \'_shipping_city\'
+				left join ' . $wpdb->prefix . 'postmeta pm5 on o.order_id = pm5.post_id and pm5.meta_key = \'_billing_city\'
+				SET
+				o.order_shipping_city = CASE WHEN pm4.meta_value = \'\' Or pm4.meta_value IS NULL THEN pm5.meta_value else pm4.meta_value END
+				');
+
+				// Sync seller
+				switch ( LDDFW_MULTIVENDOR ) {
+					case 'dokan':
+						$wpdb->query( 'UPDATE ' .  $wpdb->prefix . 'lddfw_orders o
+						INNER JOIN ' . $wpdb->prefix . 'postmeta pm ON pm.post_iD = o.order_id and pm.meta_key = \'_dokan_vendor_id\'
+						SET o.seller_id = IFNULL ( pm.meta_value , 0 )
+						');
+						break;
+					case 'wcmp':
+						$wpdb->query( 'UPDATE ' .  $wpdb->prefix . 'lddfw_orders o
+						INNER JOIN ' . $wpdb->prefix . 'postmeta pm ON pm.post_iD = o.order_id and pm.meta_key = \'_vendor_id\'
+						SET o.seller_id = IFNULL ( pm.meta_value , 0 )
+						');
+						break;
+					case 'wcfm':
+						$wpdb->query( 'UPDATE ' .  $wpdb->prefix . 'lddfw_orders o
+						INNER JOIN ' . $wpdb->prefix . 'wcfm_marketplace_orders pm ON pm.order_id = o.order_id
+						SET o.seller_id = IFNULL ( pm.vendor_id , 0 )
+						');
+						break;
+				}
+
+				// Add option that sync table has been synced
+				update_option( 'lddfw_sync_table', '2' );
+			}
+	}
+
+	/**
+     * Update refund in sync table.
+     *
+     * @return void
+     */
+	function lddfw_woocommerce_order_refunded( $order_id, $refund_id ){
+
+		// Insert order_id to sync table if not exist.
+		if ( ! lddfw_is_order_already_exists( $order_id ) ) {
+			lddfw_insert_orderid_to_sync_order( $order_id );
+		}
+
+		// Update order on sync table.
+		$order = wc_get_order( $order_id );
+		lddfw_update_all_sync_order( $order );
+	}
+
+?>

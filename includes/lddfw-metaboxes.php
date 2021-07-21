@@ -163,7 +163,7 @@ function lddfw_driver_save_order_details( $post_id, $post )
             /**
              * Delete if blank
              */
-            delete_post_meta( $post->ID, $key );
+            lddfw_delete_post_meta( $post->ID, $key );
         }
     }
 }

@@ -30,6 +30,16 @@ class LDDFW_Activator
      */
     public function lddfw_set_options()
     {
+        // Create sync table.
+        lddfw_create_sync_table();
+        
+        if ( !get_option( 'lddfw_delivery_drivers_page' ) ) {
+            update_option( 'lddfw_sync_table', '2' );
+        } else {
+            // Sync data to table.
+            lddfw_sync_table();
+        }
+        
         // Create a delivery driver role.
         add_role( 'driver', 'Delivery driver', array(
             'read'         => true,

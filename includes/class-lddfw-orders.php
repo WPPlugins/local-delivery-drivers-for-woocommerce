@@ -35,13 +35,13 @@ class LDDFW_Orders
         $orders_count = get_transient( $transient_key );
         
         if ( false === $orders_count ) {
-            $orders_count = $wpdb->get_results( $wpdb->prepare( 'select post_status , count(*) as orders from ' . $wpdb->prefix . 'posts p
-					inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\' and pm.meta_value = %s
-					left join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
-					where post_type=\'shop_order\' and
+            $orders_count = $wpdb->get_results( $wpdb->prepare( 'SELECT post_status , count(p.ID) as orders  FROM ' . $wpdb->prefix . 'posts p
+					INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON p.ID = o.order_id
+					WHERE
+					p.post_type = \'shop_order\' AND driver_id = %d AND
 					(
 						post_status in (%s,%s,%s) or
-						( post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
+						( post_status = %s AND CAST(delivered_date AS DATE) BETWEEN %s AND %s )
 					)
 					group by post_status', array(
                 $driver_id,
@@ -69,18 +69,19 @@ class LDDFW_Orders
     public function lddfw_drivers_orders_dashboard_report_query()
     {
         global  $wpdb ;
-        $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value driver_id , post_status, u.display_name driver_name , count(*) as orders 
-				from ' . $wpdb->prefix . 'posts p
-				inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
-				inner join ' . $wpdb->base_prefix . 'users u on u.id = pm.meta_value
-				left join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
-				where post_type=\'shop_order\' and
+        $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
+				driver_id, post_status, u.display_name driver_name , count(p.ID) as orders
+				FROM ' . $wpdb->prefix . 'posts p
+				INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON p.ID = o.order_id
+				INNER JOIN ' . $wpdb->base_prefix . 'users u ON u.id = o.driver_id
+				WHERE
+				p.post_type = \'shop_order\' AND  
 				(
-					post_status in (%s,%s,%s) or
-					( post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
+					post_status in (%s,%s,%s) OR
+					( post_status = %s AND CAST(delivered_date AS DATE) BETWEEN %s AND %s )
 				)
-				group by pm.meta_value, post_status
-				order by pm.meta_value ', array(
+				group by driver_id, post_status
+				order by driver_id ', array(
             get_option( 'lddfw_driver_assigned_status', '' ),
             get_option( 'lddfw_out_for_delivery_status', '' ),
             get_option( 'lddfw_failed_attempt_status', '' ),
@@ -126,6 +127,7 @@ class LDDFW_Orders
      *
      * @since 1.0.0
      * @param int $driver_id driver user id.
+     * @deprecated 1.7.5
      * @return array
      */
     public function lddfw_assign_to_driver_count_query( $driver_id )
@@ -139,7 +141,7 @@ class LDDFW_Orders
     }
     
     /**
-     * Assign to driver count query.
+     * Orders query.
      *
      * @since 1.0.0
      * @param int    $driver_id driver user id.
@@ -149,66 +151,16 @@ class LDDFW_Orders
      */
     public function lddfw_orders_query( $driver_id, $status, $screen = null )
     {
-        $posts_per_page = -1;
-        $paged = 1;
-        $sort_array = array(
-            'sort_meta_not_exist'      => 'ASC',
-            'sort_city_meta_not_exist' => 'ASC',
-        );
-        $relation_array = array(
-            'relation' => 'or',
-            array(
-            'sort_city_meta_not_exist' => array(
-            'key'     => '_shipping_city',
-            'compare' => 'NOT EXISTS',
-        ),
-        ),
-            array(
-            'sort_city_meta_exist' => array(
-            'key'     => '_shipping_city',
-            'compare' => 'EXISTS',
-        ),
-        ),
-            array(
-            'sort_meta_exist' => array(
-            'key'     => 'lddfw_order_sort',
-            'compare' => 'EXISTS',
-            'type'    => 'NUMERIC',
-        ),
-        ),
-            array(
-            'sort_meta_not_exist' => array(
-            'key'     => 'lddfw_order_sort',
-            'compare' => 'NOT EXISTS',
-            'type'    => 'NUMERIC',
-        ),
-        ),
-        );
+        global  $wpdb ;
+        $result = '';
         
-        if ( 'claim_orders' === $screen ) {
-            $sort_array = array();
-            $relation_array = array();
-            $array = array( array(
-                'relation' => 'or',
-                array(
-                'key'     => 'lddfw_driverid',
-                'value'   => '-1',
-                'compare' => '=',
-            ),
-                array(
-                'key'     => 'lddfw_driverid',
-                'value'   => '',
-                'compare' => '=',
-            ),
-                array(
-                'key'     => 'lddfw_driverid',
-                'compare' => 'NOT EXISTS',
-            ),
-            ) );
-        } elseif ( 'delivered' === $screen ) {
+        if ( 'delivered' === $screen ) {
             global  $lddfw_dates, $lddfw_page ;
-            $posts_per_page = 20;
-            $paged = $lddfw_page;
+            $limit = 25;
+            if ( $lddfw_page === '' ) {
+                $lddfw_page = 0;
+            }
+            $offset = ( $lddfw_page > 0 ? $limit * $lddfw_page - $limit : 0 );
             
             if ( '' === $lddfw_dates ) {
                 $from_date = date_i18n( 'Y-m-d' );
@@ -233,48 +185,51 @@ class LDDFW_Orders
             
             }
             
-            $array = array(
-                'relation' => 'and',
-                array(
-                'key'     => 'lddfw_driverid',
-                'value'   => $driver_id,
-                'compare' => '=',
-            ),
-                array(
-                'key'     => 'lddfw_delivered_date',
-                'value'   => $from_date,
-                'compare' => '>=',
-                'type'    => 'DATE',
-            ),
-                array(
-                'key'     => 'lddfw_delivered_date',
-                'value'   => $to_date,
-                'compare' => '<=',
-                'type'    => 'DATE',
-            ),
-            );
+            $orders = $wpdb->get_results( $wpdb->prepare( 'SELECT p.ID FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
+					ON p.ID = o.order_id
+					WHERE
+					p.post_type = \'shop_order\'
+					AND p.post_status = %s
+					AND driver_id = %d
+					AND CAST(delivered_date AS DATE) BETWEEN %s AND %s
+					GROUP BY p.ID
+					ORDER BY delivered_date desc
+					LIMIT %d OFFSET %d', array(
+                $status,
+                $driver_id,
+                $from_date,
+                $to_date,
+                $limit,
+                $offset
+            ) ) );
+            $orders_counter = $wpdb->get_results( $wpdb->prepare( 'SELECT COUNT(p.ID) as orders FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
+					ON p.ID = o.order_id
+					WHERE
+					p.post_type = \'shop_order\'
+					AND p.post_status = %s
+					AND driver_id = %d
+					AND CAST(delivered_date AS DATE) BETWEEN %s AND %s
+					', array(
+                $status,
+                $driver_id,
+                $from_date,
+                $to_date
+            ) ) );
+            if ( !empty($orders) ) {
+                $result = array( $orders, $orders_counter );
+            }
         } else {
-            $array = array(
-                'key'     => 'lddfw_driverid',
-                'value'   => $driver_id,
-                'compare' => '=',
-            );
+            $result = $wpdb->get_results( $wpdb->prepare( 'SELECT p.ID FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
+					ON p.ID = o.order_id
+					WHERE
+					p.post_type = \'shop_order\'
+					AND p.post_status = %s
+					AND driver_id = %d
+					GROUP BY p.ID
+					ORDER BY order_sort,order_shipping_city
+					', array( $status, $driver_id ) ) );
         }
         
-        $params = array(
-            'posts_per_page' => $posts_per_page,
-            'paged'          => $paged,
-            'fields'         => 'ids',
-            'post_status'    => $status,
-            'post_type'      => 'shop_order',
-            'meta_query'     => array(
-            'relation' => 'AND',
-            $relation_array,
-            $array,
-        ),
-            'orderby'        => $sort_array,
-        );
-        $result = new WP_Query( $params );
         return $result;
     }
     
@@ -282,6 +237,7 @@ class LDDFW_Orders
      * Out for delivery orders counter.
      *
      * @since 1.0.0
+     * @deprecated 1.7.5
      * @param int $driver_id driver user id.
      * @return object
      */
@@ -303,15 +259,14 @@ class LDDFW_Orders
         $html = '';
         $store = new LDDFW_Store();
         $counter = 0;
-        $wc_query = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_out_for_delivery_status', '' ) );
+        $results = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_out_for_delivery_status', '' ) );
         
-        if ( $wc_query->have_posts() ) {
+        if ( !empty($results) ) {
             $html .= '<div id="lddfw_orders_table" sort_url="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '">';
             $lddfw_order = new LDDFW_Order();
-            while ( $wc_query->have_posts() ) {
-                $wc_query->the_post();
-                $orderid = get_the_ID();
-                $order = new WC_Order( $orderid );
+            foreach ( $results as $result ) {
+                $orderid = $result->ID;
+                $order = wc_get_order( $orderid );
                 $seller_id = $store->lddfw_order_seller( $order );
                 // Get and fromat shipping address.
                 $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
@@ -367,14 +322,13 @@ class LDDFW_Orders
         $time_format = lddfw_date_format( 'time' );
         $html = '<div id=\'lddfw_orders_table\' >';
         $counter = 0;
-        $wc_query = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_failed_attempt_status', '' ) );
+        $results = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_failed_attempt_status', '' ) );
         
-        if ( $wc_query->have_posts() ) {
+        if ( !empty($results) ) {
             $lddfw_order = new LDDFW_Order();
-            while ( $wc_query->have_posts() ) {
-                $wc_query->the_post();
-                $orderid = get_the_ID();
-                $order = new WC_Order( $orderid );
+            foreach ( $results as $result ) {
+                $orderid = $result->ID;
+                $order = wc_get_order( $orderid );
                 // Get and fromat shipping address.
                 $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
                 $shipping_address = lddfw_format_address( 'address', $shipping_array );
@@ -426,14 +380,13 @@ class LDDFW_Orders
     {
         $html = '';
         $counter = 0;
-        $wc_query = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_driver_assigned_status', '' ) );
+        $results = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_driver_assigned_status', '' ) );
         
-        if ( $wc_query->have_posts() ) {
+        if ( !empty($results) ) {
             $lddfw_order = new LDDFW_Order();
-            while ( $wc_query->have_posts() ) {
-                $wc_query->the_post();
-                $orderid = get_the_ID();
-                $order = new WC_Order( $orderid );
+            foreach ( $results as $result ) {
+                $orderid = $result->ID;
+                $order = wc_get_order( $orderid );
                 // Get and fromat shipping address.
                 $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
                 $shipping_address = lddfw_format_address( 'address', $shipping_array );
@@ -478,15 +431,17 @@ class LDDFW_Orders
         $date_format = lddfw_date_format( 'date' );
         $time_format = lddfw_date_format( 'time' );
         $counter = 0;
-        $wc_query = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_delivered_status', '' ), 'delivered' );
+        $array = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_delivered_status', '' ), 'delivered' );
         
-        if ( $wc_query->have_posts() ) {
+        if ( !empty($array) ) {
+            $results = $array[0];
             // Pagination.
+            $max_per_page = 25;
             global  $lddfw_page, $lddfw_dates ;
             $base = lddfw_drivers_page_url( 'lddfw_screen=delivered&lddfw_dates=' . $lddfw_dates ) . '&lddfw_page=%#%';
             $pagination = paginate_links( array(
                 'base'         => $base,
-                'total'        => $wc_query->max_num_pages,
+                'total'        => ceil( $array[1][0]->orders / $max_per_page ),
                 'current'      => $lddfw_page,
                 'format'       => '&lddfw_page=%#%',
                 'show_all'     => false,
@@ -514,10 +469,9 @@ class LDDFW_Orders
             
             // Results.
             $lddfw_order = new LDDFW_Order();
-            while ( $wc_query->have_posts() ) {
-                $wc_query->the_post();
-                $orderid = get_the_ID();
-                $order = new WC_Order( $orderid );
+            foreach ( $results as $result ) {
+                $orderid = $result->ID;
+                $order = wc_get_order( $orderid );
                 // Get and fromat shipping address.
                 $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
                 $shipping_address = lddfw_format_address( 'address', $shipping_array );

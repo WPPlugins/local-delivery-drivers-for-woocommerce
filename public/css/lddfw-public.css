@@ -473,6 +473,11 @@ a#view_assigned_orders_button {
 
 #lddfw_start_delivery_loading_btn {
     margin: 0px;
+    min-height: 48px;
+}
+
+#lddfw_start_delivery_loading_btn .spinner-border-sm {
+    top: 0px;
 }
 
 #lddfw_thankyou .fa-check-circle {
@@ -766,6 +771,8 @@ div#lddfw_directions {
     margin-right: 10px;
     max-width: 50px;
     max-height: 50px;
+    width: auto;
+    height: auto;
 }
 
 .lddfw_back_link svg,

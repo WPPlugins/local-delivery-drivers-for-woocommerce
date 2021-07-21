@@ -73,7 +73,7 @@ class LDDFW_Driver
      */
     public static function assign_delivery_driver( $order_id, $driver_id, $operator )
     {
-        $order = new WC_Order( $order_id );
+        $order = wc_get_order( $order_id );
         $order_driverid = get_post_meta( $order_id, 'lddfw_driverid', true );
         // Delete driver cache.
         lddfw_delete_cache( 'driver', $order_driverid );
@@ -86,7 +86,7 @@ class LDDFW_Driver
             $note = __( 'Delivery driver has been assigned to order.', 'lddfw' );
             $user_note = '';
             // Update order driver.
-            update_post_meta( $order_id, 'lddfw_driverid', $driver_id );
+            lddfw_update_post_meta( $order_id, 'lddfw_driverid', $driver_id );
             // Update assigned date.
             update_user_meta( $driver_id, 'lddfw_assigned_date', date_i18n( 'Y-m-d H:i:s' ) );
             /**
@@ -95,12 +95,10 @@ class LDDFW_Driver
             $lddfw_driver_assigned_status = get_option( 'lddfw_driver_assigned_status', '' );
             $lddfw_processing_status = get_option( 'lddfw_processing_status', '' );
             $current_order_status = 'wc-' . $order->get_status();
-            
             if ( '' !== $lddfw_driver_assigned_status && $current_order_status === $lddfw_processing_status ) {
                 $order->update_status( $lddfw_driver_assigned_status, '' );
-                $order->save();
             }
-            
+            $order->save();
             $order->add_order_note( $note );
         }
     

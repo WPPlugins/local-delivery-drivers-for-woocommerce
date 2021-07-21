@@ -155,7 +155,7 @@ class LDDFW_Admin
                         foreach ( $orders_list_array as $order_id ) {
                             
                             if ( '' !== $order_id ) {
-                                $order = new WC_Order( $order_id );
+                                $order = wc_get_order( $order_id );
                                 $order_driverid = $order->get_meta( 'lddfw_driverid' );
                                 $out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
                                 $driver_assigned_status = get_option( 'lddfw_driver_assigned_status', '' );
@@ -338,7 +338,7 @@ class LDDFW_Admin
                 /* Check if the variables are not empty */
                 
                 if ( '' !== $order_id && '' !== $order_status && '' !== $driver_id ) {
-                    $order = new WC_Order( $order_id );
+                    $order = wc_get_order( $order_id );
                     $order_driverid = $order->get_meta( 'lddfw_driverid' );
                     $out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
                     $failed_attempt_status = get_option( 'lddfw_failed_attempt_status', '' );
@@ -387,6 +387,12 @@ class LDDFW_Admin
         $order
     )
     {
+        // Insert order_id to sync table if not exist
+        if ( !lddfw_is_order_already_exists( $order_id ) ) {
+            lddfw_insert_orderid_to_sync_order( $order_id );
+        }
+        // Update sync table.
+        lddfw_update_all_sync_order( $order );
         // Get order delivery driver.
         $order_driverid = get_post_meta( $order_id, 'lddfw_driverid', true );
         // Delete driver cache.
@@ -398,12 +404,12 @@ class LDDFW_Admin
         
         if ( get_option( 'lddfw_delivered_status', '' ) === 'wc-' . $status_to ) {
             // Update delivered date.
-            update_post_meta( $order_id, 'lddfw_delivered_date', date_i18n( 'Y-m-d H:i:s' ) );
+            lddfw_update_post_meta( $order_id, 'lddfw_delivered_date', date_i18n( 'Y-m-d H:i:s' ) );
             
             if ( '' !== $order_driverid ) {
                 // Delete route meta.
                 delete_post_meta( $order_id, 'lddfw_order_origin' );
-                delete_post_meta( $order_id, 'lddfw_order_sort' );
+                lddfw_delete_post_meta( $order_id, 'lddfw_order_sort' );
             }
         
         }
@@ -414,7 +420,7 @@ class LDDFW_Admin
             update_post_meta( $order_id, 'lddfw_failed_attempt_date', date_i18n( 'Y-m-d H:i:s' ) );
             // Delete route meta.
             delete_post_meta( $order_id, 'lddfw_order_origin' );
-            delete_post_meta( $order_id, 'lddfw_order_sort' );
+            lddfw_delete_post_meta( $order_id, 'lddfw_order_sort' );
         }
     
     }

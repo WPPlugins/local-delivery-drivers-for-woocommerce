@@ -105,6 +105,11 @@ if ( !class_exists( 'LDDFW' ) ) {
         private function load_dependencies()
         {
             /**
+             * The function file.
+             * core plugin.
+             */
+            include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/functions.php';
+            /**
              * The class responsible for orchestrating the actions and filters of the
              * core plugin.
              */
@@ -187,6 +192,8 @@ if ( !class_exists( 'LDDFW' ) ) {
         private function define_admin_hooks()
         {
             $plugin_admin = new LDDFW_Admin( $this->get_plugin_name(), $this->get_version() );
+            // Check if plugin data has been created
+            add_action( 'plugins_loaded', 'lddfw_update_db_check' );
             /**
              * Scripts.
              */
@@ -266,6 +273,23 @@ if ( !class_exists( 'LDDFW' ) ) {
                 9,
                 4
             );
+            // Update sync table when WooCommerce order has been refunded.
+            add_action(
+                'woocommerce_order_refunded',
+                'lddfw_woocommerce_order_refunded',
+                10,
+                2
+            );
+            // Delete order from sync table when WooCommerce order has been deleted.
+            add_action( 'delete_post', 'lddfw_admin_on_delete_order' );
+            // Insert into sync table when WooCommerce order has been created.
+            add_action( 'woocommerce_checkout_update_order_meta', 'lddfw_insert_sync_order_by_id', 20 );
+            // Insert into sync table when WooCommerce order has been created by dokan.
+            add_action( 'dokan_checkout_update_order_meta', 'lddfw_insert_sync_order_by_id' );
+            if ( is_admin() ) {
+                // Insert into sync table when WooCommerce order has been updated.
+                add_action( 'woocommerce_process_shop_order_meta', 'lddfw_insert_sync_order_by_id' );
+            }
             /**
              * Users
              */

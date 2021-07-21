@@ -358,6 +358,12 @@ Not at all. This plugin is straightforward to use.
 * Tweak: Premium - New email notifications: email to the vendor when a delivery driver has been assigned to order.
 * Tweak: Premium - New email notifications: email to the admin when a new driver has been claimed order.
 
+= 1.7.6 =
+* Fix: virtual products error.
+* Fix: Style.
+* Tweak: Improving plugin speed performance with a new sync table.
+
+
 == Upgrade Notice ==
 
 = 1.0.1 =
@@ -500,6 +506,10 @@ Not at all. This plugin is straightforward to use.
 
 = 1.7.2 =
 * Fix: Premium - route error.
+
+= 1.7.6 =
+* Tweak: Improving plugin speed performance with a new sync table.
+* Please wait while the first page after activation is fully loaded.
 
 
 

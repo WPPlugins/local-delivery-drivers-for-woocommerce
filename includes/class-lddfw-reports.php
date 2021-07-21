@@ -202,6 +202,7 @@ class LDDFW_Reports
      * @param date $fromdate fromdate.
      * @param date $todate todate.
      * @param int  $driver_id driver user id.
+     * @deprecated 1.7.5
      * @since 1.1.2
      * @return html
      */
@@ -241,23 +242,24 @@ class LDDFW_Reports
         global  $wpdb ;
         $driver_query = '';
         if ( '' !== $driver_id ) {
-            $driver_query = $wpdb->prepare( 'pm.meta_value = %s and', array( $driver_id ) );
+            $driver_query = $wpdb->prepare( ' AND driver_id = %d ', array( $driver_id ) );
         }
-        $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value driver_id,
-				COALESCE(SUM( pm2.meta_value ),0) as commission ,
-				count(p.id) as orders,
-				COALESCE(SUM( pm3.meta_value),0)  as orders_total ,
-				COALESCE(SUM( pm4.meta_value ),0) as shipping_total
-				from ' . $wpdb->prefix . 'posts p
-				inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
-				inner join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
-				left join ' . $wpdb->prefix . 'postmeta pm2 on p.id=pm2.post_id and pm2.meta_key = \'lddfw_driver_commission\'
-				left join ' . $wpdb->prefix . 'postmeta pm3 on p.id=pm3.post_id and pm3.meta_key = \'_order_total\'
-				left join ' . $wpdb->prefix . 'postmeta pm4 on p.id=pm4.post_id and pm4.meta_key = \'_order_shipping\'
-				where ' . $driver_query . ' p.post_type=\'shop_order\' and
-				( p.post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
-				group by pm.meta_value
-				order by pm.meta_value ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+        $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
+				 driver_id,
+				COALESCE(SUM( driver_commission ),0) as commission ,
+				count(p.ID) as orders,
+				COALESCE(SUM( order_total - order_refund_amount ),0)  as orders_total ,
+				COALESCE(SUM( order_shipping_amount   ),0) as shipping_total
+			 	FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
+				ON p.ID = o.order_id
+				WHERE
+				p.post_type = \'shop_order\'
+				AND p.post_status = %s
+				' . $driver_query . '
+				AND CAST(delivered_date AS DATE) BETWEEN %s AND %s
+				GROUP BY driver_id
+				ORDER BY driver_id
+			    ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
         // db call ok; no-cache ok.
         return $query;
     }
@@ -273,7 +275,6 @@ class LDDFW_Reports
         $lddfw_dates_range = ( isset( $_GET['lddfw_dates_range'] ) ? sanitize_text_field( wp_unslash( $_GET['lddfw_dates_range'] ) ) : 'today' );
         $lddfw_dates_range_from = ( isset( $_GET['lddfw_dates_range_from'] ) ? sanitize_text_field( wp_unslash( $_GET['lddfw_dates_range_from'] ) ) : date_i18n( 'Y-m-d' ) );
         $lddfw_dates_range_to = ( isset( $_GET['lddfw_dates_range_to'] ) ? sanitize_text_field( wp_unslash( $_GET['lddfw_dates_range_to'] ) ) : date_i18n( 'Y-m-d' ) );
-        $refund_array = $this->lddfw_drivers_refund_query( $lddfw_dates_range_from, $lddfw_dates_range_to );
         $report_array = $this->lddfw_drivers_commission_query( $lddfw_dates_range_from, $lddfw_dates_range_to );
         echo  '<h2>' . esc_html( __( 'Drivers commissions', 'lddfw' ) ) . '</h2>
 	<div id="lddfw_dates_range_wrap">

@@ -45,6 +45,25 @@ class LDDFW_Store
     public function lddfw_order_seller( $order )
     {
         $result = '';
+        global  $wpdb ;
+        $order_id = $order->get_id();
+        switch ( LDDFW_MULTIVENDOR ) {
+            case 'dokan':
+                $result = $order->get_meta( '_dokan_vendor_id' );
+                break;
+            case 'wcmp':
+                $result = $order->get_meta( '_vendor_id' );
+                break;
+            case 'wcfm':
+                $query = $wpdb->get_results( $wpdb->prepare( 'select vendor_id from ' . $wpdb->prefix . 'wcfm_marketplace_orders where order_id=%s', array( $order_id ) ) );
+                if ( !empty($query) ) {
+                    $result = $query[0]->vendor_id;
+                }
+                break;
+            default:
+                $result = '';
+                break;
+        }
         return $result;
     }
     
