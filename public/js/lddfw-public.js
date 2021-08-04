@@ -651,8 +651,12 @@ jQuery(".delivery_proof_bar a").click(function() {
     return false;
 });
 
-//switch lazyload src
+//switch lazyload
 jQuery("img.lazyload").each(function() {
+    var $lddfw_src = jQuery(this).attr("data-src");
+    jQuery(this).attr("src", $lddfw_src);
+});
+jQuery("iframe.lazyload").each(function() {
     var $lddfw_src = jQuery(this).attr("data-src");
     jQuery(this).attr("src", $lddfw_src);
 });

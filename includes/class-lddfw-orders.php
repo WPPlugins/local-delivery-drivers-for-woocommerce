@@ -69,13 +69,13 @@ class LDDFW_Orders
     public function lddfw_drivers_orders_dashboard_report_query()
     {
         global  $wpdb ;
-        $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
+        $query = $wpdb->get_results( $wpdb->prepare( 'SELECT
 				driver_id, post_status, u.display_name driver_name , count(p.ID) as orders
 				FROM ' . $wpdb->prefix . 'posts p
 				INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON p.ID = o.order_id
 				INNER JOIN ' . $wpdb->base_prefix . 'users u ON u.id = o.driver_id
 				WHERE
-				p.post_type = \'shop_order\' AND  
+				p.post_type = \'shop_order\' AND
 				(
 					post_status in (%s,%s,%s) OR
 					( post_status = %s AND CAST(delivered_date AS DATE) BETWEEN %s AND %s )
@@ -271,6 +271,11 @@ class LDDFW_Orders
                 // Get and fromat shipping address.
                 $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
                 $shipping_map_address = lddfw_format_address( 'map_address', $shipping_array );
+                // Set address by coordinates.
+                $coordinates = $lddfw_order->lddfw_order_shipping_address_coordinates( $order );
+                if ( '' !== $coordinates ) {
+                    $shipping_map_address = $coordinates;
+                }
                 $shipping_address = lddfw_format_address( 'address', $shipping_array );
                 // Distance from origin.
                 $distance = '';
@@ -291,6 +296,12 @@ class LDDFW_Orders
                 $html .= '<a class="lddfw_order_address" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . $shipping_address . '</a>';
                 if ( '' !== $distance ) {
                     $html .= '<a class="lddfw_order_distance" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . esc_html( __( 'Distance', 'lddfw' ) ) . ': ' . $distance . '</a>';
+                }
+                // Print coordinates.
+                if ( '' !== $coordinates ) {
+                    $html .= '<a class="lddfw_order_address lddfw_order_coordinates" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">
+							<span><svg style="width:14px;height:14px;" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="map-marker-alt" class="svg-inline--fa fa-map-marker-alt fa-w-12" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"></path></svg>
+					 		' . esc_attr( $coordinates ) . '</span></a>';
                 }
                 $html .= '<div class="lddfw_handle_column"  style="display:none"><button  class="lddfw_sort-up btn btn-secondary "><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-up" class="svg-inline--fa fa-chevron-up fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M240.971 130.524l194.343 194.343c9.373 9.373 9.373 24.569 0 33.941l-22.667 22.667c-9.357 9.357-24.522 9.375-33.901.04L224 227.495 69.255 381.516c-9.379 9.335-24.544 9.317-33.901-.04l-22.667-22.667c-9.373-9.373-9.373-24.569 0-33.941L207.03 130.525c9.372-9.373 24.568-9.373 33.941-.001z"></path></svg></button><button class="btn btn-secondary lddfw_sort-down">
 							<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" class="svg-inline--fa fa-chevron-down fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg></button></div>

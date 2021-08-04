@@ -4,8 +4,8 @@ Donate link: https://powerfulwp.com
 Tags: delivery, courier, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 5.7
-Stable tag: 5.7
+Tested up to: 5.8
+Stable tag: 5.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -362,6 +362,13 @@ Not at all. This plugin is straightforward to use.
 * Fix: virtual products error.
 * Fix: Style.
 * Tweak: Improving plugin speed performance with a new sync table.
+
+= 1.7.7 =
+* Fix: Lazyload for iframe.
+* Fix: Translation words.
+* Add: WordPress 5.8 support.
+* Add: Premium - Coordinates support for routes.
+
 
 
 == Upgrade Notice ==

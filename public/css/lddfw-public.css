@@ -1480,6 +1480,17 @@ svg.fa-camera {
     font-weight: bold;
 }
 
+.lddfw_order_coordinates {
+    display: block;
+    font-size: 12px;
+}
+
+.lddfw_order_coordinates svg {
+    width: 14px;
+    height: 14px;
+    top: -2px;
+}
+
 @media screen and (max-width: 320px) {
     #lddfw_page.dashboard span.lddfw_label {
         font-size: 17px;
