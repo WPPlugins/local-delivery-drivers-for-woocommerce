@@ -1,6 +1,20 @@
 jQuery(document).ready(
     function($) {
 
+        $("body").on("click", ".lddfw_premium_close", function() {
+            $(this).parent().hide();
+            return false;
+        });
+        $("body").on("click", ".lddfw_star_button", function() {
+            if ($(this).next().is(":visible")) {
+                $(this).next().hide();
+            } else {
+                $(".lddfw_premium_feature_note").hide();
+                $(this).next().show();
+            }
+            return false;
+        });
+
         function lddfw_dates_range() {
             var $lddfw_this = $("#lddfw_dates_range");
             if ($lddfw_this.val() == "custom") {

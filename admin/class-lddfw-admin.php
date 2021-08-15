@@ -502,6 +502,9 @@ class LDDFW_Admin
         register_setting( 'lddfw', 'lddfw_failed_attempt_status' );
         register_setting( 'lddfw', 'lddfw_processing_status' );
         register_setting( 'lddfw', 'lddfw_delivery_drivers_page' );
+        register_setting( 'lddfw-drivers-settings', 'lddfw_failed_delivery_reason_1' );
+        register_setting( 'lddfw-sms-settings', 'lddfw_sms_api_auth_token' );
+        register_setting( 'lddfw-branding', 'lddfw_branding_logo' );
         /**
          * Update driver_assigned status if empty.
          * This update will be removed in the future versions.
@@ -585,42 +588,285 @@ class LDDFW_Admin
             );
         }
         
+        
+        if ( 'lddfw-drivers-settings' === $tab ) {
+            add_settings_section(
+                'lddfw_delivery_notes',
+                __( 'Ready notes for the drivers', 'lddfw' ),
+                array( $this, 'lddfw_delivery_notes_section' ),
+                'lddfw-drivers-settings'
+            );
+            add_settings_field(
+                'lddfw_failed_delivery_reason_1',
+                __( 'Failed delivery', 'lddfw' ),
+                array( $this, 'lddfw_failed_delivery_reason_1' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_delivery_dropoff_1',
+                __( 'Successful delivery', 'lddfw' ),
+                array( $this, 'lddfw_delivery_dropoff_1' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_self_assign_delivery_drivers',
+                __( 'Drivers can claim orders', 'lddfw' ),
+                array( $this, 'lddfw_self_assign_delivery_drivers' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_auto_assign_delivery_drivers',
+                __( 'Auto-assign delivery drivers', 'lddfw' ),
+                array( $this, 'lddfw_auto_assign_delivery_drivers' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_auto_assign_method',
+                __( 'Auto-assign method', 'lddfw' ),
+                array( $this, 'lddfw_auto_assign_method' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_enable_virtual_items',
+                __( 'Virtual items', 'lddfw' ),
+                array( $this, 'lddfw_enable_virtual_items' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_driver_application',
+                __( 'New drivers application form', 'lddfw' ),
+                array( $this, 'lddfw_driver_application' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_navigation_app',
+                __( 'Navigation APP', 'lddfw' ),
+                array( $this, 'lddfw_navigation_app' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_driver_commission_type',
+                __( 'Driver commissions', 'lddfw' ),
+                array( $this, 'lddfw_driver_commission_type' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_driver_feature_permission',
+                __( 'Driver permissions', 'lddfw' ),
+                array( $this, 'lddfw_driver_feature_permission' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_driver_info_permission',
+                __( 'Customer permissions', 'lddfw' ),
+                array( $this, 'lddfw_driver_info_permission' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+        }
+        
+        
+        if ( 'lddfw-sms-settings' === $tab ) {
+            add_settings_section(
+                'lddfw_sms_settings',
+                __( 'SMS Settings', 'lddfw' ),
+                '',
+                'lddfw-sms-settings'
+            );
+            add_settings_field(
+                'lddfw_sms_provider',
+                __( 'SMS provider', 'lddfw' ),
+                array( $this, 'lddfw_sms_provider' ),
+                'lddfw-sms-settings',
+                'lddfw_sms_settings'
+            );
+            add_settings_field(
+                'lddfw_sms_api_sid',
+                __( 'API SID', 'lddfw' ),
+                array( $this, 'lddfw_sms_api_sid' ),
+                'lddfw-sms-settings',
+                'lddfw_sms_settings'
+            );
+            add_settings_field(
+                'lddfw_sms_api_auth_token',
+                __( 'API AUTH TOKEN', 'lddfw' ),
+                array( $this, 'lddfw_sms_api_auth_token' ),
+                'lddfw-sms-settings',
+                'lddfw_sms_settings'
+            );
+            add_settings_field(
+                'lddfw_sms_api_phone',
+                __( 'SMS phone number', 'lddfw' ),
+                array( $this, 'lddfw_sms_api_phone' ),
+                'lddfw-sms-settings',
+                'lddfw_sms_settings'
+            );
+            add_settings_field(
+                'lddfw_sms_assign_to_driver',
+                __( 'SMS to the driver', 'lddfw' ),
+                array( $this, 'lddfw_sms_assign_to_driver' ),
+                'lddfw-sms-settings',
+                'lddfw_sms_settings'
+            );
+            add_settings_field(
+                'lddfw_sms_out_for_delivery',
+                __( 'SMS to the customer', 'lddfw' ),
+                array( $this, 'lddfw_sms_out_for_delivery' ),
+                'lddfw-sms-settings',
+                'lddfw_sms_settings'
+            );
+        }
+        
+        
+        if ( 'lddfw-branding' === $tab ) {
+            add_settings_section(
+                'lddfw_branding',
+                __( 'Drivers initial screen', 'lddfw' ),
+                '',
+                'lddfw-branding'
+            );
+            add_settings_field(
+                'lddfw_branding_logo',
+                __( 'Logo', 'lddfw' ),
+                array( $this, 'lddfw_branding_logo' ),
+                'lddfw-branding',
+                'lddfw_branding'
+            );
+            add_settings_field(
+                'lddfw_branding_title',
+                __( 'Title', 'lddfw' ),
+                array( $this, 'lddfw_branding_title' ),
+                'lddfw-branding',
+                'lddfw_branding'
+            );
+            add_settings_field(
+                'lddfw_branding_subtitle',
+                __( 'Subtitle', 'lddfw' ),
+                array( $this, 'lddfw_branding_subtitle' ),
+                'lddfw-branding',
+                'lddfw_branding'
+            );
+            add_settings_field(
+                'lddfw_branding_background',
+                __( 'Page background', 'lddfw' ),
+                array( $this, 'lddfw_branding_background' ),
+                'lddfw-branding',
+                'lddfw_branding'
+            );
+            add_settings_field(
+                'lddfw_branding_text_color',
+                __( 'Text color', 'lddfw' ),
+                array( $this, 'lddfw_branding_text_color' ),
+                'lddfw-branding',
+                'lddfw_branding'
+            );
+            add_settings_field(
+                'lddfw_branding_button_color',
+                __( 'Button text color', 'lddfw' ),
+                array( $this, 'lddfw_branding_button_color' ),
+                'lddfw-branding',
+                'lddfw_branding'
+            );
+            add_settings_field(
+                'lddfw_branding_button_background',
+                __( 'Button background', 'lddfw' ),
+                array( $this, 'lddfw_branding_button_background' ),
+                'lddfw-branding',
+                'lddfw_branding'
+            );
+        }
+        
         do_action( 'lddfw_settings' );
     }
     
     /**
-     * Plugin premium_features.
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_branding_title()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_branding_subtitle()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_branding_logo()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_branding_background()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_branding_text_color()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_branding_button_color()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_branding_button_background()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings input.
      *
      * @since 1.0.0
      */
-    public function lddfw_premium_features()
+    public function lddfw_sms_api_sid()
     {
-        if ( lddfw_is_free() ) {
-            echo  '<h2>' . __( 'Premium features:', 'lddfw' ) . '</h2><hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Delivery Route Planning.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Navigation with Waze, Apple Maps, and Google Maps.', 'lddfw' ) . ' 
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Next Delivery - Drivers Easily Navigate to the Next Destination.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Ready Notes for The Drivers.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Drivers can Claim Orders.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Fully Admin Driver Dashboard.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Admin Orders Filters.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'One-click to Update Drivers Availability, Claim Permission, and Accounts.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Users Names in Orders Notes.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Auto-assign Delivery Drivers.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'SMS Notifications for Customers and Drivers.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Emails Notifications for Customers and Drivers.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Bulk-assign Delivery Drivers.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Delivery Drivers Application.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Drivers Commissions.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Drivers Panel Branding - Add Your Logo and Colors.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Custom Fields - Add Custom Fields to the Delivery Panel from Third-party Plugins.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Proof of Delivery - Customer Signature and Delivery Photo.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Driver details - Photo, Vehicle Type, License Plate.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Customer gets Driver Details and Phone Number.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Admin drivers routes map.', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Multivendor Marketplace Support (DOKAN, WCFM, WCMP)', 'lddfw' ) . '
-			<hr>' . lddfw_premium_feature( '' ) . ' ' . __( 'Allow the driver to see features on the drivers panel.', 'lddfw' ) . '
-			<hr>' ;
-        }
+        echo  lddfw_admin_premium_feature( "" ) ;
     }
     
     /**
@@ -726,6 +972,195 @@ class LDDFW_Admin
         ?></a>
 
 		<?php 
+    }
+    
+    /**
+     * Plugin SMS settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_sms_out_for_delivery()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin SMS settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_sms_start_delivery()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_self_assign_delivery_drivers()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_drivers_tracking_timing()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_driver_commission_type()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_navigation_app()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.6.0
+     */
+    public function lddfw_driver_info_permission()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.6.0
+     */
+    public function lddfw_driver_feature_permission()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_driver_application()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.5.0
+     */
+    public function lddfw_auto_assign_method()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_auto_assign_delivery_drivers()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_enable_virtual_items()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_sms_assign_to_driver()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_sms_api_phone()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_sms_api_auth_token()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_sms_provider()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_delivery_notes_section()
+    {
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_failed_delivery_reason_1()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_delivery_dropoff_1()
+    {
+        echo  lddfw_admin_premium_feature( "" ) ;
     }
     
     /**
@@ -983,6 +1418,23 @@ class LDDFW_Admin
             'title' => esc_html( __( 'General settings', 'lddfw' ) ),
             'url'   => '?page=lddfw-settings',
         ) );
+        $premium_tabs = array( array(
+            'slug'  => 'lddfw-drivers-settings',
+            'label' => esc_html( __( 'Drivers settings', 'lddfw' ) ),
+            'title' => esc_html( __( 'Drivers settings', 'lddfw' ) ),
+            'url'   => '?page=lddfw-settings&tab=lddfw-drivers-settings',
+        ), array(
+            'slug'  => 'lddfw-sms-settings',
+            'label' => esc_html( __( 'SMS settings', 'lddfw' ) ),
+            'title' => esc_html( __( 'SMS settings', 'lddfw' ) ),
+            'url'   => '?page=lddfw-settings&tab=lddfw-sms-settings',
+        ), array(
+            'slug'  => 'lddfw-branding',
+            'label' => esc_html( __( 'Branding', 'lddfw' ) ),
+            'title' => esc_html( __( 'Branding', 'lddfw' ) ),
+            'url'   => '?page=lddfw-settings&tab=lddfw-branding',
+        ) );
+        $tabs = array_merge( $tabs, $premium_tabs );
         // Tabs filter.
         if ( has_filter( 'lddfw_settings_tabs' ) ) {
             $tabs = apply_filters( 'lddfw_settings_tabs', $tabs );
@@ -1032,7 +1484,6 @@ class LDDFW_Admin
         
         }
         submit_button();
-        $this->lddfw_premium_features();
         ?>
 		</form>
 	</div>
@@ -1133,9 +1584,12 @@ class LDDFW_Admin
     {
         
         if ( lddfw_is_free() ) {
-            $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( "View drivers' routes on a map.", 'lddfw' ) ) . '
-					<hr>' . lddfw_premium_feature( '' ) . ' ' . esc_html( __( "View routes' duration and distance.", 'lddfw' ) ) . '
+            $content = lddfw_admin_premium_feature( '' ) . ' ' . esc_html( __( "View drivers' routes on a map.", 'lddfw' ) ) . '
+					<hr>' . lddfw_admin_premium_feature( '' ) . ' ' . esc_html( __( "View routes' duration and distance.", 'lddfw' ) ) . '
 					<hr>
+					' . esc_html( __( "Upgrading to Premium will unlock it.", 'lddfw' ) ) . '
+					<br><a target="_blank" href="https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium#pricing" class="lddfw_premium_buynow">' . esc_html( __( 'UNLOCK PREMIUM', 'lddfw' ) ) . '</a>
+					<br>
 					<img style="max-width:100%" src="' . plugins_url() . '/' . LDDFW_FOLDER . '/public/images/routes-preview.png?ver=' . LDDFW_VERSION . '">
 					';
             echo  lddfw_premium_feature_notice_content( $content ) ;
@@ -1177,11 +1631,11 @@ class LDDFW_Admin
         $driver_account_icon = '';
         switch ( $column_name ) {
             case 'lddfw_driver_availability':
-                return lddfw_premium_feature( $availability_icon );
+                return lddfw_admin_premium_feature( $availability_icon );
             case 'lddfw_driver_claim':
-                return lddfw_premium_feature( $driver_claim_icon );
+                return lddfw_admin_premium_feature( $driver_claim_icon );
             case 'lddfw_driver_account':
-                return lddfw_premium_feature( $driver_account_icon );
+                return lddfw_admin_premium_feature( $driver_account_icon );
             default:
         }
         return $val;
@@ -1342,7 +1796,7 @@ class LDDFW_Admin
 				<td>
 					<?php 
             $html = '';
-            echo  lddfw_premium_feature( $html ) ;
+            echo  lddfw_admin_premium_feature( $html ) ;
             ?>
 				</td>
 			</tr>
@@ -1353,7 +1807,7 @@ class LDDFW_Admin
 					<td>
 					<?php 
             $html = '';
-            echo  lddfw_premium_feature( $html ) ;
+            echo  lddfw_admin_premium_feature( $html ) ;
             ?>
 
 					</td>
@@ -1365,7 +1819,7 @@ class LDDFW_Admin
 				<td>
 					<?php 
             $html = '';
-            echo  lddfw_premium_feature( $html ) ;
+            echo  lddfw_admin_premium_feature( $html ) ;
             ?>
 				</td>
 			</tr>
@@ -1376,7 +1830,7 @@ class LDDFW_Admin
 				<td>
 					<?php 
             $html = '';
-            echo  lddfw_premium_feature( $html ) ;
+            echo  lddfw_admin_premium_feature( $html ) ;
             ?>
 				</td>
 			</tr>
@@ -1387,7 +1841,7 @@ class LDDFW_Admin
 				<td>
 				<?php 
             $html = '';
-            echo  lddfw_premium_feature( $html ) ;
+            echo  lddfw_admin_premium_feature( $html ) ;
             ?>
 				</td>
 			</tr>

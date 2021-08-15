@@ -369,7 +369,8 @@ Not at all. This plugin is straightforward to use.
 * Add: WordPress 5.8 support.
 * Add: Premium - Coordinates support for routes.
 
-
+= 1.7.8 =
+* Add: Premium notice.
 
 == Upgrade Notice ==
 
