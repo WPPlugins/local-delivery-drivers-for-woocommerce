@@ -773,6 +773,7 @@ div#lddfw_directions {
     max-height: 50px;
     width: auto;
     height: auto;
+    margin-top: 6px;
 }
 
 .lddfw_back_link svg,
@@ -1490,6 +1491,9 @@ svg.fa-camera {
     height: 14px;
     top: -2px;
 }
+
+
+
 
 @media screen and (max-width: 320px) {
     #lddfw_page.dashboard span.lddfw_label {

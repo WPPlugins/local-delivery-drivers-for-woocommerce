@@ -32,10 +32,7 @@ class LDDFW_Password {
 		$error  = '';
 		$result = '0';
 		if ( isset( $_POST['lddfw_wpnonce'] ) ) {
-			$nonce = sanitize_text_field( wp_unslash( $_POST['lddfw_wpnonce'] ) );
-			if ( ! wp_verify_nonce( $nonce, 'lddfw-nonce' ) ) {
-				$error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a delivery driver on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'lddfw' );
-			} else {
+			 
 				if ( isset( $_POST['lddfw_user_email'] ) ) {
 					$email = sanitize_email( wp_unslash( $_POST['lddfw_user_email'] ) );
 				}
@@ -53,6 +50,9 @@ class LDDFW_Password {
 							// user not founded.
 							$error = __( 'The email you entered was not found.', 'lddfw' );
 						} else {
+							$user_id = $user->ID;
+							$user = new WP_User( $user_id, '', get_current_blog_id() );
+
 							if ( ! in_array( 'driver', (array) $user->roles, true ) ) {
 								// user is not driver.
 								$error = __( 'You are not a registered delivery driver.', 'lddfw' );
@@ -80,7 +80,7 @@ class LDDFW_Password {
 						}
 					}
 				}
-			}
+			 
 		}
 		return "{\"result\":\"$result\",\"error\":\"$error\"}";
 	}
@@ -92,10 +92,7 @@ class LDDFW_Password {
 	 */
 	public function lddfw_new_password() {
 		if ( isset( $_POST['lddfw_wpnonce'] ) ) {
-			$nonce = sanitize_text_field( wp_unslash( $_POST['lddfw_wpnonce'] ) );
-			if ( ! wp_verify_nonce( $nonce, 'lddfw-nonce' ) ) {
-				$error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a delivery driver on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'lddfw' );
-			} else {
+			 
 				$new_password     = ( isset( $_POST['lddfw_new_password'] ) ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_new_password'] ) ) : '';
 				$confirm_password = ( isset( $_POST['lddfw_confirm_password'] ) ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_confirm_password'] ) ) : '';
 				$reset_key        = ( isset( $_POST['lddfw_reset_key'] ) ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_reset_key'] ) ) : '';
@@ -128,7 +125,7 @@ class LDDFW_Password {
 						}
 					}
 				}
-			}
+			 
 		}
 		return "{\"result\":\"$result\",\"error\":\"$error\"}";
 	}

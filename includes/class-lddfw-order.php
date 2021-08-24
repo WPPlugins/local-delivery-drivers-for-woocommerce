@@ -601,8 +601,10 @@ class LDDFW_Order
                     $product_id = $item_data['product_id'];
                     $variation_id = $item_data['variation_id'];
                     $product_description = '';
+                    $product_sort_description = '';
                     $product = false;
                     $product_image = '';
+                    $product_sku = '';
                     if ( null !== $product_id && 0 !== $product_id ) {
                         
                         if ( 0 !== $variation_id ) {
@@ -611,14 +613,18 @@ class LDDFW_Order
                             if ( false !== $product ) {
                                 $product_description = $product->get_description();
                                 $product_image = $product->get_image();
+                                $product_sku = $product->get_sku();
+                                $product_sort_description = $product->get_short_description();
                             }
                         
                         } else {
                             $product = wc_get_product( $product_id );
                             
                             if ( false !== $product ) {
-                                $product_description = $product->get_short_description();
+                                $product_description = $product->get_description();
+                                $product_sort_description = $product->get_short_description();
                                 $product_image = $product->get_image();
+                                $product_sku = $product->get_sku();
                             }
                         
                         }
@@ -641,11 +647,12 @@ class LDDFW_Order
                     }
                     $unit_price = $item_total / $item_quantity;
                     $product_html .= '<tr class="lddfw_items">
-				<td colspan="2">';
+				<td colspan="2">
+					<div class="lddfw_product_line">';
                     $formatted_item_subtotal = lddfw_price( $driver_prices_permission, wc_price( $item_subtotal, array(
                         'currency' => $order->get_currency(),
                     ) ) );
-                    $product_html .= $item_name . '<br>X ' . $item_quantity;
+                    $product_html .= $item_name . $product_sku . '<br>X ' . $item_quantity;
                     // Add Meta data to product.
                     $meta_data = $item_data->get_formatted_meta_data( '' );
                     
@@ -660,6 +667,7 @@ class LDDFW_Order
                         $product_html .= '</div>';
                     }
                     
+                    $product_html .= '</div>';
                     $product_html .= '</td>
 		<td class="lddfw_total_col">' . $formatted_item_subtotal . '</td>
 		</tr>';

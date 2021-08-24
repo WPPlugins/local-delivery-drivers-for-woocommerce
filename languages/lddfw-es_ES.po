@@ -922,7 +922,7 @@ msgstr ""
 #, php-format
 msgid ""
 "In order to use the Google Maps API, we need to create two keys for "
-"application restrictions purposes.%1$s For more information on how to create "
+"application restrictions purposes.%1$s For more information about how to create "
 "the Google API key %2$sclick here%3$s."
 msgstr ""
 "Para poder utilizar la API de Google Maps, necesitamos crear dos claves con "
@@ -2412,7 +2412,7 @@ msgstr "Error al enviar SMS, falta el texto del SMS."
 
 #: includes/class-lddfw-sms.php:351
 #, php-format
-msgid "SMS successfully has been sent to %s"
+msgid "SMS has been sent successfully to %s"
 msgstr "El SMS se ha enviado correctamente a %s"
 
 #: includes/class-lddfw-sms.php:354

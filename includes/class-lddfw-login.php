@@ -30,6 +30,8 @@ class LDDFW_Login
     {
         // Set availability off.
         $user = wp_get_current_user();
+        $user_id = $user->ID;
+        $user = new WP_User( $user_id, '', get_current_blog_id() );
         
         if ( in_array( 'driver', (array) $user->roles, true ) ) {
             $driver_id = $user->ID;
@@ -121,60 +123,55 @@ class LDDFW_Login
         // Security check.
         
         if ( isset( $_POST['lddfw_wpnonce'] ) ) {
-            $nonce = sanitize_text_field( wp_unslash( $_POST['lddfw_wpnonce'] ) );
+            if ( isset( $_POST['lddfw_login_email'] ) ) {
+                $email = sanitize_email( wp_unslash( $_POST['lddfw_login_email'] ) );
+            }
+            if ( isset( $_POST['lddfw_login_password'] ) ) {
+                $password = sanitize_text_field( wp_unslash( $_POST['lddfw_login_password'] ) );
+            }
+            // Check for empty fields.
             
-            if ( !wp_verify_nonce( $nonce, 'lddfw-nonce' ) ) {
-                $error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a delivery driver on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'lddfw' );
+            if ( empty($email) ) {
+                // No email.
+                $error = __( 'The email field is empty.', 'lddfw' );
             } else {
-                if ( isset( $_POST['lddfw_login_email'] ) ) {
-                    $email = sanitize_email( wp_unslash( $_POST['lddfw_login_email'] ) );
-                }
-                if ( isset( $_POST['lddfw_login_password'] ) ) {
-                    $password = sanitize_text_field( wp_unslash( $_POST['lddfw_login_password'] ) );
-                }
-                // Check for empty fields.
                 
-                if ( empty($email) ) {
-                    // No email.
-                    $error = __( 'The email field is empty.', 'lddfw' );
+                if ( empty($password) ) {
+                    // No password.
+                    $error = __( 'The password field is empty.', 'lddfw' );
                 } else {
                     
-                    if ( empty($password) ) {
-                        // No password.
-                        $error = __( 'The password field is empty.', 'lddfw' );
+                    if ( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+                        // Invalid Email.
+                        $error = __( 'The email is invalid.', 'lddfw' );
                     } else {
+                        // Check if user exists in WordPress database.
+                        $user = get_user_by( 'email', $email );
+                        // Bad email.
                         
-                        if ( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
-                            // Invalid Email.
-                            $error = __( 'The email is invalid.', 'lddfw' );
+                        if ( !$user ) {
+                            $error = __( 'Either the email or password you entered is invalid.', 'lddfw' );
                         } else {
-                            // Check if user exists in WordPress database.
-                            $user = get_user_by( 'email', $email );
-                            // Bad email.
+                            $user_id = $user->ID;
+                            $user = new WP_User( $user_id, '', get_current_blog_id() );
+                            // Check password.
                             
-                            if ( !$user ) {
+                            if ( !wp_check_password( $password, $user->user_pass, $user->ID ) ) {
+                                // Bad password.
                                 $error = __( 'Either the email or password you entered is invalid.', 'lddfw' );
                             } else {
-                                // Check password.
                                 
-                                if ( !wp_check_password( $password, $user->user_pass, $user->ID ) ) {
-                                    // Bad password.
-                                    $error = __( 'Either the email or password you entered is invalid.', 'lddfw' );
+                                if ( !in_array( 'driver', (array) $user->roles, true ) ) {
+                                    $error = __( 'You are not a registered delivery driver.', 'lddfw' );
                                 } else {
+                                    $lddfw_driver_account = get_user_meta( $user->ID, 'lddfw_driver_account', true );
                                     
-                                    if ( !in_array( 'driver', (array) $user->roles, true ) ) {
-                                        $error = __( 'You are not a registered delivery driver.', 'lddfw' );
+                                    if ( '1' !== $lddfw_driver_account ) {
+                                        $error = __( 'Your account is not active, please contact the dispatch center.', 'lddfw' );
                                     } else {
-                                        $lddfw_driver_account = get_user_meta( $user->ID, 'lddfw_driver_account', true );
-                                        
-                                        if ( '1' !== $lddfw_driver_account ) {
-                                            $error = __( 'Your account is not active, please contact the dispatch center.', 'lddfw' );
-                                        } else {
-                                            $this->lddfw_user_login( $user, $password );
-                                            $error = '';
-                                            $result = '1';
-                                        }
-                                    
+                                        $this->lddfw_user_login( $user, $password );
+                                        $error = '';
+                                        $result = '1';
                                     }
                                 
                                 }

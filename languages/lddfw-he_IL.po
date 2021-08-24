@@ -910,7 +910,7 @@ msgstr "שליחים יכולים להתקשר למספר זה אם יש להם 
 #, php-format
 msgid ""
 "In order to use the Google Maps API, we need to create two keys for "
-"application restrictions purposes.%1$s For more information on how to create "
+"application restrictions purposes.%1$s For more information about how to create "
 "the Google API key %2$sclick here%3$s."
 msgstr ""
 "על מנת להשתמש בממשק ה- API של מפות Google, עלינו ליצור שני מפתחות למטרות "
@@ -2374,7 +2374,7 @@ msgstr "שליחת ה- SMS נכשלה, טקסט ה- SMS חסר."
 
 #: includes/class-lddfw-sms.php:351
 #, php-format
-msgid "SMS successfully has been sent to %s"
+msgid "SMS has been sent successfully to %s"
 msgstr "SMS נשלח בהצלחה ל %s"
 
 #: includes/class-lddfw-sms.php:354

@@ -42,6 +42,8 @@ if ( !is_user_logged_in() ) {
     // Check if user is a delivery driver.
     $lddfw_user = wp_get_current_user();
     $lddfw_driver_id = $lddfw_user->ID;
+    //Get user on network.
+    $lddfw_user = new WP_User( $lddfw_driver_id, '', get_current_blog_id() );
     $lddfw_driver_account = get_user_meta( $lddfw_driver_id, 'lddfw_driver_account', true );
     
     if ( !in_array( 'driver', (array) $lddfw_user->roles, true ) || '1' !== $lddfw_driver_account ) {

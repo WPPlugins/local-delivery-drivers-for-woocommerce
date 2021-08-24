@@ -286,7 +286,7 @@ class LDDFW_Driver
 							</div>
 							</div>
 					</form>';
-        $html .= ' 
+        $html .= '
 		 ';
         return $html;
     }
@@ -305,134 +305,127 @@ class LDDFW_Driver
         // Security check.
         
         if ( isset( $_POST['lddfw_wpnonce'] ) ) {
-            $nonce = sanitize_text_field( wp_unslash( $_POST['lddfw_wpnonce'] ) );
+            $driver_id = ( isset( $_POST['lddfw_driverid'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driverid'] ) ) : '' );
+            $email = ( isset( $_POST['lddfw_email'] ) ? sanitize_email( wp_unslash( $_POST['lddfw_email'] ) ) : '' );
+            $first_name = ( isset( $_POST['lddfw_first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_first_name'] ) ) : '' );
+            $last_name = ( isset( $_POST['lddfw_last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_last_name'] ) ) : '' );
+            $phone = ( isset( $_POST['lddfw_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_phone'] ) ) : '' );
+            $country = ( isset( $_POST['lddfw_country'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_country'] ) ) : '' );
+            $company = ( isset( $_POST['lddfw_company'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_company'] ) ) : '' );
+            $address_1 = ( isset( $_POST['lddfw_address_1'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_address_1'] ) ) : '' );
+            $address_2 = ( isset( $_POST['lddfw_address_2'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_address_2'] ) ) : '' );
+            $city = ( isset( $_POST['lddfw_city'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_city'] ) ) : '' );
+            $postcode = ( isset( $_POST['lddfw_postcode'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_postcode'] ) ) : '' );
+            $password = ( isset( $_POST['lddfw_password'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_password'] ) ) : '' );
+            $state = ( isset( $_POST['billing_state'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_state'] ) ) : '' );
             
-            if ( !wp_verify_nonce( $nonce, 'lddfw-nonce' ) ) {
-                $error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a vendor on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'lddfw' );
+            if ( '' === $driver_id ) {
+                // No driver.
+                $error = __( 'Driver number is empty.', 'lddfw' );
             } else {
-                $driver_id = ( isset( $_POST['lddfw_driverid'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driverid'] ) ) : '' );
-                $email = ( isset( $_POST['lddfw_email'] ) ? sanitize_email( wp_unslash( $_POST['lddfw_email'] ) ) : '' );
-                $first_name = ( isset( $_POST['lddfw_first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_first_name'] ) ) : '' );
-                $last_name = ( isset( $_POST['lddfw_last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_last_name'] ) ) : '' );
-                $phone = ( isset( $_POST['lddfw_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_phone'] ) ) : '' );
-                $country = ( isset( $_POST['lddfw_country'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_country'] ) ) : '' );
-                $company = ( isset( $_POST['lddfw_company'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_company'] ) ) : '' );
-                $address_1 = ( isset( $_POST['lddfw_address_1'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_address_1'] ) ) : '' );
-                $address_2 = ( isset( $_POST['lddfw_address_2'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_address_2'] ) ) : '' );
-                $city = ( isset( $_POST['lddfw_city'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_city'] ) ) : '' );
-                $postcode = ( isset( $_POST['lddfw_postcode'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_postcode'] ) ) : '' );
-                $password = ( isset( $_POST['lddfw_password'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_password'] ) ) : '' );
-                $state = ( isset( $_POST['billing_state'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_state'] ) ) : '' );
+                // Check for empty fields.
                 
-                if ( '' === $driver_id ) {
-                    // No driver.
-                    $error = __( 'Driver number is empty.', 'lddfw' );
+                if ( '' === $email ) {
+                    // No email.
+                    $error = __( 'The email field is empty.', 'lddfw' );
                 } else {
-                    // Check for empty fields.
                     
-                    if ( '' === $email ) {
-                        // No email.
-                        $error = __( 'The email field is empty.', 'lddfw' );
+                    if ( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+                        // Invalid Email.
+                        $error = __( 'The email is invalid.', 'lddfw' );
                     } else {
+                        // Email exist for another user.
+                        $user = get_user_by( 'email', $email );
+                        $user_id = $user->data->ID;
                         
-                        if ( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
-                            // Invalid Email.
-                            $error = __( 'The email is invalid.', 'lddfw' );
+                        if ( $user && $user_id !== $driver_id ) {
+                            $error = __( 'Email exist for another user.', 'lddfw' );
                         } else {
-                            // Email exist for another user.
-                            $user = get_user_by( 'email', $email );
-                            $user_id = $user->data->ID;
                             
-                            if ( $user && $user_id !== $driver_id ) {
-                                $error = __( 'Email exist for another user.', 'lddfw' );
+                            if ( '' === $first_name ) {
+                                $error = __( 'First name is empty.', 'lddfw' );
                             } else {
                                 
-                                if ( '' === $first_name ) {
-                                    $error = __( 'First name is empty.', 'lddfw' );
+                                if ( '' === $last_name ) {
+                                    $error = __( 'Last name is empty.', 'lddfw' );
                                 } else {
                                     
-                                    if ( '' === $last_name ) {
-                                        $error = __( 'Last name is empty.', 'lddfw' );
+                                    if ( '' === $phone ) {
+                                        $error = __( 'Phone is empty.', 'lddfw' );
                                     } else {
                                         
-                                        if ( '' === $phone ) {
-                                            $error = __( 'Phone is empty.', 'lddfw' );
+                                        if ( '' === $address_1 ) {
+                                            $error = __( 'Address 1 is empty.', 'lddfw' );
                                         } else {
                                             
-                                            if ( '' === $address_1 ) {
-                                                $error = __( 'Address 1 is empty.', 'lddfw' );
+                                            if ( '' === $city ) {
+                                                $error = __( 'City is empty.', 'lddfw' );
                                             } else {
                                                 
-                                                if ( '' === $city ) {
-                                                    $error = __( 'City is empty.', 'lddfw' );
+                                                if ( '' === $country ) {
+                                                    $error = __( 'Country is empty.', 'lddfw' );
                                                 } else {
+                                                    wp_update_user( array(
+                                                        'ID'         => $driver_id,
+                                                        'first_name' => $first_name,
+                                                        'last_name'  => $last_name,
+                                                        'user_email' => $email,
+                                                        'nickname'   => $first_name . ' ' . $last_name,
+                                                    ) );
+                                                    update_user_meta( $driver_id, 'billing_first_name', $first_name );
+                                                    update_user_meta( $driver_id, 'billing_last_name', $last_name );
+                                                    update_user_meta( $driver_id, 'billing_company', $company );
+                                                    update_user_meta( $driver_id, 'billing_address_1', $address_1 );
+                                                    update_user_meta( $driver_id, 'billing_address_2', $address_2 );
+                                                    update_user_meta( $driver_id, 'billing_postcode', $postcode );
+                                                    update_user_meta( $driver_id, 'billing_city', $city );
+                                                    update_user_meta( $driver_id, 'billing_state', $state );
+                                                    update_user_meta( $driver_id, 'billing_phone', $phone );
+                                                    update_user_meta( $driver_id, 'billing_country', $country );
+                                                    wp_update_user( array(
+                                                        'ID'           => $driver_id,
+                                                        'display_name' => "{$first_name} {$last_name}",
+                                                    ) );
                                                     
-                                                    if ( '' === $country ) {
-                                                        $error = __( 'Country is empty.', 'lddfw' );
-                                                    } else {
-                                                        wp_update_user( array(
-                                                            'ID'         => $driver_id,
-                                                            'first_name' => $first_name,
-                                                            'last_name'  => $last_name,
-                                                            'user_email' => $email,
-                                                            'nickname'   => $first_name . ' ' . $last_name,
-                                                        ) );
-                                                        update_user_meta( $driver_id, 'billing_first_name', $first_name );
-                                                        update_user_meta( $driver_id, 'billing_last_name', $last_name );
-                                                        update_user_meta( $driver_id, 'billing_company', $company );
-                                                        update_user_meta( $driver_id, 'billing_address_1', $address_1 );
-                                                        update_user_meta( $driver_id, 'billing_address_2', $address_2 );
-                                                        update_user_meta( $driver_id, 'billing_postcode', $postcode );
-                                                        update_user_meta( $driver_id, 'billing_city', $city );
-                                                        update_user_meta( $driver_id, 'billing_state', $state );
-                                                        update_user_meta( $driver_id, 'billing_phone', $phone );
-                                                        update_user_meta( $driver_id, 'billing_country', $country );
-                                                        wp_update_user( array(
-                                                            'ID'           => $driver_id,
-                                                            'display_name' => "{$first_name} {$last_name}",
-                                                        ) );
-                                                        
-                                                        if ( '' !== $password ) {
-                                                            // Change password.
-                                                            wp_set_password( $password, $driver_id );
-                                                            // Log user again.
-                                                            LDDFW_Login::lddfw_user_login( $user, $password );
-                                                            $_set_cookies = true;
-                                                            // for the closures.
-                                                            // Set the (secure) auth cookie immediately.
-                                                            add_action(
-                                                                'set_auth_cookie',
-                                                                function (
-                                                                $auth_cookie,
-                                                                $a,
-                                                                $b,
-                                                                $c,
-                                                                $scheme
-                                                            ) use( $_set_cookies ) {
-                                                                if ( $_set_cookies ) {
-                                                                    $_COOKIE[( 'secure_auth' === $scheme ? SECURE_AUTH_COOKIE : AUTH_COOKIE )] = $auth_cookie;
-                                                                }
-                                                            },
-                                                                10,
-                                                                5
-                                                            );
-                                                            // Set the logged-in cookie immediately.
-                                                            add_action( 'set_logged_in_cookie', function ( $logged_in_cookie ) use( $_set_cookies ) {
-                                                                if ( $_set_cookies ) {
-                                                                    $_COOKIE[LOGGED_IN_COOKIE] = $logged_in_cookie;
-                                                                }
-                                                            } );
-                                                            // Set cookies.
-                                                            wp_set_auth_cookie( $driver_id );
-                                                            $_set_cookies = false;
-                                                            // Create nounce.
-                                                            $new_nonce = wp_create_nonce( 'lddfw-nonce' );
-                                                        }
-                                                        
-                                                        $result = 1;
-                                                        $error = __( 'Successfully updated.', 'lddfw' );
+                                                    if ( '' !== $password ) {
+                                                        // Change password.
+                                                        wp_set_password( $password, $driver_id );
+                                                        // Log user again.
+                                                        LDDFW_Login::lddfw_user_login( $user, $password );
+                                                        $_set_cookies = true;
+                                                        // for the closures.
+                                                        // Set the (secure) auth cookie immediately.
+                                                        add_action(
+                                                            'set_auth_cookie',
+                                                            function (
+                                                            $auth_cookie,
+                                                            $a,
+                                                            $b,
+                                                            $c,
+                                                            $scheme
+                                                        ) use( $_set_cookies ) {
+                                                            if ( $_set_cookies ) {
+                                                                $_COOKIE[( 'secure_auth' === $scheme ? SECURE_AUTH_COOKIE : AUTH_COOKIE )] = $auth_cookie;
+                                                            }
+                                                        },
+                                                            10,
+                                                            5
+                                                        );
+                                                        // Set the logged-in cookie immediately.
+                                                        add_action( 'set_logged_in_cookie', function ( $logged_in_cookie ) use( $_set_cookies ) {
+                                                            if ( $_set_cookies ) {
+                                                                $_COOKIE[LOGGED_IN_COOKIE] = $logged_in_cookie;
+                                                            }
+                                                        } );
+                                                        // Set cookies.
+                                                        wp_set_auth_cookie( $driver_id );
+                                                        $_set_cookies = false;
+                                                        // Create nounce.
+                                                        $new_nonce = wp_create_nonce( 'lddfw-nonce' );
                                                     }
-                                                
+                                                    
+                                                    $result = 1;
+                                                    $error = __( 'Successfully updated.', 'lddfw' );
                                                 }
                                             
                                             }

@@ -9,12 +9,12 @@ Stable tag: 5.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Improve the way you deliver, manage drivers, assign drivers to orders, send SMS and email notifications, routes planning, navigation & more!
+Improve the way you deliver, manage drivers, assign drivers to orders, send WhatsApp, SMS and email notifications, routes planning, navigation & more!
 
 == Description ==
 [youtube https://www.youtube.com/watch?v=lvMRSKTU0Ro]
 * The video includes premium features.
-## Improve the way you deliver, manage drivers, assign drivers to orders, send SMS and email notifications, routes planning, navigation & more!
+## Improve the way you deliver, manage drivers, assign drivers to orders, send WhatsApp, SMS and email notifications, routes planning, navigation & more!
 
 
 ## LOCAL DELIVERY DRIVERS FOR WOOCOMMERCE
@@ -132,12 +132,12 @@ This great feature lets you add order text custom fields to the driver’s panel
 The plugin support multivendor plugins like dokan, wcfm and wcmp.
 The drivers can see the vendors pickup addresses, call and navigate to their locations.
 
-## SMS & EMAILS NOTIFICATIONS.
-Delivery drivers and customers are notified by emails and SMS,
-SMS notifications are sending with the Twilio SMS provider.
+## WhatsApp, SMS & EMAILS NOTIFICATIONS.
+Delivery drivers and customers are notified by WhatsApp, emails and SMS,
+WhatsApp and SMS notifications are sending with the Twilio SMS provider.
 
-* SMS to the delivery driver when a new order is assigned.
-* SMS to the customer when the order is out for delivery.
+* WhatsApp / SMS to the delivery driver when a new order is assigned.
+* WhatsApp / SMS to the customer when the order is out for delivery.
 * Email to the delivery driver when a new order is assigned.
 * Email to the customer when the order is out for delivery and on the failed delivery attempt.
 * Email to the vendor when a new driver has been assigned to his order.
@@ -372,152 +372,17 @@ Not at all. This plugin is straightforward to use.
 = 1.7.8 =
 * Add: Premium notice.
 
+= 1.7.9 =
+* Tweak: Premium - Product details on the delivery drivers panel.
+* Tweak: Premium - WhatsApp notifications with Twilio provider.
+
 == Upgrade Notice ==
 
-= 1.0.1 =
-* Fix: Customer phone number button.
+= 1.7.9 =
+* Tweak: Premium - Product details on the delivery drivers panel.
+* Tweak: Premium - WhatsApp notifications with Twilio provider.
 
-= 1.0.2 =
-* Fix: Improved CSS.
 
-= 1.0.3 =
-* Fix: Improved delivery driver panel.
-
-= 1.0.4 =
-* Fix: Improved delivery driver panel.
-
-= 1.1.0 =
-* Fix: The delivery process has been improved.
-* Add: A new order status called "Driver assigned" has been added, all the drivers assigned orders will be in this status.
-* Add: When the driver is assigned to order, the status change to "Driver assigned" automatically.
-* Fix: All security alerts have been updated to be more clear.
-* Add: A notice for not using both admin and driver panels in the same browser on the same device has been added.
-* Add: The customer name has been added to all orders screen on the driver panel.
-* Add: Premium - Orders filters.
-* Fix: Premium - Orders' notes have been improved to be more specifics.
-* Add: Premium - New Dashboard screen has been added to the plugin menu.
-* Add: Premium - How many orders each driver has in each status.
-* Add: Premium - How many orders don’t have a driver.
-* Add: Premium - How many orders are ready to claim.
-* Add: Premium - List of all your active drivers,  availability, and claim permissions all statuses can be updated in one click.
-* Add: Premium - Admin users screen with drivers statuses updates in one click.
-
-= 1.2.0 =
-* Fix: Order status automatically changes to "driver assigned" only when a driver has been assigned to order that in processing status.
-* Fix: Drivers panel screen titles by current status names.
-* Fix: Drivers panel gets the site favicon if exist.
-* Fix: Premium - Distance unit system by country.
-* Add: Premium - Navigation with Waze, apple maps, and google maps.
-* Add: Premium - Drivers Panel Branding - Add your logo and colors.
-* Add: Premium - Custom Fields - Add custom fields to the delivery panel from third-party plugins.
-* Add: Premium - Drivers Commissions.
-* Add: Premium - Drivers notes added to emails.
-
-= 1.2.1 =
-* Fix: Texts.
-* Fix: Assign a driver edit permission.
-* Fix: Style.
-* Fix: Driver display name.
-
-= 1.2.2 =
-* Fix: UTF-8.
-* Fix: Texts.
-* Fix: Shipping address format.
-
-= 1.3.0 =
-* Fix: Driver panel design.
-* Fix: Images lazyload.
-* Fix: Map address.
-* Fix: Texts.
-* Add: Texts.
-* Add: Premium - Proof of Delivery - signature
-* Add: Premium - Proof of Delivery - photo
-* Add: Premium - Customer order page - drivers details + call the driver
-* Add: Premium - Customer emails - drivers details + call the driver
-* Add: Premium - Drivers photo, veichel type, license number.
-
-= 1.3.1 =
-* Fix: Driver upload photo button.
-
-= 1.3.2 =
-* Fix: Driver delivered notes.
-
-= 1.4.0 =
-* Fix: Drivers roles query.
-* Fix: Words.
-* Add: languages: Spanish, French, Hebrew.
-* Add: RTL support.
-* Add: When the driver logs out he becomes unavailable for work.
-* Fix: Premium - Custom fields.
-* Fix: Premium - Routes.
-* Add: Premium - Admin drivers routes map.
-
-= 1.4.1 =
-* Fix: Bug in tracking class.
-
-= 1.4.2 =
-* Fix: Drivers colors in the admin map.
-
-= 1.4.3 =
-* Fix: Bug in admin reports.
-
-= 1.5.0 =
-* Fix: Texts updated.
-* Add: New texts have been added.
-* Add: Support for brazil checkout fields plugin.
-* Add: Support for chile states plugin.
-* Add: Driver settings page in the drivers' panel.
-* Fix: Premium - Driver application form option.
-* Add: Premium - Start delivery button that sends a notification to the customer that his delivery has been started and ETA.
-* Add: Premium - Auto-assign method: 1. Equally according to the number of orders each driver has 2.Unevenly in the following order: zip code, city, state, country, and the number of orders each driver has.
-* Add: Premium - Drivers can set their Transportation Mode and Navigation APP.
-* Add: Premium - Driver can see the order details from the claim orders screen.
-* Add: Premium - Pickup info: call option and navigate on the driver panel order page.
-
-= 1.6.1 =
-* Add: Driver page name has been changed for new installations.
-* Fix: Local Dates.
-* Fix: Order Numbers.
-* Fix: Premium - Orders that have a local pickup or virtual products are blocked from auto-assign and claim orders.
-* Fix: Premium - We split the plan route button into two buttons, one for optimizing route and one for manually.
-* Add: Premium - Enable drivers info to customers on email and order page.
-* Add: Premium - Vendor Pickup address, phone and navigation on the driver panel for dokan, wcfm and wcmp plugins.
-* Add: Premium - Disable auto assign drivers option for shipping method.
-* Add: Premium - Bulk update status to out for delivery.
-
-= 1.6.3 =
-* Fix: Update user options for the driver role.
-* Fix: is_virtual function bug.
-* Fix: wordpress version 5.7 php notices.
-
-= 1.6.6 =
-* Fix: Currency Format.
-* Fix: Payment method title.
-* Add: Customer email on the driver panel at the customer info.
-* Add: 2 google API keys for application restrictions.
-
-= 1.7.0 =
-* Fix: Route address.
-* Dev: The function lddfw_format_address has been modified and removed from the store class.
-* Add: Add Weight on the driver order page.
-* Add: Add Product metadata on the order page.
-* Add: Premium - Driver can change origin and destination on route.
-* Tweak: Premium - New custom pages on the driver panel.  
-* Tweak: Premium - New Commission - distance-based pricing.
-* Tweak: Premium - Enable auto-assigns and claim orders options for orders that contain virtual items.
-* Tweak: Premium - New Settings: Driver permission, show and hide prices, order products, commission on the driver panel.
-
-= 1.7.1 =
-* Fix: Premium - round commission.
-* Fix: Premium - texts.
-* Fix: Hide costs from order page.
-
-= 1.7.2 =
-* Fix: Premium - route error.
-
-= 1.7.6 =
-* Tweak: Improving plugin speed performance with a new sync table.
-* Please wait while the first page after activation is fully loaded.
 
 
 

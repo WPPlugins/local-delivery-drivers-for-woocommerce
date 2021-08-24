@@ -136,47 +136,40 @@ class LDDFW_Admin
     public function lddfw_out_for_delivery_service( $driver_id )
     {
         $result = 0;
-        $user = get_user_by( 'id', $driver_id );
+        $user = new WP_User( $driver_id, '', get_current_blog_id() );
         
         if ( in_array( 'driver', (array) $user->roles, true ) ) {
             // Security check.
             
             if ( isset( $_POST['lddfw_wpnonce'] ) ) {
-                $nonce = sanitize_text_field( wp_unslash( $_POST['lddfw_wpnonce'] ) );
+                // Get list of orders.
+                $orders_list = ( isset( $_POST['lddfw_orders_list'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_orders_list'] ) ) : '' );
                 
-                if ( !wp_verify_nonce( $nonce, 'lddfw-nonce' ) ) {
-                    $error = __( 'Security Check Failure - This alert may occur when you are logged in as an administrator and as a delivery driver on the same browser and the same device. If you want to work on both panels please try to work with two different browsers.', 'lddfw' );
-                } else {
-                    // Get list of orders.
-                    $orders_list = ( isset( $_POST['lddfw_orders_list'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_orders_list'] ) ) : '' );
-                    
-                    if ( '' !== $orders_list ) {
-                        $orders_list_array = explode( ',', $orders_list );
-                        foreach ( $orders_list_array as $order_id ) {
+                if ( '' !== $orders_list ) {
+                    $orders_list_array = explode( ',', $orders_list );
+                    foreach ( $orders_list_array as $order_id ) {
+                        
+                        if ( '' !== $order_id ) {
+                            $order = wc_get_order( $order_id );
+                            $order_driverid = $order->get_meta( 'lddfw_driverid' );
+                            $out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
+                            $driver_assigned_status = get_option( 'lddfw_driver_assigned_status', '' );
+                            $current_order_status = 'wc-' . $order->get_status();
+                            // Check if order belongs to driver and status is processing.
                             
-                            if ( '' !== $order_id ) {
-                                $order = wc_get_order( $order_id );
-                                $order_driverid = $order->get_meta( 'lddfw_driverid' );
-                                $out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
-                                $driver_assigned_status = get_option( 'lddfw_driver_assigned_status', '' );
-                                $current_order_status = 'wc-' . $order->get_status();
-                                // Check if order belongs to driver and status is processing.
-                                
-                                if ( intval( $order_driverid ) === intval( $driver_id ) && $current_order_status === $driver_assigned_status ) {
-                                    // Update order status.
-                                    $order->update_status( $out_for_delivery_status, __( 'The delivery driver changed the order status.', 'lddfw' ) );
-                                    $order->save();
-                                    $result = 1;
-                                    $error = '<div class=\'alert alert-success alert-dismissible fade show\'>' . __( 'Orders successfully marked as out for delivery.', 'lddfw' ) . '<button type=\'button\' class=\'close\' data-dismiss=\'alert\' aria-label=\'Close\'><span aria-hidden=\'true\'>&times;</span></button></div> <a id=\'view_out_of_delivery_orders_button\' href=\'' . lddfw_drivers_page_url( 'lddfw_screen=out_for_delivery' ) . '\'  class=\'btn btn-lg btn-block btn-primary\'>' . __( 'View out for delivery orders', 'lddfw' ) . '</a>';
-                                }
-                            
+                            if ( intval( $order_driverid ) === intval( $driver_id ) && $current_order_status === $driver_assigned_status ) {
+                                // Update order status.
+                                $order->update_status( $out_for_delivery_status, __( 'The delivery driver changed the order status.', 'lddfw' ) );
+                                $order->save();
+                                $result = 1;
+                                $error = '<div class=\'alert alert-success alert-dismissible fade show\'>' . __( 'Orders successfully marked as out for delivery.', 'lddfw' ) . '<button type=\'button\' class=\'close\' data-dismiss=\'alert\' aria-label=\'Close\'><span aria-hidden=\'true\'>&times;</span></button></div> <a id=\'view_out_of_delivery_orders_button\' href=\'' . lddfw_drivers_page_url( 'lddfw_screen=out_for_delivery' ) . '\'  class=\'btn btn-lg btn-block btn-primary\'>' . __( 'View out for delivery orders', 'lddfw' ) . '</a>';
                             }
                         
                         }
-                    } else {
-                        $error = __( 'Please choose the orders.', 'lddfw' );
+                    
                     }
-                
+                } else {
+                    $error = __( 'Please choose the orders.', 'lddfw' );
                 }
             
             }
@@ -264,9 +257,11 @@ class LDDFW_Admin
         
         if ( 'lddfw_account_status' === $lddfw_service ) {
             $user = wp_get_current_user();
+            $user_id = $user->ID;
+            $user = new WP_User( $user_id, '', get_current_blog_id() );
             // Switch to driver user if administrator is logged in.
             if ( in_array( 'administrator', (array) $user->roles, true ) && '' !== $lddfw_driver_id ) {
-                $user = get_user_by( 'id', $lddfw_driver_id );
+                $user = new WP_User( $lddfw_driver_id, '', get_current_blog_id() );
             }
             // Check if user has a driver role.
             
@@ -286,9 +281,11 @@ class LDDFW_Admin
         
         if ( 'lddfw_availability' === $lddfw_service ) {
             $user = wp_get_current_user();
+            $user_id = $user->ID;
+            $user = new WP_User( $user_id, '', get_current_blog_id() );
             // Switch to driver user if administrator is logged in.
             if ( in_array( 'administrator', (array) $user->roles, true ) && '' !== $lddfw_driver_id ) {
-                $user = get_user_by( 'id', $lddfw_driver_id );
+                $user = new WP_User( $lddfw_driver_id, '', get_current_blog_id() );
             }
             // Check if user has a driver role.
             
@@ -306,9 +303,11 @@ class LDDFW_Admin
         
         if ( 'lddfw_out_for_delivery' === $lddfw_service ) {
             $user = wp_get_current_user();
+            $user_id = $user->ID;
+            $user = new WP_User( $user_id, '', get_current_blog_id() );
             // Switch to driver user if administrator is logged in.
             if ( in_array( 'administrator', (array) $user->roles, true ) && '' !== $lddfw_driver_id ) {
-                $user = get_user_by( 'id', $lddfw_driver_id );
+                $user = new WP_User( $lddfw_driver_id, '', get_current_blog_id() );
             }
             // Check if user has a driver role.
             
@@ -322,9 +321,11 @@ class LDDFW_Admin
         
         if ( 'lddfw_status' === $lddfw_service ) {
             $user = wp_get_current_user();
+            $user_id = $user->ID;
+            $user = new WP_User( $user_id, '', get_current_blog_id() );
             // Switch to driver user if administrator is logged in.
             if ( in_array( 'administrator', (array) $user->roles, true ) && '' !== $lddfw_driver_id ) {
-                $user = get_user_by( 'id', $lddfw_driver_id );
+                $user = new WP_User( $lddfw_driver_id, '', get_current_blog_id() );
             }
             // Check if user has a driver role.
             
@@ -504,6 +505,7 @@ class LDDFW_Admin
         register_setting( 'lddfw', 'lddfw_delivery_drivers_page' );
         register_setting( 'lddfw-drivers-settings', 'lddfw_failed_delivery_reason_1' );
         register_setting( 'lddfw-sms-settings', 'lddfw_sms_api_auth_token' );
+        register_setting( 'lddfw-whatsapp-settings', 'lddfw_whatsapp_api_auth_token' );
         register_setting( 'lddfw-branding', 'lddfw_branding_logo' );
         /**
          * Update driver_assigned status if empty.
@@ -676,6 +678,58 @@ class LDDFW_Admin
         }
         
         
+        if ( 'lddfw-whatsapp-settings' === $tab ) {
+            add_settings_section(
+                'lddfw_whatsapp_settings',
+                __( 'WhatsApp Settings', 'lddfw' ),
+                '',
+                'lddfw-whatsapp-settings'
+            );
+            add_settings_field(
+                'lddfw_whatsapp_provider',
+                __( 'WhatsApp provider', 'lddfw' ),
+                array( $this, 'lddfw_whatsapp_provider' ),
+                'lddfw-whatsapp-settings',
+                'lddfw_whatsapp_settings'
+            );
+            add_settings_field(
+                'lddfw_whatsapp_api_sid',
+                __( 'API SID', 'lddfw' ),
+                array( $this, 'lddfw_whatsapp_api_sid' ),
+                'lddfw-whatsapp-settings',
+                'lddfw_whatsapp_settings'
+            );
+            add_settings_field(
+                'lddfw_whatsapp_api_auth_token',
+                __( 'API AUTH TOKEN', 'lddfw' ),
+                array( $this, 'lddfw_whatsapp_api_auth_token' ),
+                'lddfw-whatsapp-settings',
+                'lddfw_whatsapp_settings'
+            );
+            add_settings_field(
+                'lddfw_whatsapp_api_phone',
+                __( 'WhatsApp phone number', 'lddfw' ),
+                array( $this, 'lddfw_whatsapp_api_phone' ),
+                'lddfw-whatsapp-settings',
+                'lddfw_whatsapp_settings'
+            );
+            add_settings_field(
+                'lddfw_whatsapp_assign_to_driver',
+                __( 'WhatsApp to the driver', 'lddfw' ),
+                array( $this, 'lddfw_whatsapp_assign_to_driver' ),
+                'lddfw-whatsapp-settings',
+                'lddfw_whatsapp_settings'
+            );
+            add_settings_field(
+                'lddfw_whatsapp_out_for_delivery',
+                __( 'WhatsApp to the customer', 'lddfw' ),
+                array( $this, 'lddfw_whatsapp_out_for_delivery' ),
+                'lddfw-whatsapp-settings',
+                'lddfw_whatsapp_settings'
+            );
+        }
+        
+        
         if ( 'lddfw-sms-settings' === $tab ) {
             add_settings_section(
                 'lddfw_sms_settings',
@@ -796,7 +850,7 @@ class LDDFW_Admin
      */
     public function lddfw_branding_title()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -806,7 +860,7 @@ class LDDFW_Admin
      */
     public function lddfw_branding_subtitle()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -816,7 +870,7 @@ class LDDFW_Admin
      */
     public function lddfw_branding_logo()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -826,7 +880,7 @@ class LDDFW_Admin
      */
     public function lddfw_branding_background()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -836,7 +890,7 @@ class LDDFW_Admin
      */
     public function lddfw_branding_text_color()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -846,7 +900,7 @@ class LDDFW_Admin
      */
     public function lddfw_branding_button_color()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -856,7 +910,7 @@ class LDDFW_Admin
      */
     public function lddfw_branding_button_background()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -866,7 +920,7 @@ class LDDFW_Admin
      */
     public function lddfw_sms_api_sid()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -981,7 +1035,7 @@ class LDDFW_Admin
      */
     public function lddfw_sms_out_for_delivery()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -991,7 +1045,7 @@ class LDDFW_Admin
      */
     public function lddfw_sms_start_delivery()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1001,7 +1055,7 @@ class LDDFW_Admin
      */
     public function lddfw_self_assign_delivery_drivers()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1011,7 +1065,7 @@ class LDDFW_Admin
      */
     public function lddfw_drivers_tracking_timing()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1021,7 +1075,7 @@ class LDDFW_Admin
      */
     public function lddfw_driver_commission_type()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1031,7 +1085,7 @@ class LDDFW_Admin
      */
     public function lddfw_navigation_app()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1041,7 +1095,7 @@ class LDDFW_Admin
      */
     public function lddfw_driver_info_permission()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1051,7 +1105,7 @@ class LDDFW_Admin
      */
     public function lddfw_driver_feature_permission()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1061,7 +1115,7 @@ class LDDFW_Admin
      */
     public function lddfw_driver_application()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1071,7 +1125,7 @@ class LDDFW_Admin
      */
     public function lddfw_auto_assign_method()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1081,7 +1135,7 @@ class LDDFW_Admin
      */
     public function lddfw_auto_assign_delivery_drivers()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1091,7 +1145,7 @@ class LDDFW_Admin
      */
     public function lddfw_enable_virtual_items()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1101,7 +1155,7 @@ class LDDFW_Admin
      */
     public function lddfw_sms_assign_to_driver()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1111,7 +1165,7 @@ class LDDFW_Admin
      */
     public function lddfw_sms_api_phone()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1121,7 +1175,7 @@ class LDDFW_Admin
      */
     public function lddfw_sms_api_auth_token()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1131,7 +1185,77 @@ class LDDFW_Admin
      */
     public function lddfw_sms_provider()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_whatsapp_assign_to_driver()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_whatsapp_api_phone()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_whatsapp_api_auth_token()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_whatsapp_api_sid()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_whatsapp_provider()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin whatsapp settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_whatsapp_out_for_delivery()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin whatsapp settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_whatsapp_start_delivery()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1150,7 +1274,7 @@ class LDDFW_Admin
      */
     public function lddfw_failed_delivery_reason_1()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1160,7 +1284,7 @@ class LDDFW_Admin
      */
     public function lddfw_delivery_dropoff_1()
     {
-        echo  lddfw_admin_premium_feature( "" ) ;
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1190,7 +1314,7 @@ class LDDFW_Admin
         ?>
 		<p class="description" id="lddfw-gooogle-api-key-description"><?php 
         echo  sprintf(
-            esc_html( __( 'In order to use the Google Maps API, we need to create two keys for application restrictions purposes.%1$s For more information on how to create the Google API key %2$sclick here%3$s.', 'lddfw' ) ),
+            esc_html( __( 'In order to use the Google Maps API, we need to create two keys for application restrictions purposes.%1$s For more information about how to create the Google API key %2$sclick here%3$s.', 'lddfw' ) ),
             '<br>',
             '<a href="https://powerfulwp.com/docs/local-delivery-drivers-for-woocommerce-premium/getting-started/how-to-generate-and-set-google-maps-api-keys/" target="_blank">',
             '</a>'
@@ -1418,22 +1542,32 @@ class LDDFW_Admin
             'title' => esc_html( __( 'General settings', 'lddfw' ) ),
             'url'   => '?page=lddfw-settings',
         ) );
-        $premium_tabs = array( array(
+        $premium_tabs = array(
+            array(
             'slug'  => 'lddfw-drivers-settings',
             'label' => esc_html( __( 'Drivers settings', 'lddfw' ) ),
             'title' => esc_html( __( 'Drivers settings', 'lddfw' ) ),
             'url'   => '?page=lddfw-settings&tab=lddfw-drivers-settings',
-        ), array(
+        ),
+            array(
             'slug'  => 'lddfw-sms-settings',
             'label' => esc_html( __( 'SMS settings', 'lddfw' ) ),
             'title' => esc_html( __( 'SMS settings', 'lddfw' ) ),
             'url'   => '?page=lddfw-settings&tab=lddfw-sms-settings',
-        ), array(
+        ),
+            array(
+            'slug'  => 'lddfw-whatsapp-settings',
+            'label' => esc_html( __( 'WhatsApp settings', 'lddfw' ) ),
+            'title' => esc_html( __( 'WhatsApp settings', 'lddfw' ) ),
+            'url'   => '?page=lddfw-settings&tab=lddfw-whatsapp-settings',
+        ),
+            array(
             'slug'  => 'lddfw-branding',
             'label' => esc_html( __( 'Branding', 'lddfw' ) ),
             'title' => esc_html( __( 'Branding', 'lddfw' ) ),
             'url'   => '?page=lddfw-settings&tab=lddfw-branding',
-        ) );
+        )
+        );
         $tabs = array_merge( $tabs, $premium_tabs );
         // Tabs filter.
         if ( has_filter( 'lddfw_settings_tabs' ) ) {
