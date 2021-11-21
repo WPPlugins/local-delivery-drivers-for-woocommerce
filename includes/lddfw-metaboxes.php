@@ -108,7 +108,7 @@ function lddfw_driver_drivers_selectbox(
         $driver_name = $driver->display_name;
         $availability = get_user_meta( $driver->ID, 'lddfw_driver_availability', true );
         $driver_account = get_user_meta( $driver->ID, 'lddfw_driver_account', true );
-        $availability = ( '1' === $availability ? 'Available' : 'Unavailable' );
+        $availability = ( '1' === $availability ? esc_attr( __( 'Available', 'lddfw' ) ) : esc_attr( __( 'Unavailable', 'lddfw' ) ) );
         $selected = '';
         if ( intval( $driver_id ) === $driver->ID ) {
             $selected = 'selected';

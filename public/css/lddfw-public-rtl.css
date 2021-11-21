@@ -8,11 +8,12 @@ body,
 }
 
 #lddfw_header .col-2,
-#lddfw_availability {
+#lddfw_availability,
+#lddfw_trackme {
     text-align: left;
 }
 
-body,
+#lddfw_page,
 #lddfw_header .lddfw_sidenav a {
     direction: rtl;
 }
@@ -56,4 +57,31 @@ body,
     float: right;
     margin-left: 10px;
     margin-right: 0px;
+}
+
+#lddfw_tracking_driver_vehicle,
+#lddfw_tracking_driver_name {
+    padding-right: 75px;
+    padding-left: 0px;
+}
+
+#lddfw_tracking_driver_image {
+    float: right;
+}
+
+.lddfw_tracking_page,
+#lddfw_email {
+    direction: ltr;
+}
+
+#lddfw_tracking_page {
+    direction: rtl;
+}
+
+#lddfw_tracking_page #lddfw_driver .col-9 {
+    padding-right: 15px !important;
+}
+
+.text-right {
+    text-align: left !important;
 }

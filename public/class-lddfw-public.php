@@ -102,9 +102,12 @@ class LDDFW_Public
         $email = ''
     )
     {
-        // Only on "My Account" > "Order View"
+        // Only on "My Account" > "Order View".
         
         if ( is_wc_endpoint_url( 'view-order' ) ) {
+            // Order Status.
+            $order_status = $order->get_status();
+            // Driver id.
             $lddfw_driver_id = $order->get_meta( 'lddfw_driverid' );
             
             if ( '' !== $lddfw_driver_id ) {
@@ -129,6 +132,9 @@ class LDDFW_Public
         global  $post ;
         if ( $post->ID === intval( get_option( 'lddfw_delivery_drivers_page', '' ) ) ) {
             $page_template = WP_PLUGIN_DIR . '/' . LDDFW_FOLDER . '/index.php';
+        }
+        if ( $post->ID === intval( get_option( 'lddfw_tracking_page', '' ) ) ) {
+            $page_template = WP_PLUGIN_DIR . '/' . LDDFW_FOLDER . '/tracking.php';
         }
         return $page_template;
     }

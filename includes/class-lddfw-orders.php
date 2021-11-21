@@ -268,7 +268,7 @@ class LDDFW_Orders
                 $orderid = $result->ID;
                 $order = wc_get_order( $orderid );
                 $seller_id = $store->lddfw_order_seller( $order );
-                // Get and fromat shipping address.
+                // Get and format shipping address.
                 $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
                 $shipping_map_address = lddfw_format_address( 'map_address', $shipping_array );
                 // Set address by coordinates.
@@ -410,8 +410,8 @@ class LDDFW_Orders
                 $html .= $order_number_html;
                 $html .= '<div class="lddfw_wrap">
 								<div class="custom-control custom-checkbox mr-sm-2 lddfw_order_checkbox">
-									<input value="' . $orderid . '" type="checkbox" class="custom-control-input" name="lddfw_order_id" id="lddfw_chk_order_id_' . $counter . '">
-									<label class="custom-control-label" for="lddfw_chk_order_id_' . $counter . '"></label>
+									<input value="' . $orderid . '" type="checkbox" class="custom-control-input" name="lddfw_order_id" id="lddfw_chk_order_id_' . $orderid . '">
+									<label class="custom-control-label" for="lddfw_chk_order_id_' . $orderid . '"></label>
 								</div>
 								<div class="lddfw_order">
 									<div class="lddfw_order_address">' . $shipping_address . '</div>';

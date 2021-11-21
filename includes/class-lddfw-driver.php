@@ -77,6 +77,8 @@ class LDDFW_Driver
         $order_driverid = get_post_meta( $order_id, 'lddfw_driverid', true );
         // Delete driver cache.
         lddfw_delete_cache( 'driver', $order_driverid );
+        // Delete orders cache.
+        lddfw_delete_cache( 'orders', '' );
         $driver = get_userdata( $driver_id );
         
         if ( !empty($driver) && $driver_id !== $order_driverid && '-1' !== $driver_id && '' !== $driver_id ) {

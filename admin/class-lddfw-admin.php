@@ -136,6 +136,7 @@ class LDDFW_Admin
     public function lddfw_out_for_delivery_service( $driver_id )
     {
         $result = 0;
+        $error = __( 'An error occurred.', 'lddfw' );
         $user = new WP_User( $driver_id, '', get_current_blog_id() );
         
         if ( in_array( 'driver', (array) $user->roles, true ) ) {
@@ -348,7 +349,7 @@ class LDDFW_Admin
                     
                     if ( intval( $order_driverid ) === intval( $driver_id ) && ($current_order_status === $out_for_delivery_status || $current_order_status === $failed_attempt_status) ) {
                         /* Update order status */
-                        $status_note = esc_html__( 'Driver changed order status', 'lddfw' );
+                        $status_note = esc_html__( 'Driver changed the order status.', 'lddfw' );
                         
                         if ( '' !== $note ) {
                             $driver_note = __( 'Driver note', 'lddfw' ) . ': ' . $note;
@@ -398,6 +399,8 @@ class LDDFW_Admin
         $order_driverid = get_post_meta( $order_id, 'lddfw_driverid', true );
         // Delete driver cache.
         lddfw_delete_cache( 'driver', $order_driverid );
+        // Delete orders cache.
+        lddfw_delete_cache( 'orders', '' );
         if ( get_option( 'lddfw_processing_status', true ) === 'wc-' . $status_to ) {
         }
         if ( get_option( 'lddfw_out_for_delivery_status', '' ) === 'wc-' . $status_to ) {
@@ -507,6 +510,7 @@ class LDDFW_Admin
         register_setting( 'lddfw-sms-settings', 'lddfw_sms_api_auth_token' );
         register_setting( 'lddfw-whatsapp-settings', 'lddfw_whatsapp_api_auth_token' );
         register_setting( 'lddfw-branding', 'lddfw_branding_logo' );
+        register_setting( 'lddfw-tracking', 'lddfw_tracking_page' );
         /**
          * Update driver_assigned status if empty.
          * This update will be removed in the future versions.
@@ -517,6 +521,38 @@ class LDDFW_Admin
         }
         // Admin notices.
         add_action( 'admin_notices', array( $this, 'lddfw_admin_notices' ) );
+        
+        if ( 'lddfw-tracking' === $tab ) {
+            // Tracking Settings.
+            add_settings_section(
+                'lddfw_tracking_section',
+                '',
+                '',
+                'lddfw-tracking'
+            );
+            add_settings_field(
+                'lddfw_tracking_page',
+                __( 'Tracking page', 'lddfw' ),
+                array( $this, 'lddfw_tracking_page' ),
+                'lddfw-tracking',
+                'lddfw_tracking_section'
+            );
+            add_settings_field(
+                'lddfw_driver_info_permission',
+                __( 'Customer permissions', 'lddfw' ),
+                array( $this, 'lddfw_driver_info_permission' ),
+                'lddfw-tracking',
+                'lddfw_tracking_section'
+            );
+            add_settings_field(
+                'lddfw_drivers_tracking_timing',
+                __( 'Driver tracking', 'lddfw' ),
+                array( $this, 'lddfw_drivers_tracking_timing' ),
+                'lddfw-tracking',
+                'lddfw_tracking_section'
+            );
+        }
+        
         
         if ( '' === $tab ) {
             // General Settings.
@@ -588,6 +624,26 @@ class LDDFW_Admin
                 'lddfw',
                 'lddfw_status_section'
             );
+            add_settings_section(
+                'lddfw_pickup_section',
+                __( 'Store address coordinates', 'lddfw' ),
+                array( $this, 'lddfw_pickup_section' ),
+                'lddfw'
+            );
+            add_settings_field(
+                'lddfw_store_address_latitude',
+                __( 'Latitude', 'lddfw' ),
+                array( $this, 'lddfw_store_address_latitude' ),
+                'lddfw',
+                'lddfw_pickup_section'
+            );
+            add_settings_field(
+                'lddfw_store_address_longitude',
+                __( 'Longitude', 'lddfw' ),
+                array( $this, 'lddfw_store_address_longitude' ),
+                'lddfw',
+                'lddfw_pickup_section'
+            );
         }
         
         
@@ -616,6 +672,13 @@ class LDDFW_Admin
                 'lddfw_self_assign_delivery_drivers',
                 __( 'Drivers can claim orders', 'lddfw' ),
                 array( $this, 'lddfw_self_assign_delivery_drivers' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_notes'
+            );
+            add_settings_field(
+                'lddfw_self_assign_limitation',
+                __( 'Claim orders limitation', 'lddfw' ),
+                array( $this, 'lddfw_self_assign_limitation' ),
                 'lddfw-drivers-settings',
                 'lddfw_delivery_notes'
             );
@@ -665,13 +728,6 @@ class LDDFW_Admin
                 'lddfw_driver_feature_permission',
                 __( 'Driver permissions', 'lddfw' ),
                 array( $this, 'lddfw_driver_feature_permission' ),
-                'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
-            );
-            add_settings_field(
-                'lddfw_driver_info_permission',
-                __( 'Customer permissions', 'lddfw' ),
-                array( $this, 'lddfw_driver_info_permission' ),
                 'lddfw-drivers-settings',
                 'lddfw_delivery_notes'
             );
@@ -841,6 +897,35 @@ class LDDFW_Admin
         }
         
         do_action( 'lddfw_settings' );
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_pickup_section()
+    {
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_store_address_latitude()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin settings input.
+     *
+     * @since 1.1.2
+     */
+    public function lddfw_store_address_longitude()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**
@@ -1053,6 +1138,16 @@ class LDDFW_Admin
      *
      * @since 1.0.0
      */
+    public function lddfw_self_assign_limitation()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
     public function lddfw_self_assign_delivery_drivers()
     {
         echo  lddfw_admin_premium_feature( '' ) ;
@@ -1066,6 +1161,11 @@ class LDDFW_Admin
     public function lddfw_drivers_tracking_timing()
     {
         echo  lddfw_admin_premium_feature( '' ) ;
+        ?>
+		<p><?php 
+        echo  sprintf( esc_html( __( 'For more information about the tracking page, please %1$sclick here%2$s.', 'lddfw' ) ), '<a href="https://powerfulwp.com/docs/local-delivery-drivers-for-woocommerce-premium/getting-started/tracking/" target="_blank">', '</a>' ) ;
+        ?></p>
+		<?php 
     }
     
     /**
@@ -1325,7 +1425,7 @@ class LDDFW_Admin
         echo  esc_attr( get_option( 'lddfw_google_api_key', '' ) ) ;
         ?>'><br>
 			<span class="description" id="lddfw-gooogle-api-key-description"><?php 
-        echo  esc_html( __( 'Key for Maps Embed API and Maps JavaScript API, Directions API. ( Application restrictions: HTTP referrers )', 'lddfw' ) ) ;
+        echo  esc_html( __( 'Key for Maps Embed API, Maps JavaScript API, Directions API and Geocoding API. ( Application restrictions: HTTP referrers )', 'lddfw' ) ) ;
         ?></span>
 		</p>
 		<p>
@@ -1333,7 +1433,7 @@ class LDDFW_Admin
         echo  esc_attr( get_option( 'lddfw_google_api_key_server', '' ) ) ;
         ?>'><br>
 			<span class="description" id="lddfw-gooogle-api-key-description"><?php 
-        echo  esc_html( __( 'Key for Maps Directions API and Distance Matrix API. ( Application restrictions: IP addresses )', 'lddfw' ) ) ;
+        echo  esc_html( __( 'Key for Maps Directions API, Distance Matrix API and Geocoding API. ( Application restrictions: IP addresses )', 'lddfw' ) ) ;
         ?></span>
 		</p>
 		<?php 
@@ -1566,6 +1666,12 @@ class LDDFW_Admin
             'label' => esc_html( __( 'Branding', 'lddfw' ) ),
             'title' => esc_html( __( 'Branding', 'lddfw' ) ),
             'url'   => '?page=lddfw-settings&tab=lddfw-branding',
+        ),
+            array(
+            'slug'  => 'lddfw-tracking',
+            'label' => esc_html( __( 'Tracking', 'lddfw' ) ),
+            'title' => esc_html( __( 'Tracking', 'lddfw' ) ),
+            'url'   => '?page=lddfw-settings&tab=lddfw-tracking',
         )
         );
         $tabs = array_merge( $tabs, $premium_tabs );
@@ -1851,6 +1957,7 @@ class LDDFW_Admin
         
         $user_meta = get_userdata( $user_id );
         $user_roles = $user_meta->roles;
+        // Save driver settings.
         
         if ( in_array( 'driver', (array) $user_roles, true ) ) {
             $lddfw_driver_account = ( isset( $_POST['lddfw_driver_account'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driver_account'] ) ) : '' );
@@ -1980,9 +2087,12 @@ class LDDFW_Admin
 				</td>
 			</tr>
 			</table>
+
 			<?php 
             // Add action.
             do_action( 'lddfw_driver_fields', $user );
+            ?>
+		<?php 
         }
     
     }
@@ -2032,7 +2142,7 @@ class LDDFW_Admin
         }
         ?>
 		</select>
-		<p class="lddfw_description" id="lddfw-gooogle-api-key-description">
+		<p class="lddfw_description" id="lddfw-driver_app-description">
 		<?php 
         echo  '<div class="driver_app">
 				<img alt="' . esc_attr__( 'Drivers app', 'lddfw' ) . '" title="' . esc_attr__( 'Drivers app', 'lddfw' ) . '" src="' . esc_attr( plugins_url() . '/' . LDDFW_FOLDER . '/public/images/drivers_app.png?ver=' . LDDFW_VERSION ) . '">
@@ -2051,6 +2161,16 @@ class LDDFW_Admin
     }
     
     /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_tracking_page()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
      * Admin notices function.
      *
      * @since 1.0.0
@@ -2059,8 +2179,8 @@ class LDDFW_Admin
     {
         if ( !class_exists( 'WooCommerce' ) ) {
             echo  '<div class="notice notice-info is-dismissible">
-          			<p>' . esc_html( __( 'Local delivery drivers for WooCommerce is a WooCommerce add-on, you must activate a WooCommerce on your site.', 'lddfw' ) ) . '</p>
-		 		  </div>' ;
+					<p>' . esc_html( __( 'Local delivery drivers for WooCommerce is a WooCommerce add-on, you must activate a WooCommerce on your site.', 'lddfw' ) ) . '</p>
+				  </div>' ;
         }
     }
     

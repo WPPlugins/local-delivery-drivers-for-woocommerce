@@ -111,11 +111,17 @@ body {
     background-color: #cce5ff;
 }
 
-#lddfw_next_delivery .btn {
+#lddfw_next_delivery .btn,
+.lddfw_order_alert .btn {
     margin-top: 10px;
 }
 
-#lddfw_next_delivery {
+.lddfw_order_alert h2 {
+    font-size: 24px;
+}
+
+#lddfw_next_delivery,
+.lddfw_order_alert h2 {
     margin-bottom: 15px;
 }
 
@@ -222,7 +228,9 @@ h6 {
     line-height: 28px;
 }
 
-.lddfw_box p {
+.lddfw_box p,
+#lddfw_claim_order_button_loading,
+.lddfw_footer_buttons.driver_assigned .lddfw_loading_btn {
     margin: 0px;
 }
 
@@ -443,7 +451,8 @@ a#view_assigned_orders_button {
     color: #011627;
 }
 
-#lddfw_thankyou {
+#lddfw_thankyou,
+.lddfw_order_alert {
     text-align: center;
     padding-top: 100px;
 }
@@ -467,7 +476,8 @@ a#view_assigned_orders_button {
     margin-top: 10px;
 }
 
-#lddfw_thankyou .lddfw_btn {
+#lddfw_thankyou .lddfw_btn,
+.lddfw_order_alert .lddfw_btn {
     margin-top: 20px;
 }
 
@@ -480,7 +490,8 @@ a#view_assigned_orders_button {
     top: 0px;
 }
 
-#lddfw_thankyou .fa-check-circle {
+#lddfw_thankyou .fa-check-circle,
+.lddfw_order_alert svg {
     font-size: 75px;
     margin-bottom: 20px;
     margin-top: 20px;
@@ -488,11 +499,16 @@ a#view_assigned_orders_button {
     color: #51b951;
 }
 
+#lddfw_order_claim_failed svg {
+    color: #dc3545;
+}
+
 #lddfw_application_thankyou .fa-check-circle {
     color: #51b951;
 }
 
-#lddfw_thankyou .lddfw_lightbox_wrap {
+#lddfw_thankyou .lddfw_lightbox_wrap,
+.lddfw_order_alert .lddfw_lightbox_wrap {
     top: 50%;
     margin-top: -150px;
     position: absolute;
@@ -669,13 +685,25 @@ div#signature-image {
 }
 
 #lddfw_availability .fa-toggle-off,
-#lddfw_trackme .lddfw_trackme_off {
+#lddfw_trackme .lddfw_trackme_off,
+.lddfw_order_alert .fa-times-circle {
     color: #dc3545;
 }
 
 #lddfw_availability .fa-toggle-on,
 #lddfw_trackme .lddfw_trackme_on {
     color: #28a745;
+}
+
+.whatsapp_phone {
+    background-color: #25D366;
+    border-color: #25D366;
+    margin-top: 10px;
+}
+
+.lddfw_order_alert .lddfw_notice {
+    margin-top: 30px;
+    margin-bottom: 30px;
 }
 
 #lddfw_header a {
@@ -1056,6 +1084,11 @@ a.lddfw_closebtn {
     height: 55%;
 }
 
+.lddfw_tracking_content,
+#lddfw_tracking_page {
+    height: 100%;
+}
+
 #lddfw_right-panel {
     font-family: 'Roboto', 'sans-serif';
     line-height: 30px;
@@ -1413,7 +1446,8 @@ svg.fa-camera {
         margin-bottom: 0px;
     }
     #lddfw_failed_delivery_confirmation,
-    #lddfw_thankyou {
+    #lddfw_thankyou,
+    .lddfw_order_alert {
         height: 100%;
     }
 }
@@ -1502,4 +1536,32 @@ svg.fa-camera {
     #lddfw_delivered_screen_btn {
         margin-bottom: 10px;
     }
+}
+
+#lddfw_tracking_driver_name {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#lddfw_tracking_driver_image {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 65px;
+    height: 65px;
+    border-radius: 100px;
+    float: left;
+}
+
+.tracking_min {
+    margin-top: -20px;
+}
+
+.tracking_min_text {
+    font-size: 12px;
+    word-break: break-all;
+    display: block;
+    position: absolute;
+    margin-bottom: -50px;
+    line-height: 14px;
 }

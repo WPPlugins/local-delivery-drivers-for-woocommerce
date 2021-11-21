@@ -142,9 +142,12 @@
         }
     );
 
-    if (lddfw_dates != "") {
-        jQuery("#lddfw_dates_range").val(lddfw_dates);
+    if (typeof lddfw_dates !== 'undefined') {
+        if (lddfw_dates != "") {
+            jQuery("#lddfw_dates_range").val(lddfw_dates);
+        }
     }
+
 
     function lddfw_delivered_screen_open() {
         jQuery("#lddfw_driver_complete_btn").show();

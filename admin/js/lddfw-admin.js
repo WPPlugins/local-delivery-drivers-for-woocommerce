@@ -55,11 +55,41 @@ jQuery(document).ready(
 
             }
         );
+
         $(".checkbox_toggle input").each(
             function() {
                 checkbox_toggle($(this))
             }
         );
+
+        function lddfw_select_toggle(lddfw_toggle_select) {
+            var lddfw_toggle_select_value = lddfw_toggle_select.val();
+            var lddfw_toggle_select_data_array = lddfw_toggle_select.attr("data").split(',');
+            var lddfw_toggle = false;
+
+            $.each(lddfw_toggle_select_data_array, function(key, value) {
+                if (value === lddfw_toggle_select_value) {
+                    lddfw_toggle = true;
+                    return false;
+                }
+            });
+
+            if (lddfw_toggle) {
+                lddfw_toggle_select.parent().next().show();
+            } else {
+                lddfw_toggle_select.parent().next().hide();
+            }
+        }
+
+        $(".lddfw_toggle_select").change(function() {
+            lddfw_select_toggle($(this));
+        });
+
+        /*
+			$(".lddfw_toggle_select").each(function() {
+				lddfw_select_toggle($(this));
+			});
+		*/
 
         $(".lddfw_copy_template_to_textarea").click(
             function() {

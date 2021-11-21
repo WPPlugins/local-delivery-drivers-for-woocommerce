@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Fired during plugin activation
  *
@@ -8,7 +9,6 @@
  * @package    LDDFW
  * @subpackage LDDFW/includes
  */
-
 /**
  * Fired during plugin activation.
  *
@@ -19,18 +19,17 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <cs@powerfulwp.com>
  */
-class LDDFW_Deactivator {
-
-
-	/**
-	 * Short Description. (use period)
-	 *
-	 * Long Description.
-	 *
-	 * @since 1.0.0
-	 */
-	public static function deactivate() {
-
-	}
+class LDDFW_Deactivator
+{
+    /**
+     * Short Description. (use period)
+     *
+     * Long Description.
+     *
+     * @since 1.0.0
+     */
+    public static function deactivate()
+    {
+    }
 
 }

@@ -64,36 +64,36 @@ class LDDFW_Reports
         $orders = new LDDFW_Orders();
         $report_array = $orders->lddfw_claim_orders_dashboard_report_query();
         echo  '<h2>' . esc_html( __( 'Orders without drivers', 'lddfw' ) ) . '</h2>
-	<table class="wp-list-table widefat fixed striped table-view-list posts">
-	<thead>
-		<tr>
-			<th class="manage-column column-primary ">' . esc_html( __( 'Ready for claim', 'lddfw' ) ) . '</td>
-			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Driver assigned', 'lddfw' ) ) . '</td>
-			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Out for delivery', 'lddfw' ) ) . '</td>
-			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Delivered today', 'lddfw' ) ) . '</td>
-			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Failed delivery', 'lddfw' ) ) . '</td>
-			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Total', 'lddfw' ) ) . '</td>
-		</tr>
-	</thead>
-	<tbody>' ;
+		<table class="wp-list-table widefat fixed striped table-view-list posts">
+		<thead>
+			<tr>
+				<th class="manage-column column-primary ">' . esc_html( __( 'Ready for claim', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Driver assigned', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Out for delivery', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Delivered today', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Failed delivery', 'lddfw' ) ) . '</td>
+				<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Total', 'lddfw' ) ) . '</td>
+			</tr>
+		</thead>
+		<tbody>' ;
         $lddfw_driver_assigned_status = get_option( 'lddfw_driver_assigned_status', '' );
         $lddfw_out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
         $lddfw_failed_attempt_status = get_option( 'lddfw_failed_attempt_status', '' );
         $lddfw_delivered_status = get_option( 'lddfw_delivered_status', '' );
-        $lddfw_processing_status = get_option( 'lddfw_processing_status', '' );
+        // Get claim orders.
+        $processing_status = '';
         
-        if ( empty($report_array) ) {
+        if ( empty($report_array) && empty($processing_status) ) {
             echo  '
 		<tr>
 			<td colspan="6" class="lddfw-text-center">' . esc_html( __( 'No orders', 'lddfw' ) ) . '</td>
 		</tr>' ;
         } else {
-            $processing_status = '';
-            $out_for_delivery_orders = '';
-            $driver_assigned_orders = '';
-            $failed_attempt_orders = '';
-            $delivered_orders = '';
-            $total = '';
+            $out_for_delivery_orders = 0;
+            $driver_assigned_orders = 0;
+            $failed_attempt_orders = 0;
+            $delivered_orders = 0;
+            $total = 0;
             echo  '
 				<tr>
 					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Ready for claim', 'lddfw' ) ) . '" >
@@ -185,7 +185,15 @@ class LDDFW_Reports
         
         echo  '</tbody>
 		<tfoot>
-			<td class="title column-title has-row-actions column-primary">' . $driver_counter . ' ' . esc_html( __( 'Drivers', 'lddfw' ) ) . '</td>
+			<td class="title column-title has-row-actions column-primary">' . $driver_counter . ' ' ;
+        
+        if ( 1 < $driver_counter ) {
+            echo  esc_html( __( 'Drivers', 'lddfw' ) ) ;
+        } else {
+            echo  esc_html( __( 'Driver', 'lddfw' ) ) ;
+        }
+        
+        echo  '</td>
 			<td class="lddfw-text-center"> </td>
 			<td class="lddfw-text-center">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_driver_assigned_status' ) ) . '&post_type=shop_order&lddfw_orders_filter=-1">' . $driver_assigned_orders_total . '</a>' ) . '</td>
 			<td class="lddfw-text-center">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_out_for_delivery_status' ) ) . '&post_type=shop_order&lddfw_orders_filter=-1">' . $out_for_delivery_orders_total . '</a>' ) . '</td>
@@ -491,7 +499,15 @@ class LDDFW_Reports
         
         echo  '</tbody>
 				<tfoot>
-					<td class="title column-title has-row-actions column-primary">' . $total_driver . ' ' . esc_html( __( 'Drivers', 'lddfw' ) ) . '</td>
+					<td class="title column-title has-row-actions column-primary">' . $total_driver . ' ' ;
+        
+        if ( 1 < $total_driver ) {
+            echo  esc_html( __( 'Drivers', 'lddfw' ) ) ;
+        } else {
+            echo  esc_html( __( 'Driver', 'lddfw' ) ) ;
+        }
+        
+        echo  '</td>
 					<td></td>
 					<td></td>
 					<td></td>

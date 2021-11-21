@@ -344,3 +344,12 @@ div#driver-panel {
         width: 19%;
     }
 }
+
+.rtl .lddfw_driver_box {
+    margin-right: 0px;
+    direction: ltr;
+}
+
+.rtl #lddfw_routes {
+    text-align: left;
+}

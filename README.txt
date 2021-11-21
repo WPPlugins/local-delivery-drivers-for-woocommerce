@@ -13,9 +13,8 @@ Improve the way you deliver, manage drivers, assign drivers to orders, send What
 
 == Description ==
 [youtube https://www.youtube.com/watch?v=lvMRSKTU0Ro]
-* The video includes premium features.
+* The video and images include premium features.
 ## Improve the way you deliver, manage drivers, assign drivers to orders, send WhatsApp, SMS and email notifications, routes planning, navigation & more!
-
 
 ## LOCAL DELIVERY DRIVERS FOR WOOCOMMERCE
 The Local Delivery Drivers for WooCommerce plugin let you assign delivery drivers to orders and lets delivery drivers manage their deliveries with a mobile-friendly panel.
@@ -54,7 +53,7 @@ The delivery drivers can add it to their mobile homepage for easy access.
 * The delivery drivers can easily update the orders' status to delivered or to failed attempts and leave comments on orders.
 * The delivery driver can quickly call the customer or the dispatch center.
 
-## Who can use this plugin? =
+## WHO CAN USE THIS PLUGIN? =
 Any delivery service can use the Local Delivery Drivers for WooCommerce plugin.
 For example:
 
@@ -73,7 +72,15 @@ For example:
 Check out the [Local Delivery Drivers for WooCommerce Premium](https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/) plugin.
 The premium plugin includes the following additional features:
 
-## Fully Admin Drivers Dashboard.
+## DELIVERY TRACKING.
+Let your customers track their deliveries.
+
+* Map - The customers can see their home address, store address, and the driver’s location on a map.
+* Estimate time of arrival - The customers can see when the delivery will arrive.
+* Driver details - The customers can see the driver’s image, name, and vehicle details.
+* Call the Driver - The customers can call the driver.
+
+## FULLY ADMIN DRIVERS DASHBOARD.
 The dashboard lets you have a better view of all your drivers and orders.
 Dashboard includes:
 
@@ -82,10 +89,10 @@ Dashboard includes:
 * How many orders are ready to claim.
 * List of all your active drivers,  availability, and claim permissions all statuses can be updated in one click.
 
-## Admin Orders Filters.
+## ADMIN ORDERS FILTERS.
 You can filters orders by orders with drivers, orders without drivers, and each driver’s orders.
 
-## Manage Drivers.
+## MANAGE DRIVERS.
 On the admin users screen, you can view all your drivers’ info, who is active, available, and have claim permission. each status can be updated easily with one click.
 
 ## ASSIGN DELIVERY DRIVERS TO ORDERS.
@@ -102,14 +109,14 @@ The delivery driver can plan his route and navigate to his destination.
 * Travel Modes in Directions - Driving, Walking, Bicycling, Transit.
 * Next delivery – Once Delivery drivers complete their delivery, they can easily navigate to the next destination in their route.
 
-## Drivers ready delivery notes.
+## DRIVERS READY DELIVERY NOTES.
 With this feature, delivery drivers can easily add notes to orders.
 
-## Proof of Delivery.
+## PROOF OF DELIVERY.
 * Signature - The driver can sign the customer as a proof of delivery.
 * Photo - The driver can take a photo as proof of delivery.
 
-## What does the customer see?
+## DELIVERY DETAILS.
 The customer can see the driver’s details and the proof of delivery in his emails and in the order page in his account.
 
 * Estimated time of arrival.
@@ -119,20 +126,20 @@ The customer can see the driver’s details and the proof of delivery in his ema
 * Signature - The customer can see his signature.
 * Proof of delivery - The customer can see the photo that the driver took.
 
-## Drivers Commissions.
+## DRIVERS COMMISSIONS.
 Delivery drivers can see their deliveries commissions, and the admin has a full drivers’ commission report sorting by dates.
 
-## Branding - Add Your Brand.
+## BRANDING - ADD YOUR BRAND.
 The branding feature lets you add your logo, text, and colors to the driver’s panel.
 
-## Third-party plugins support - custom fields.
+## THIRD-PARTY PLUGINS SUPPORT - CUSTOM FIELDS.
 This great feature lets you add order text custom fields to the driver’s panel from third-party plugins delivery slots, etc..
 
-## Multivendor marketplace plugins support.
+## MULTIVENDOR MARKETPLACE PLUGINS SUPPORT.
 The plugin support multivendor plugins like dokan, wcfm and wcmp.
 The drivers can see the vendors pickup addresses, call and navigate to their locations.
 
-## WhatsApp, SMS & EMAILS NOTIFICATIONS.
+## WHATSAPP, SMS & EMAILS NOTIFICATIONS.
 Delivery drivers and customers are notified by WhatsApp, emails and SMS,
 WhatsApp and SMS notifications are sending with the Twilio SMS provider.
 
@@ -143,12 +150,14 @@ WhatsApp and SMS notifications are sending with the Twilio SMS provider.
 * Email to the vendor when a new driver has been assigned to his order.
 * Email to the admin when a new driver has been claimed an order.
 
-
 ## DELIVERY DRIVER’S APPLICATION
 Delivery drivers can apply to become a delivery driver.
 
 ## ORDERS NOTES
 More specific orders notes with users names and more.
+
+## NOTES FOR THE DRIVERS
+On each order, the admin can write a note for the driver, the note will be shown on the driver's panel.
 
 [SVG created by fontawesome - www.fontawesome.com](https://fontawesome.com/license)
 [Design vector created by freepik - www.freepik.com](https://www.freepik.com/vectors/design)
@@ -194,6 +203,7 @@ Not at all. This plugin is straightforward to use.
 1. Premium - Proof of delivery - Photo.
 1. Premium - Drivers details.
 1. Premium - Admin drivers routes map.
+1. Premium - Delivery tracking.
 
 == Changelog ==
 
@@ -376,11 +386,21 @@ Not at all. This plugin is straightforward to use.
 * Tweak: Premium - Product details on the delivery drivers panel.
 * Tweak: Premium - WhatsApp notifications with Twilio provider.
 
+= 1.8.1 =
+* Tweak: Premium - Driver tracking.
+* Tweak: Premium - Tracking page for customers.
+* Add: Premium - Notes for drivers.
+* Add: Premium - New Claim orders limitation.
+* Add: Premium - New Auto-assign options.
+* Add: Premium - Store, drivers, sellers address coordinates.
+* Add: Premium - New buttons on the drivers panel order page ( claim, unassigned, out for delivery ).
+* Add: Premium - Auto load new orders on the drivers panel assigned to driver page.
+* Add: Russian language.
+* Add: German language.
+* Add: Italian language.
+
 == Upgrade Notice ==
 
-= 1.7.9 =
-* Tweak: Premium - Product details on the delivery drivers panel.
-* Tweak: Premium - WhatsApp notifications with Twilio provider.
 
 
 

@@ -16,7 +16,7 @@
  * Plugin Name:       Local Delivery Drivers for WooCommerce
  * Plugin URI:        https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/
  * Description:       Improve the way you deliver, manage drivers, assign drivers to orders, and with premium version much more, send SMS and email notifications, routes planning, navigation & more!
- * Version:           1.7.9
+ * Version:           1.8.1
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -82,7 +82,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'LDDFW_VERSION', '1.7.9' );
+    define( 'LDDFW_VERSION', '1.8.1' );
     /**
      * Define delivery driver page id.
      */
@@ -298,6 +298,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
         $vars[] = 'lddfw_dates';
         $vars[] = 'lddfw_reset_login';
         $vars[] = 'lddfw_reset_key';
+        $vars[] = 'k';
         return $vars;
     }
     
@@ -348,6 +349,9 @@ if ( !function_exists( 'lddfw_activate' ) ) {
         $postcode = $array['zip'];
         $country = $array['country'];
         $state = $array['state'];
+        if ( 'array' === $format ) {
+            return $array;
+        }
         
         if ( 'map_address' === $format ) {
             // Show state only for USA.
@@ -455,6 +459,10 @@ if ( !function_exists( 'lddfw_activate' ) ) {
                 delete_transient( $transient_key );
             }
         
+        }
+        // Delete orders cache.
+        if ( 'orders' === $type ) {
+            wp_cache_delete( 'lddfw_claim_orders', 'lddfw_cache_group' );
         }
     }
     

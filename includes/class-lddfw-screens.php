@@ -353,7 +353,7 @@ class LDDFW_Screens
         $html .= '<div class="col-12">
 					<div id="lddfw_alert" style="margin-top: 17px; display: none;"></div>
 			 	  </div>';
-        $html .= '<div class="col-12">';
+        $html .= '<div class="col-12" id="lddfw_assign_to_driver_orders">';
         $html .= $orders->lddfw_assign_to_driver( $driver_id );
         $html .= ' </div>
 	  </div>
@@ -511,6 +511,7 @@ class LDDFW_Screens
     {
         global  $lddfw_order_id ;
         $order_class = new LDDFW_Order();
+        $orders_class = new LDDFW_Orders();
         $back_url = lddfw_drivers_page_url( 'lddfw_screen=dashboard' );
         $order_driverid = '';
         // Check if valid order number.
@@ -541,10 +542,11 @@ class LDDFW_Screens
         $back_url = ( isset( $_GET['lddfw_page'] ) ? $back_url . '&lddfw_page=' . sanitize_text_field( wp_unslash( $_GET['lddfw_page'] ) ) : $back_url );
         $title = __( 'Order #', 'lddfw' ) . ' ' . $lddfw_order_id;
         $html = $this->lddfw_header( $title, $back_url );
-        $driver_claim = get_user_meta( $driver_id, 'lddfw_driver_claim', true );
+        // Check claim permission.
+        $driver_claim_permission = false;
         // Show the order page.
         
-        if ( intval( $order_driverid ) === intval( $driver_id ) || ('' === $order_driverid || '-1' === $order_driverid) && '1' === $driver_claim && get_option( 'lddfw_processing_status' ) === 'wc-' . $order_status ) {
+        if ( intval( $order_driverid ) === intval( $driver_id ) || $driver_claim_permission ) {
             $html .= $order_class->lddfw_order_page( $order, $driver_id );
         } else {
             $html .= '<div style="margin-top:100px" class="alert alert-danger">' . esc_html( __( 'Access Denied, You do not have permissions to access this order', 'lddfw' ) ) . '</div>';

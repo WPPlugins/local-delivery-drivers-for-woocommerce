@@ -47,7 +47,7 @@ if ( !is_user_logged_in() ) {
     $lddfw_driver_account = get_user_meta( $lddfw_driver_id, 'lddfw_driver_account', true );
     
     if ( !in_array( 'driver', (array) $lddfw_user->roles, true ) || '1' !== $lddfw_driver_account ) {
-        LDDFW_Login::lddfw_logout();
+        // LDDFW_Login::lddfw_logout();
         // User is not a delivery driver.
         $lddfw_user_is_driver = 0;
         $lddfw_content = $lddfw_screens->lddfw_home();
