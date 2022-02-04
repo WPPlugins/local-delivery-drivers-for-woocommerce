@@ -1,23 +1,23 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# FIRST AUTHOR <AlmazWorks@gmail.com>, 2021.
 msgid ""
 msgstr ""
 "Project-Id-Version: Local Delivery Drivers for WooCommerce (Premium)\n"
-"Report-Msgid-Bugs-To: BUG-EMAIL-ADDR <EMAIL@ADDRESS>\n"
+"Report-Msgid-Bugs-To: BUG-EMAIL-ADDR <AlmazWorks@gmail.com>\n"
 "POT-Creation-Date: yyyy-mm-dd hh:mm+0000\n"
-"PO-Revision-Date: 2021-11-19 20:55+0000\n"
-"Last-Translator: \n"
-"Language-Team: Russian\n"
-"Language: ru_RU\n"
+"PO-Revision-Date: 2021-11-22 12:39+0000\n"
+"Last-Translator: Almaz Mannanov\n"
+"Language-Team: Русский\n"
+"Language: ru-RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10 >= 2 && "
 "n%10<=4 &&(n%100<10||n%100 >= 20)? 1 : 2);\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.5.4; wp-5.8.2"
+"X-Loco-Version: 2.5.5; wp-5.8.2"
 
 #: includes/class-lddfw-orders.php:1043
 msgid "<<"
@@ -47,7 +47,7 @@ msgstr "Произошла ошибка сервера, и ваше письмо
 
 #: admin/class-lddfw-admin.php:2018
 msgid "About the driver tracking:"
-msgstr "О отслеживании водителя:"
+msgstr "Об отслеживании курьера:"
 
 #: admin/class-lddfw-admin.php:3647
 msgid "About the tracking page:"
@@ -85,7 +85,7 @@ msgstr "Добавить подпись к заказу."
 msgid "Add more orders"
 msgstr "Получить ещё заказы"
 
-#: admin/class-lddfw-admin.php:833 admin/class-lddfw-admin.php:871
+#: admin/class-lddfw-admin.php:833 admin/class-lddfw-admin.php:871 
 #: admin/class-lddfw-admin.php:945
 msgid "Add New"
 msgstr "Добавить"
@@ -157,7 +157,7 @@ msgstr "Доступ курьеров к деталям заказов на па
 msgid "An error occurred while sending mail."
 msgstr "Произошла ошибка при отправке почты."
 
-#: admin/class-lddfw-admin.php:130 admin/class-lddfw-admin.php:177
+#: admin/class-lddfw-admin.php:130 admin/class-lddfw-admin.php:177 
 #: admin/class-lddfw-admin.php:654
 msgid "An error occurred."
 msgstr "Произошла ошибка."
@@ -251,13 +251,13 @@ msgstr "Метод автоназначения"
 msgid "Availability"
 msgstr "Доступность"
 
-#: includes/class-lddfw-driver.php:487 includes/class-lddfw-driver.php:496
+#: includes/class-lddfw-driver.php:487 includes/class-lddfw-driver.php:496 
 #: includes/class-lddfw-screens.php:333 includes/class-lddfw-screens.php:342
 msgid "Availability status"
 msgstr "Статус доступности"
 
-#: admin/class-lddfw-admin.php:3209 includes/class-lddfw-driver.php:484
-#: includes/class-lddfw-driver.php:493 includes/class-lddfw-screens.php:330
+#: admin/class-lddfw-admin.php:3209 includes/class-lddfw-driver.php:484 
+#: includes/class-lddfw-driver.php:493 includes/class-lddfw-screens.php:330 
 #: includes/class-lddfw-screens.php:339 includes/lddfw-metaboxes.php:145
 msgid "Available"
 msgstr "Доступен"
@@ -270,8 +270,8 @@ msgstr "Доступные"
 msgid "Back to forgot password"
 msgstr "Вернуться к восстановлению пароля"
 
-#: includes/class-lddfw-application.php:115
-#: includes/class-lddfw-application.php:161
+#: includes/class-lddfw-application.php:115 
+#: includes/class-lddfw-application.php:161 
 #: includes/class-lddfw-password.php:164
 msgid "Back to login"
 msgstr "Вернуться ко входу в систему"
@@ -361,8 +361,8 @@ msgstr "Может делать запрос"
 msgid "Can't claim"
 msgstr "Не удалось запросить"
 
-#: includes/class-lddfw-driver.php:722 includes/class-lddfw-order.php:618
-#: includes/class-lddfw-order.php:636 includes/class-lddfw-order.php:673
+#: includes/class-lddfw-driver.php:722 includes/class-lddfw-order.php:618 
+#: includes/class-lddfw-order.php:636 includes/class-lddfw-order.php:673 
 #: includes/class-lddfw-order.php:933 includes/class-lddfw-order.php:1008
 msgid "Cancel"
 msgstr "Отмена"
@@ -403,7 +403,7 @@ msgstr "Запросить заказ"
 msgid "Claim Orders"
 msgstr "Запросить заказы"
 
-#: includes/class-lddfw-reports.php:483 includes/class-lddfw-reports.php:569
+#: includes/class-lddfw-reports.php:483 includes/class-lddfw-reports.php:569 
 #: includes/class-lddfw-screens.php:102 includes/class-lddfw-screens.php:418
 msgid "Claim orders"
 msgstr "Запросить заказы"
@@ -414,17 +414,16 @@ msgstr "Ограничение запросов"
 
 #: admin/class-lddfw-admin.php:1978
 msgid "Claim orders option available for processing status orders."
-msgstr ""
-"Опция запросов заказов доступна для обработки статуса заказа.\n"
+msgstr "Опция запросов заказов доступна для обработки статуса заказа."
 
 #: includes/class-lddfw-order.php:631
 msgid "Close"
 msgstr "Закрыть"
 
-#: includes/class-lddfw-reports.php:362 includes/class-lddfw-reports.php:411
+#: includes/class-lddfw-reports.php:362 includes/class-lddfw-reports.php:411 
 #: includes/class-lddfw-reports.php:423 includes/class-lddfw-screens.php:707
 msgid "Commission"
-msgstr "Комиссия"
+msgstr "Курьерская комиссия"
 
 #: includes/class-lddfw-driver.php:632 includes/class-lddfw-driver.php:634
 msgid "Company"
@@ -458,7 +457,7 @@ msgstr "Создать новый пароль."
 msgid "Custom"
 msgstr "Произвольно"
 
-#: admin/class-lddfw-admin.php:828 admin/class-lddfw-admin.php:843
+#: admin/class-lddfw-admin.php:828 admin/class-lddfw-admin.php:843 
 #: admin/class-lddfw-admin.php:844 admin/class-lddfw-admin.php:2919
 msgid "Custom Fields"
 msgstr "Произвольные поля"
@@ -479,7 +478,7 @@ msgstr "Клиент и администратор могут просмотре
 msgid "Customer permissions"
 msgstr "Права клиентов"
 
-#: admin/class-lddfw-admin.php:2913 includes/class-lddfw-reports.php:436
+#: admin/class-lddfw-admin.php:2913 includes/class-lddfw-reports.php:436 
 #: includes/class-lddfw-screens.php:95 includes/class-lddfw-screens.php:318
 msgid "Dashboard"
 msgstr "Консоль"
@@ -492,9 +491,9 @@ msgstr "Дата"
 msgid "Dates"
 msgstr "Даты"
 
-#: admin/class-lddfw-admin.php:1858 admin/class-lddfw-admin.php:1884
-#: admin/class-lddfw-admin.php:1921 admin/class-lddfw-admin.php:2295
-#: admin/class-lddfw-admin.php:2382 admin/class-lddfw-admin.php:2484
+#: admin/class-lddfw-admin.php:1858 admin/class-lddfw-admin.php:1884 
+#: admin/class-lddfw-admin.php:1921 admin/class-lddfw-admin.php:2295 
+#: admin/class-lddfw-admin.php:2382 admin/class-lddfw-admin.php:2484 
 #: admin/class-lddfw-admin.php:2510 admin/class-lddfw-admin.php:2547
 msgid "Default template"
 msgstr "Стандартный шаблон"
@@ -503,7 +502,7 @@ msgstr "Стандартный шаблон"
 msgid "Delete image"
 msgstr "Удалить изображение"
 
-#: includes/class-lddfw-order.php:575 includes/class-lddfw-screens.php:115
+#: includes/class-lddfw-order.php:575 includes/class-lddfw-screens.php:115 
 #: includes/class-lddfw-screens.php:450 includes/class-lddfw-screens.php:615
 msgid "Delivered"
 msgstr "Доставлен"
@@ -524,7 +523,7 @@ msgstr "Статус доставки"
 msgid "Delivered to the customer."
 msgstr "Передан получателю"
 
-#: includes/class-lddfw-reports.php:65 includes/class-lddfw-reports.php:118
+#: includes/class-lddfw-reports.php:65 includes/class-lddfw-reports.php:118 
 #: includes/class-lddfw-reports.php:144 includes/class-lddfw-reports.php:212
 msgid "Delivered today"
 msgstr "Доставлен сегодня"
@@ -610,7 +609,7 @@ msgstr "Скидка"
 msgid "Dispatch phone number"
 msgstr "Номер диспетчерской"
 
-#: includes/class-lddfw-orders.php:450 includes/class-lddfw-orders.php:653
+#: includes/class-lddfw-orders.php:450 includes/class-lddfw-orders.php:653 
 #: includes/class-lddfw-orders.php:1094
 msgid "Distance"
 msgstr "Расстояние"
@@ -627,7 +626,7 @@ msgstr "Служба расчёта расстояния вернула стат
 msgid "Documents"
 msgstr "Инструкции"
 
-#: includes/class-lddfw-order.php:828 includes/class-lddfw-order.php:1007
+#: includes/class-lddfw-order.php:828 includes/class-lddfw-order.php:1007 
 #: includes/class-lddfw-route.php:106
 msgid "Done"
 msgstr "Готово"
@@ -640,10 +639,10 @@ msgstr "Выведите подпись"
 msgid "Drive to the next delivery"
 msgstr "Приступить к следующей доставке"
 
-#: admin/class-lddfw-admin.php:3092 includes/class-lddfw-order.php:466
-#: includes/class-lddfw-reports.php:205 includes/class-lddfw-reports.php:225
-#: includes/class-lddfw-reports.php:407 includes/class-lddfw-reports.php:419
-#: includes/class-lddfw-reports.php:561 includes/class-lddfw-reports.php:580
+#: admin/class-lddfw-admin.php:3092 includes/class-lddfw-order.php:466 
+#: includes/class-lddfw-reports.php:205 includes/class-lddfw-reports.php:225 
+#: includes/class-lddfw-reports.php:407 includes/class-lddfw-reports.php:419 
+#: includes/class-lddfw-reports.php:561 includes/class-lddfw-reports.php:580 
 #: includes/class-lddfw-route.php:1238 includes/lddfw-metaboxes.php:47
 msgid "Driver"
 msgstr "Курьер"
@@ -671,8 +670,8 @@ msgstr "Приложение курьера"
 msgid "Driver Assigned"
 msgstr "Курьер назначен"
 
-#: index.php:87 includes/class-lddfw-reports.php:63
-#: includes/class-lddfw-reports.php:116 includes/class-lddfw-reports.php:142
+#: index.php:87 includes/class-lddfw-reports.php:63 
+#: includes/class-lddfw-reports.php:116 includes/class-lddfw-reports.php:142 
 #: includes/class-lddfw-reports.php:210
 msgid "Driver assigned"
 msgstr "Курьер назначен"
@@ -718,12 +717,12 @@ msgstr "Данные курьера"
 msgid "Driver Note"
 msgstr "Заметка курьера"
 
-#: admin/class-lddfw-admin.php:600 admin/class-lddfw-admin.php:3735
-#: admin/class-lddfw-admin.php:3760 includes/class-lddfw-order.php:506
-#: public/class-lddfw-public.php:144
-#: woocommerce/emails/admin-delivered-order.php:43
-#: woocommerce/emails/customer-failed-delivery-order.php:47
-#: woocommerce/emails/plain/admin-delivered-order.php:41
+#: admin/class-lddfw-admin.php:600 admin/class-lddfw-admin.php:3735 
+#: admin/class-lddfw-admin.php:3760 includes/class-lddfw-order.php:506 
+#: public/class-lddfw-public.php:144 
+#: woocommerce/emails/admin-delivered-order.php:43 
+#: woocommerce/emails/customer-failed-delivery-order.php:47 
+#: woocommerce/emails/plain/admin-delivered-order.php:41 
 #: woocommerce/emails/plain/customer-failed-delivery-order.php:41
 msgid "Driver note"
 msgstr "Заметка курьера"
@@ -732,7 +731,7 @@ msgstr "Заметка курьера"
 msgid "Driver number is empty."
 msgstr "Номер курьера не указан."
 
-#: admin/class-lddfw-admin.php:940 admin/class-lddfw-admin.php:955
+#: admin/class-lddfw-admin.php:940 admin/class-lddfw-admin.php:955 
 #: admin/class-lddfw-admin.php:956 admin/class-lddfw-admin.php:2920
 msgid "Driver Pages"
 msgstr "Страницы курьеров"
@@ -747,11 +746,11 @@ msgstr "Фото курьера"
 
 #: admin/class-lddfw-admin.php:1185
 msgid "Driver tracking"
-msgstr "Отслеживание водителя"
+msgstr "Отслеживание курьера"
 
-#: admin/class-lddfw-admin.php:3692 includes/class-lddfw-reports.php:140
-#: includes/class-lddfw-reports.php:223 includes/class-lddfw-reports.php:358
-#: includes/class-lddfw-reports.php:419 includes/class-lddfw-reports.php:478
+#: admin/class-lddfw-admin.php:3692 includes/class-lddfw-reports.php:140 
+#: includes/class-lddfw-reports.php:223 includes/class-lddfw-reports.php:358 
+#: includes/class-lddfw-reports.php:419 includes/class-lddfw-reports.php:478 
 #: includes/class-lddfw-reports.php:578
 msgid "Drivers"
 msgstr "Курьеры"
@@ -821,8 +820,8 @@ msgstr "Правка раздела"
 msgid "Either the email or password you entered is invalid."
 msgstr "Email или пароль недействительны."
 
-#: includes/class-lddfw-application.php:151 includes/class-lddfw-login.php:69
-#: includes/class-lddfw-order.php:312 includes/class-lddfw-password.php:155
+#: includes/class-lddfw-application.php:151 includes/class-lddfw-login.php:69 
+#: includes/class-lddfw-order.php:312 includes/class-lddfw-password.php:155 
 #: includes/class-lddfw-reports.php:480 includes/class-lddfw-reports.php:566
 msgid "Email"
 msgstr "Email"
@@ -912,7 +911,7 @@ msgstr "Введите свой Email, и вам будет выслана сс�
 msgid "Estimated time of arrival"
 msgstr "Расчётное время прибытия"
 
-#: woocommerce/emails/customer-start-delivery-order.php:53
+#: woocommerce/emails/customer-start-delivery-order.php:53 
 #: woocommerce/emails/plain/customer-start-delivery-order.php:44
 #, php-format
 msgid "Estimated time of arrival: %s"
@@ -934,13 +933,13 @@ msgstr "Дата неудачи"
 msgid "Failed date"
 msgstr "Дата неудачи"
 
-#: index.php:89 admin/class-lddfw-admin.php:1315
-#: includes/class-lddfw-reports.php:66 includes/class-lddfw-reports.php:119
+#: index.php:89 admin/class-lddfw-admin.php:1315 
+#: includes/class-lddfw-reports.php:66 includes/class-lddfw-reports.php:119 
 #: includes/class-lddfw-reports.php:145 includes/class-lddfw-reports.php:213
 msgid "Failed delivery"
 msgstr "Неудачная доставка"
 
-#: index.php:101 admin/class-lddfw-admin.php:992
+#: index.php:101 admin/class-lddfw-admin.php:992 
 #: admin/class-lddfw-admin.php:1020
 msgid "Failed Delivery Attempt"
 msgstr "Неудачная попытка доставки"
@@ -1086,6 +1085,8 @@ msgstr ""
 msgid ""
 "For the tracking map please enable Geocoding API on both google API keys."
 msgstr ""
+"Для использования карты отслеживания включите Geocoding API для обоих ключей "
+"API Google."
 
 #: includes/class-lddfw-login.php:78
 msgid "Forgot password?"
@@ -1135,7 +1136,7 @@ msgstr "Ключ API Google"
 msgid "Google API key not exists."
 msgstr "Ключ API Google некорректный."
 
-#: admin/class-lddfw-admin.php:1596 admin/class-lddfw-admin.php:2081
+#: admin/class-lddfw-admin.php:1596 admin/class-lddfw-admin.php:2081 
 #: includes/class-lddfw-driver.php:555
 msgid "Google Maps"
 msgstr "Карты Google"
@@ -1144,20 +1145,20 @@ msgstr "Карты Google"
 msgid "Google maps not showing – missing key."
 msgstr "Карты Google не отображаются – отсутствует ключ."
 
-#: woocommerce/emails/driver-assigned-order-admin.php:27
-#: woocommerce/emails/driver-assigned-order-vendor.php:37
-#: woocommerce/emails/plain/driver-assigned-order-admin.php:24
+#: woocommerce/emails/driver-assigned-order-admin.php:27 
+#: woocommerce/emails/driver-assigned-order-vendor.php:37 
+#: woocommerce/emails/plain/driver-assigned-order-admin.php:24 
 #: woocommerce/emails/plain/driver-assigned-order-vendor.php:25
 msgid "Hello,"
 msgstr "Привет,"
 
-#: woocommerce/emails/customer-failed-delivery-order.php:28
-#: woocommerce/emails/customer-out-for-delivery-order.php:28
-#: woocommerce/emails/customer-start-delivery-order.php:28
-#: woocommerce/emails/driver-assigned-order.php:32
-#: woocommerce/emails/plain/customer-failed-delivery-order.php:25
-#: woocommerce/emails/plain/customer-out-for-delivery-order.php:25
-#: woocommerce/emails/plain/customer-start-delivery-order.php:25
+#: woocommerce/emails/customer-failed-delivery-order.php:28 
+#: woocommerce/emails/customer-out-for-delivery-order.php:28 
+#: woocommerce/emails/customer-start-delivery-order.php:28 
+#: woocommerce/emails/driver-assigned-order.php:32 
+#: woocommerce/emails/plain/customer-failed-delivery-order.php:25 
+#: woocommerce/emails/plain/customer-out-for-delivery-order.php:25 
+#: woocommerce/emails/plain/customer-start-delivery-order.php:25 
 #: woocommerce/emails/plain/driver-assigned-order.php:28
 #, php-format
 msgid "Hi %s,"
@@ -1218,7 +1219,7 @@ msgstr "Товар поврежден"
 msgid "Item Lost."
 msgstr "Товар потерян"
 
-#: woocommerce/emails/customer-start-delivery-order.php:30
+#: woocommerce/emails/customer-start-delivery-order.php:30 
 #: woocommerce/emails/plain/customer-start-delivery-order.php:27
 #, php-format
 msgid ""
@@ -1226,27 +1227,27 @@ msgid ""
 "started."
 msgstr "Просто чтобы вы знали — доставка для вашего заказа №%s уже началась."
 
-#: woocommerce/emails/customer-failed-delivery-order.php:30
+#: woocommerce/emails/customer-failed-delivery-order.php:30 
 #: woocommerce/emails/plain/customer-failed-delivery-order.php:27
 #, php-format
 msgid "Just to let you know &mdash; your order #%s delivery has failed:"
 msgstr "Просто чтобы вы знали — доставка вашего заказа №%s не удалась:"
 
-#: woocommerce/emails/driver-assigned-order-vendor.php:39
+#: woocommerce/emails/driver-assigned-order-vendor.php:39 
 #: woocommerce/emails/plain/driver-assigned-order-vendor.php:27
 #, php-format
 msgid ""
 "Just to let you know &mdash; your order #%s has been assigned to driver."
 msgstr "Просто чтобы вы знали — ваш заказ №%s был назначен курьеру."
 
-#: woocommerce/emails/driver-assigned-order-admin.php:29
+#: woocommerce/emails/driver-assigned-order-admin.php:29 
 #: woocommerce/emails/plain/driver-assigned-order-admin.php:26
 #, php-format
 msgid ""
 "Just to let you know &mdash; your order #%s has been claimed by a driver."
 msgstr "Просто чтобы вы знали — ваш заказ №%s был запрошен курьером."
 
-#: woocommerce/emails/customer-out-for-delivery-order.php:30
+#: woocommerce/emails/customer-out-for-delivery-order.php:30 
 #: woocommerce/emails/plain/customer-out-for-delivery-order.php:27
 #, php-format
 msgid "Just to let you know &mdash; your order #%s is out for delivery."
@@ -1330,14 +1331,15 @@ msgstr "Оставлен у входной двери"
 msgid "Left with the neighbor."
 msgstr "Оставлен у соседа"
 
-#: admin/class-lddfw-admin.php:3298 admin/class-lddfw-admin.php:3305
+#: admin/class-lddfw-admin.php:3298 admin/class-lddfw-admin.php:3305 
 #: includes/class-lddfw-driver.php:574 includes/class-lddfw-driver.php:576
 msgid "License Plate"
 msgstr "Номерной знак"
 
-#: includes/class-lddfw-application.php:158 includes/class-lddfw-driver.php:743
-#: includes/class-lddfw-login.php:76 includes/class-lddfw-password.php:161
-#: includes/class-lddfw-screens.php:535 includes/class-lddfw-screens.php:591
+#: includes/class-lddfw-application.php:158 
+#: includes/class-lddfw-driver.php:743 includes/class-lddfw-login.php:76 
+#: includes/class-lddfw-password.php:161 includes/class-lddfw-screens.php:535 
+#: includes/class-lddfw-screens.php:591
 msgid "Loading"
 msgstr "Загрузка"
 
@@ -1361,7 +1363,7 @@ msgstr "Местная выдача заказа"
 msgid "Log out"
 msgstr "Выход"
 
-#: includes/class-lddfw-login.php:64 includes/class-lddfw-login.php:72
+#: includes/class-lddfw-login.php:64 includes/class-lddfw-login.php:72 
 #: includes/class-lddfw-password.php:199
 msgid "Login"
 msgstr "Вход"
@@ -1398,8 +1400,8 @@ msgstr "Мин."
 msgid "Name"
 msgstr "Имя"
 
-#: includes/class-lddfw-order.php:270 includes/class-lddfw-order.php:277
-#: includes/class-lddfw-order.php:284 includes/class-lddfw-order.php:449
+#: includes/class-lddfw-order.php:270 includes/class-lddfw-order.php:277 
+#: includes/class-lddfw-order.php:284 includes/class-lddfw-order.php:449 
 #: includes/class-lddfw-order.php:452 includes/class-lddfw-order.php:455
 msgid "Navigate"
 msgstr "Навигация"
@@ -1434,8 +1436,7 @@ msgstr "Новый пароль"
 
 #: includes/class-lddfw-password.php:113
 msgid "New password and confirm password do not match."
-msgstr ""
-"Новый пароль и его подтверждение не совпадают.\n"
+msgstr "Новый пароль и его подтверждение не совпадают."
 
 #: admin/class-lddfw-admin.php:3246
 msgid "No"
@@ -1445,7 +1446,7 @@ msgstr "Нет"
 msgid "No drivers"
 msgstr "Курьеров нет"
 
-#: includes/class-lddfw-reports.php:88 includes/class-lddfw-reports.php:167
+#: includes/class-lddfw-reports.php:88 includes/class-lddfw-reports.php:167 
 #: includes/class-lddfw-reports.php:381
 msgid "No orders"
 msgstr "Заказов нет"
@@ -1462,17 +1463,17 @@ msgstr "Неактивен"
 msgid "Not Delivered"
 msgstr "Не доставлен"
 
-#: admin/class-lddfw-admin.php:837 admin/class-lddfw-admin.php:875
+#: admin/class-lddfw-admin.php:837 admin/class-lddfw-admin.php:875 
 #: admin/class-lddfw-admin.php:949
 msgid "Not Found"
 msgstr "Ничего не найдено"
 
-#: admin/class-lddfw-admin.php:838 admin/class-lddfw-admin.php:876
+#: admin/class-lddfw-admin.php:838 admin/class-lddfw-admin.php:876 
 #: admin/class-lddfw-admin.php:950
 msgid "Not found in Trash"
 msgstr "Не найдено в корзине"
 
-#: includes/class-lddfw-order.php:875 includes/class-lddfw-order.php:954
+#: includes/class-lddfw-order.php:875 includes/class-lddfw-order.php:954 
 #: includes/class-lddfw-order.php:1048
 msgid "Note"
 msgstr "Заметка"
@@ -1512,27 +1513,27 @@ msgstr "Оптимизация маршрута"
 msgid "Optimize route, please wait..."
 msgstr "Оптимизация маршрута, пожалуйста, подождите..."
 
-#: includes/class-lddfw-order.php:312 includes/class-lddfw-orders.php:447
-#: includes/class-lddfw-orders.php:650 includes/class-lddfw-orders.php:728
-#: includes/class-lddfw-orders.php:731 includes/class-lddfw-orders.php:960
-#: includes/class-lddfw-orders.php:1091 includes/class-lddfw-route.php:626
+#: includes/class-lddfw-order.php:312 includes/class-lddfw-orders.php:447 
+#: includes/class-lddfw-orders.php:650 includes/class-lddfw-orders.php:728 
+#: includes/class-lddfw-orders.php:731 includes/class-lddfw-orders.php:960 
+#: includes/class-lddfw-orders.php:1091 includes/class-lddfw-route.php:626 
 #: includes/class-lddfw-route.php:632 includes/class-lddfw-screens.php:763
 msgid "Order #"
 msgstr "Заказ №"
 
-#: woocommerce/emails/driver-assigned-order.php:34
+#: woocommerce/emails/driver-assigned-order.php:34 
 #: woocommerce/emails/plain/driver-assigned-order.php:30
 #, php-format
 msgid "Order #%s has been assigned to you."
 msgstr "Вам назначен заказ №%s."
 
-#: woocommerce/emails/admin-delivered-order.php:28
+#: woocommerce/emails/admin-delivered-order.php:28 
 #: woocommerce/emails/plain/admin-delivered-order.php:27
 #, php-format
 msgid "Order #%s has been delivered:"
 msgstr "Заказ №%s доставлен:"
 
-#: includes/class-lddfw-assigned-order-email-admin.php:71
+#: includes/class-lddfw-assigned-order-email-admin.php:71 
 #: includes/class-lddfw-assigned-order-email-vendor.php:68
 msgid "Order #{order_number}"
 msgstr "Заказ №{order_number}"
@@ -1593,10 +1594,10 @@ msgstr "Статус заказа"
 msgid "Order total percentage"
 msgstr "Общий процент заказов"
 
-#: includes/class-lddfw-reports.php:359 includes/class-lddfw-reports.php:408
+#: includes/class-lddfw-reports.php:359 includes/class-lddfw-reports.php:408 
 #: includes/class-lddfw-reports.php:420 includes/class-lddfw-screens.php:677
 msgid "Orders"
-msgstr "Заказы"
+msgstr "Доставлено заказов"
 
 #: admin/class-lddfw-admin.php:921 includes/class-lddfw-orders.php:934
 msgid "Orders - Claim Orders"
@@ -1632,7 +1633,7 @@ msgstr "Заказы помечены как готовые к доставке.
 
 #: includes/class-lddfw-reports.php:360 includes/class-lddfw-screens.php:688
 msgid "Orders Total"
-msgstr "Всего заказов"
+msgstr "Стоимость заказов"
 
 #: includes/class-lddfw-reports.php:58
 msgid "Orders without drivers"
@@ -1654,9 +1655,9 @@ msgstr "Иная причина"
 msgid "Out for Delivery"
 msgstr "Передан курьеру"
 
-#: index.php:88 admin/class-lddfw-admin.php:3394
-#: includes/class-lddfw-order.php:598 includes/class-lddfw-reports.php:64
-#: includes/class-lddfw-reports.php:117 includes/class-lddfw-reports.php:143
+#: index.php:88 admin/class-lddfw-admin.php:3394 
+#: includes/class-lddfw-order.php:598 includes/class-lddfw-reports.php:64 
+#: includes/class-lddfw-reports.php:117 includes/class-lddfw-reports.php:143 
 #: includes/class-lddfw-reports.php:211 includes/class-lddfw-screens.php:533
 msgid "Out for delivery"
 msgstr "Передан курьеру"
@@ -1697,9 +1698,9 @@ msgstr "Способ оплаты"
 msgid "Payment method"
 msgstr "Способ оплаты"
 
-#: includes/class-lddfw-application.php:150 includes/class-lddfw-order.php:306
-#: includes/class-lddfw-order.php:412 includes/class-lddfw-reports.php:141
-#: includes/class-lddfw-reports.php:209 includes/class-lddfw-reports.php:479
+#: includes/class-lddfw-application.php:150 includes/class-lddfw-order.php:306 
+#: includes/class-lddfw-order.php:412 includes/class-lddfw-reports.php:141 
+#: includes/class-lddfw-reports.php:209 includes/class-lddfw-reports.php:479 
 #: includes/class-lddfw-reports.php:565
 msgid "Phone"
 msgstr "Телефон"
@@ -1718,7 +1719,7 @@ msgid ""
 "(area code)(phone number) e.g +15024658206"
 msgstr ""
 "Номер телефона для отправки SMS должен быть в следующем формате (+)(код "
-"страны)(код города)(номер телефона), например +74951234567\n"
+"страны)(код города)(номер телефона), например: +74951234567"
 
 #: admin/class-lddfw-admin.php:2408
 msgid ""
@@ -1726,15 +1727,15 @@ msgid ""
 "code)(area code)(phone number) e.g +15024658206"
 msgstr ""
 "Номер телефона для отправки WhatsApp должен быть в следующем формате (+)(код "
-"страны)(код города)(номер телефона), например +74951234567\n"
+"страны)(код города)(номер телефона), например: +74951234567"
 
-#: admin/class-lddfw-admin.php:3751 admin/class-lddfw-admin.php:3773
-#: includes/class-lddfw-driver.php:590 includes/class-lddfw-order.php:529
-#: includes/class-lddfw-order.php:744 includes/class-lddfw-order.php:968
-#: includes/lddfw-metaboxes.php:113 public/class-lddfw-public.php:163
-#: woocommerce/emails/admin-delivered-order.php:59
-#: woocommerce/emails/customer-failed-delivery-order.php:63
-#: woocommerce/emails/plain/admin-delivered-order.php:54
+#: admin/class-lddfw-admin.php:3751 admin/class-lddfw-admin.php:3773 
+#: includes/class-lddfw-driver.php:590 includes/class-lddfw-order.php:529 
+#: includes/class-lddfw-order.php:744 includes/class-lddfw-order.php:968 
+#: includes/lddfw-metaboxes.php:113 public/class-lddfw-public.php:163 
+#: woocommerce/emails/admin-delivered-order.php:59 
+#: woocommerce/emails/customer-failed-delivery-order.php:63 
+#: woocommerce/emails/plain/admin-delivered-order.php:54 
 #: woocommerce/emails/plain/customer-failed-delivery-order.php:54
 msgid "Photo"
 msgstr "Фотография"
@@ -1807,8 +1808,8 @@ msgstr "Почтовый индекс"
 msgid "Premium"
 msgstr "Премиум"
 
-#: local-delivery-drivers-for-wooCommerce.php:234
-#: local-delivery-drivers-for-wooCommerce.php:274 includes/functions.php:502
+#: local-delivery-drivers-for-wooCommerce.php:234 
+#: local-delivery-drivers-for-wooCommerce.php:274 includes/functions.php:502 
 #: includes/functions.php:506
 msgid "Premium Feature"
 msgstr "Премиум-функция"
@@ -1908,8 +1909,8 @@ msgstr "Выберите страну"
 msgid "Select State / County"
 msgstr "Выберите область/республику/край"
 
-#: includes/class-lddfw-application.php:154
-#: includes/class-lddfw-password.php:157 includes/class-lddfw-password.php:279
+#: includes/class-lddfw-application.php:154 
+#: includes/class-lddfw-password.php:157 includes/class-lddfw-password.php:279 
 #: includes/class-lddfw-password.php:283 includes/class-lddfw-reports.php:350
 msgid "Send"
 msgstr "Применить"
@@ -1918,7 +1919,7 @@ msgstr "Применить"
 msgid "Set New Password"
 msgstr "Установить новый пароль"
 
-#: admin/class-lddfw-admin.php:2916 includes/class-lddfw-screens.php:119
+#: admin/class-lddfw-admin.php:2916 includes/class-lddfw-screens.php:119 
 #: includes/class-lddfw-screens.php:120 includes/class-lddfw-screens.php:794
 msgid "Settings"
 msgstr "Настройки"
@@ -1977,15 +1978,15 @@ msgstr "Состояние доставки"
 
 #: includes/class-lddfw-reports.php:361 includes/class-lddfw-screens.php:696
 msgid "Shipping Total"
-msgstr "Итоговая стоимость доставки"
+msgstr "Стоимость доставки"
 
-#: admin/class-lddfw-admin.php:3742 admin/class-lddfw-admin.php:3766
-#: includes/class-lddfw-order.php:518 includes/class-lddfw-order.php:795
-#: includes/class-lddfw-order.php:961 includes/lddfw-metaboxes.php:103
-#: public/class-lddfw-public.php:154
-#: woocommerce/emails/admin-delivered-order.php:50
-#: woocommerce/emails/customer-failed-delivery-order.php:54
-#: woocommerce/emails/plain/admin-delivered-order.php:47
+#: admin/class-lddfw-admin.php:3742 admin/class-lddfw-admin.php:3766 
+#: includes/class-lddfw-order.php:518 includes/class-lddfw-order.php:795 
+#: includes/class-lddfw-order.php:961 includes/lddfw-metaboxes.php:103 
+#: public/class-lddfw-public.php:154 
+#: woocommerce/emails/admin-delivered-order.php:50 
+#: woocommerce/emails/customer-failed-delivery-order.php:54 
+#: woocommerce/emails/plain/admin-delivered-order.php:47 
 #: woocommerce/emails/plain/customer-failed-delivery-order.php:47
 msgid "Signature"
 msgstr "Подпись"
@@ -2015,7 +2016,7 @@ msgstr "Настройки SMS"
 msgid "SMS settings"
 msgstr "Настройки SMS"
 
-#: admin/class-lddfw-admin.php:1857 admin/class-lddfw-admin.php:1883
+#: admin/class-lddfw-admin.php:1857 admin/class-lddfw-admin.php:1883 
 #: admin/class-lddfw-admin.php:1920 admin/class-lddfw-admin.php:2294
 msgid "SMS template"
 msgstr "Шаблон SMS"
@@ -2030,7 +2031,7 @@ msgstr "SMS клиенту, когда заказ отправлен в путь
 
 #: admin/class-lddfw-admin.php:1880
 msgid "SMS to customer when the driver started the delivery."
-msgstr "SMS клиенту, когда водитель начал доставку."
+msgstr "SMS клиенту, когда курьер начал доставку."
 
 #: admin/class-lddfw-admin.php:1511
 msgid "SMS to the customer"
@@ -2088,8 +2089,8 @@ msgstr "Данные успешно обновлены."
 msgid "Text color"
 msgstr "Цвет текста"
 
-#: includes/class-lddfw-failed-delivery-email.php:69
-#: includes/class-lddfw-out-for-delivery-email.php:68
+#: includes/class-lddfw-failed-delivery-email.php:69 
+#: includes/class-lddfw-out-for-delivery-email.php:68 
 #: includes/class-lddfw-start-delivery-email.php:68
 msgid "Thank you for your order."
 msgstr "Спасибо вам за ваш заказ."
@@ -2098,10 +2099,10 @@ msgstr "Спасибо вам за ваш заказ."
 msgid "Thank you!"
 msgstr "Благодарим вас!"
 
-#: includes/class-lddfw-assigned-order-email-driver.php:162
-#: includes/class-lddfw-assigned-order-email-vendor.php:146
-#: includes/class-lddfw-failed-delivery-email.php:144
-#: includes/class-lddfw-out-for-delivery-email.php:143
+#: includes/class-lddfw-assigned-order-email-driver.php:162 
+#: includes/class-lddfw-assigned-order-email-vendor.php:146 
+#: includes/class-lddfw-failed-delivery-email.php:144 
+#: includes/class-lddfw-out-for-delivery-email.php:143 
 #: includes/class-lddfw-start-delivery-email.php:143
 msgid "Thanks for using {site_address}!"
 msgstr "Спасибо, что используете {site_address}!"
@@ -2161,7 +2162,7 @@ msgstr "Курьер %1$s приступил к доставке %2$s"
 msgid "The driver must enable tracking on his driver panel."
 msgstr "Когда курьер включает отслеживание на своей панели."
 
-#: includes/class-lddfw-application.php:66 includes/class-lddfw-driver.php:801
+#: includes/class-lddfw-application.php:66 includes/class-lddfw-driver.php:801 
 #: includes/class-lddfw-login.php:142
 msgid "The email field is empty."
 msgstr "Email не указан."
@@ -2241,20 +2242,21 @@ msgstr "Заказ успешно доставлен."
 
 #: admin/class-lddfw-admin.php:2020
 #| msgid ""
-#| "Enabled only in secure contexts (HTTPS), in some or all supporting "
-#| "browsers."
+#| "Enabled only in secure contexts (HTTPS), in some or all supporting browsers."
 msgid ""
 "The tracking is enabled only in secure contexts (HTTPS), in some or all "
 "supporting browsers."
 msgstr ""
 "Доступно только в безопасном окружении (HTTPS), в некоторых или во всех "
-"поддерживающих браузерах.\n"
+"поддерживающих браузерах."
 
 #: admin/class-lddfw-admin.php:3649
 msgid ""
 "The tracking URL is sent by email, for SMS/WhatsApp please add the following "
 "[tracking_url] tag to the message."
 msgstr ""
+"URL отслеживания отправляется по электронной почте, для отправки посредством "
+"SMS/WhatsApp вставьте в сообщение шорткод [tracking_url]."
 
 #: admin/class-lddfw-admin.php:2021
 msgid ""
@@ -2262,9 +2264,12 @@ msgid ""
 "driver panel however the tracking doesn't work in the background of the "
 "device when using other apps."
 msgstr ""
+"Отслеживание включается каждые 2 минуты только тогда, когда курьер "
+"действительно использует панель драйвера, оно не работает в фоновом режиме "
+"устройства при использовании других приложений."
 
-#: includes/class-lddfw-orders.php:581 includes/class-lddfw-orders.php:674
-#: includes/class-lddfw-orders.php:760 includes/class-lddfw-orders.php:986
+#: includes/class-lddfw-orders.php:581 includes/class-lddfw-orders.php:674 
+#: includes/class-lddfw-orders.php:760 includes/class-lddfw-orders.php:986 
 #: includes/class-lddfw-orders.php:1128
 msgid "There are no orders."
 msgstr "Заказов нет."
@@ -2384,9 +2389,9 @@ msgstr "Сегодня"
 msgid "Today Earnings"
 msgstr "Сегодняшний заработок"
 
-#: includes/class-lddfw-order.php:164 includes/class-lddfw-order.php:1133
-#: includes/class-lddfw-order.php:1326 includes/class-lddfw-reports.php:67
-#: includes/class-lddfw-reports.php:120 includes/class-lddfw-reports.php:146
+#: includes/class-lddfw-order.php:164 includes/class-lddfw-order.php:1133 
+#: includes/class-lddfw-order.php:1326 includes/class-lddfw-reports.php:67 
+#: includes/class-lddfw-reports.php:120 includes/class-lddfw-reports.php:146 
 #: includes/class-lddfw-reports.php:214
 msgid "Total"
 msgstr "Всего"
@@ -2399,13 +2404,13 @@ msgstr "Отслеживать курьеров"
 msgid "Track Me"
 msgstr "Отслеживать меня"
 
-#: public/class-lddfw-public.php:126
-#: woocommerce/emails/customer-start-delivery-order.php:41
+#: public/class-lddfw-public.php:126 
+#: woocommerce/emails/customer-start-delivery-order.php:41 
 #: woocommerce/emails/plain/customer-start-delivery-order.php:34
 msgid "Track your order"
 msgstr "Отследить ваш заказ"
 
-#: tracking.php:32 admin/class-lddfw-admin.php:2842
+#: tracking.php:32 admin/class-lddfw-admin.php:2842 
 #: admin/class-lddfw-admin.php:2843
 msgid "Tracking"
 msgstr "Отслеживание"
@@ -2442,8 +2447,8 @@ msgstr "Передвижение"
 msgid "Unassign"
 msgstr "Отменить назначение"
 
-#: admin/class-lddfw-admin.php:3207 includes/class-lddfw-driver.php:484
-#: includes/class-lddfw-driver.php:493 includes/class-lddfw-screens.php:330
+#: admin/class-lddfw-admin.php:3207 includes/class-lddfw-driver.php:484 
+#: includes/class-lddfw-driver.php:493 includes/class-lddfw-screens.php:330 
 #: includes/class-lddfw-screens.php:339 includes/lddfw-metaboxes.php:145
 msgid "Unavailable"
 msgstr "Недоступен"
@@ -2474,8 +2479,7 @@ msgstr "Раздел обновления"
 
 #: admin/class-lddfw-admin.php:2967 includes/functions.php:508
 msgid "Upgrading to Premium will unlock it."
-msgstr ""
-"Переход на Премиум-тариф разблокирует это.\n"
+msgstr "Переход на Премиум-тариф разблокирует это."
 
 #: admin/class-lddfw-admin.php:163 admin/class-lddfw-admin.php:686
 msgid "User is not a delivery driver"
@@ -2489,7 +2493,7 @@ msgstr "Пользователь не является курьером"
 msgid "Vehicle"
 msgstr "Транспортное средство"
 
-#: admin/class-lddfw-admin.php:3283 includes/class-lddfw-driver.php:564
+#: admin/class-lddfw-admin.php:3283 includes/class-lddfw-driver.php:564 
 #: includes/class-lddfw-driver.php:566
 msgid "Vehicle type"
 msgstr "Транспорт"
@@ -2536,7 +2540,7 @@ msgstr "Посмотреть, сколько денег заработано с�
 
 #: includes/class-lddfw-screens.php:670
 msgid "View how much money did you make, orders total, and shipping total."
-msgstr "Посмотреть, сколько денег заработано, количество заказов и доставок"
+msgstr "Посмотреть, сколько денег заработано, количество заказов и доставок."
 
 #: admin/class-lddfw-admin.php:943
 msgid "View Items"
@@ -2627,7 +2631,7 @@ msgstr "Настройки WhatsApp"
 msgid "WhatsApp settings"
 msgstr "Настройки WhatsApp"
 
-#: admin/class-lddfw-admin.php:2381 admin/class-lddfw-admin.php:2483
+#: admin/class-lddfw-admin.php:2381 admin/class-lddfw-admin.php:2483 
 #: admin/class-lddfw-admin.php:2509 admin/class-lddfw-admin.php:2546
 msgid "WhatsApp template"
 msgstr "Шаблон сообщения WhatsApp"
@@ -2642,7 +2646,7 @@ msgstr "WhatsApp-сообщение клиенту, когда доставка 
 
 #: admin/class-lddfw-admin.php:2506
 msgid "WhatsApp to the customer when the driver started the delivery."
-msgstr "WhatsApp-сообщение клиенту, когда водитель начал доставку."
+msgstr "WhatsApp-сообщение клиенту, когда курьер начал доставку."
 
 #: admin/class-lddfw-admin.php:2480
 msgid "WhatsApp to the customer when the order is out for delivery."
@@ -2674,7 +2678,7 @@ msgstr "С премиум-версией вы сможете:"
 msgid "Without drivers"
 msgstr "Без курьеров"
 
-#: includes/class-lddfw-assigned-order-email-admin.php:146
+#: includes/class-lddfw-assigned-order-email-admin.php:146 
 #: includes/class-lddfw-delivered-email-admin.php:146
 msgid "woocommerce"
 msgstr "woocommerce"
@@ -2735,8 +2739,7 @@ msgstr "Ваш заказ доставлен"
 
 #: includes/class-lddfw-tracking.php:553
 msgid "Your order is failed to deliver"
-msgstr ""
-"Ваш заказ не удалось доставить\n"
+msgstr "Ваш заказ доставить не удалось"
 
 #: includes/class-lddfw-tracking.php:559
 msgid "Your order is now ready and being delivered"
@@ -2744,8 +2747,7 @@ msgstr "Ваш заказ готов и уже доставляется"
 
 #: includes/class-lddfw-tracking.php:136 includes/class-lddfw-tracking.php:550
 msgid "Your order is on its way"
-msgstr ""
-"Ваш заказ уже в пути\n"
+msgstr "Ваш заказ уже в пути"
 
 #: includes/class-lddfw-tracking.php:134
 msgid "Your order is out for delivery"
@@ -2761,7 +2763,7 @@ msgstr "Ваш заказ на {site_title} уже в пути!"
 
 #: includes/class-lddfw-failed-delivery-email.php:59
 msgid "Your {site_title} order delivery has failed!"
-msgstr "Ваш заказ на {site_title} не удалось доставить!"
+msgstr "Ваш заказ на {site_title} доставить не удалось. Очень жаль."
 
 #: includes/class-lddfw-assigned-order-email-vendor.php:58
 msgid "Your {site_title} order has been assigned to driver!"

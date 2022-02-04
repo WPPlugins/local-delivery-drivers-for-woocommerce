@@ -1827,7 +1827,7 @@ class LDDFW_Admin
             $content = lddfw_admin_premium_feature( '' ) . ' ' . esc_html( __( "View drivers' routes on a map.", 'lddfw' ) ) . '
 					<hr>' . lddfw_admin_premium_feature( '' ) . ' ' . esc_html( __( "View routes' duration and distance.", 'lddfw' ) ) . '
 					<hr>
-					' . esc_html( __( "Upgrading to Premium will unlock it.", 'lddfw' ) ) . '
+					' . esc_html( __( 'Upgrading to Premium will unlock it.', 'lddfw' ) ) . '
 					<br><a target="_blank" href="https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium#pricing" class="lddfw_premium_buynow">' . esc_html( __( 'UNLOCK PREMIUM', 'lddfw' ) ) . '</a>
 					<br>
 					<img style="max-width:100%" src="' . plugins_url() . '/' . LDDFW_FOLDER . '/public/images/routes-preview.png?ver=' . LDDFW_VERSION . '">
@@ -2092,7 +2092,7 @@ class LDDFW_Admin
             // Add action.
             do_action( 'lddfw_driver_fields', $user );
             ?>
-		<?php 
+			<?php 
         }
     
     }

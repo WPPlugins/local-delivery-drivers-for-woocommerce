@@ -42,22 +42,75 @@ class LDDFW_Store
      * @param object $order order.
      * @return string
      */
-    public function lddfw_order_seller( $order )
+    public function lddfw_order_seller( $order, $all_sellers = false )
     {
         $result = '';
+        $array = array();
         global  $wpdb ;
         $order_id = $order->get_id();
         switch ( LDDFW_MULTIVENDOR ) {
             case 'dokan':
-                $result = $order->get_meta( '_dokan_vendor_id' );
+                
+                if ( $all_sellers && $order->get_meta( 'has_sub_order' ) ) {
+                    $sub_orders = dokan_get_suborder_ids_by( $order_id );
+                    
+                    if ( !empty($sub_orders) ) {
+                        foreach ( $sub_orders as $sub_order ) {
+                            $child_order = wc_get_order( $sub_order );
+                            $vendor_id = $child_order->get_meta( '_dokan_vendor_id' );
+                            if ( !in_array( $vendor_id, $array ) && '' !== $vendor_id ) {
+                                $array[$vendor_id] = $vendor_id;
+                            }
+                        }
+                        $result = $array;
+                    }
+                
+                } else {
+                    // Return seller id.
+                    $result = $order->get_meta( '_dokan_vendor_id' );
+                }
+                
                 break;
             case 'wcmp':
-                $result = $order->get_meta( '_vendor_id' );
+                
+                if ( $all_sellers && $order->get_meta( 'has_wcmp_sub_order' ) ) {
+                    $sub_orders = get_wcmp_suborders( $order_id, false, false );
+                    
+                    if ( $sub_orders ) {
+                        foreach ( $sub_orders as $sub_order ) {
+                            $child_order = wc_get_order( $sub_order );
+                            $vendor_id = $child_order->get_meta( '_vendor_id' );
+                            if ( !in_array( $vendor_id, $array ) && '' !== $vendor_id ) {
+                                $array[$vendor_id] = $vendor_id;
+                            }
+                        }
+                        $result = $array;
+                    }
+                
+                } else {
+                    // Return seller id.
+                    $result = $order->get_meta( '_vendor_id' );
+                }
+                
                 break;
             case 'wcfm':
-                $query = $wpdb->get_results( $wpdb->prepare( 'select vendor_id from ' . $wpdb->prefix . 'wcfm_marketplace_orders where order_id=%s', array( $order_id ) ) );
-                if ( !empty($query) ) {
-                    $result = $query[0]->vendor_id;
+                $sellers = $wpdb->get_results( $wpdb->prepare( 'select vendor_id from ' . $wpdb->prefix . 'wcfm_marketplace_orders where order_id=%s', array( $order_id ) ) );
+                if ( !empty($sellers) ) {
+                    
+                    if ( $all_sellers ) {
+                        foreach ( $sellers as $seller ) {
+                            $seller_id = $seller->vendor_id;
+                            if ( !in_array( $seller_id, $array ) ) {
+                                $array[$seller_id] = $seller_id;
+                            }
+                        }
+                        // Return sellers array.
+                        $result = $array;
+                    } else {
+                        // Return first seller id.
+                        $result = $sellers[0]->vendor_id;
+                    }
+                
                 }
                 break;
             default:
@@ -65,6 +118,45 @@ class LDDFW_Store
                 break;
         }
         return $result;
+    }
+    
+    /**
+     * Pickup option.
+     *
+     * @param object $order order object.
+     * @return statement
+     */
+    public function get_pickup_type( $order )
+    {
+        /**
+         * Pickup option types:
+         * store - store/vendor pickup location.
+         * customer - customer pickup location.
+         * post - saved pickup location.
+         */
+        $result = 'store';
+        // Pickup Filter.
+        if ( has_filter( 'lddfw_pickup_type' ) ) {
+            $result = apply_filters( 'lddfw_pickup_type', $result, $order );
+        }
+        return $result;
+    }
+    
+    /**
+     * Pickup phone.
+     *
+     * @param object $order order object.
+     * @param object $seller_id seller number.
+     * @return statement
+     */
+    public function get_pickup_phone( $order, $seller_id )
+    {
+        $phone = $this->lddfw_store_phone( $order, $seller_id );
+        // Pickup phone filter.
+        if ( has_filter( 'lddfw_pickup_phone' ) ) {
+            $phone = apply_filters( 'lddfw_pickup_phone', $phone, $order );
+        }
+        return $phone;
     }
     
     /**
@@ -78,8 +170,8 @@ class LDDFW_Store
      */
     public function lddfw_pickup_address( $format, $order, $seller_id )
     {
-        $store_address = $this->lddfw_store_address( $format );
-        return $store_address;
+        $address = $this->lddfw_store_address( $format );
+        return $address;
     }
     
     /**

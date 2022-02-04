@@ -606,7 +606,10 @@ class LDDFW_Order
                     'cost',
                     '_reduced_stock',
                     '_wc_cog_item_cost',
-                    '_wc_cog_item_total_cost'
+                    '_wc_cog_item_total_cost',
+                    '_wcfmmp_order_item_processed',
+                    'method_slug',
+                    'vendor_id'
                 ) );
                 foreach ( $items as $item_id => $item_data ) {
                     $product_id = $item_data['product_id'];
@@ -670,7 +673,7 @@ class LDDFW_Order
                     if ( !empty($meta_data) ) {
                         $product_html .= '<div class="item-variation">';
                         foreach ( $meta_data as $meta_id => $meta ) {
-                            if ( in_array( $meta->key, $hidden_order_itemmeta, true ) ) {
+                            if ( in_array( $meta->key, $hidden_order_itemmeta, true ) || '' !== $meta->display_key && '_' === $meta->display_key[0] ) {
                                 continue;
                             }
                             $product_html .= wp_kses_post( $meta->display_key ) . ': ' . wp_kses_post( force_balance_tags( $meta->display_value ) ) . '<br>';
@@ -708,6 +711,10 @@ class LDDFW_Order
                 $shipping_meta_html = '';
                 $local_pick_up = ( 'local_pickup' === $shipping_method_id ? '( ' . esc_html( __( 'Local pickup', 'lddfw' ) ) . ' )' : '' );
                 foreach ( $shipping_meta as $meta_id => $meta_line_item ) {
+                    // Hide item meta.
+                    if ( in_array( $meta_line_item->key, $hidden_order_itemmeta, true ) ) {
+                        continue;
+                    }
                     $shipping_meta_html .= '<br>' . $meta_line_item->key . ': ';
                     
                     if ( is_array( $meta_line_item->value ) ) {
