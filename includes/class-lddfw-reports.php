@@ -7,7 +7,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 /**
  * Plugin Reports.
@@ -16,7 +16,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 class LDDFW_Reports
 {

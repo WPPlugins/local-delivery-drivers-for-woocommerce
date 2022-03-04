@@ -1,5 +1,5 @@
 === Local Delivery Drivers for WooCommerce ===
-Contributors: powerfulwp
+Contributors: powerfulwp, freemius
 Donate link: https://powerfulwp.com
 Tags: delivery, courier, drivers, woocommerce, shipping
 Requires at least: 4.5
@@ -441,8 +441,31 @@ Not at all. This plugin is straightforward to use.
 * Dev: New function get_order_pickup_geocode to get the pickup location geocode.
 * Dev: New filter lddfw_get_order_pickup_geocode to allow tuning of pickup location geocode.
 
-== Upgrade Notice ==
+= 1.8.5 =
+* Tweak: Free - New setting option - Set store coordinates.
+* Tweak: Premium - New driver panel dark mode.
+* Tweak: Premium - Direction added to the driver panel order page.
+* Tweak: Premium - New setting option - Set driver tracking interval.
+* Tweak: Premium - New setting option - Add minutes to the ETA.
+* Tweak: Premium - Delivery countdown timer added to the delivery driver order page.
+* Tweak: Premium - New driver permission - view customer details.
+* Tweak: Premium - New driver permission - view customer billing address.
+* Tweak: Premium - New driver permission - view customer WhatsApp button.
+* Add: Centered maps.
+* Add: Add map language to maps.
+* Add: Map styles updated.
+* Add: The embedded map on the driver panel order page replaced with the Maps JavaScript API.
+* Fix: The plugin settings have been reordered.
+* Fix: The driver panel order page sections have been reordered.
+* Fix: Add order details button on the driver panel orders screens.
+* Fix: The map has been hidden on the driver panel order page for delivered orders.
+* Fix: Customer email removed from driver panel.
+* Dev: New function lddfw_get_app_mode.
+* Dev: New function lddfw_get_map_language.
+* Dev: New function lddfw_get_map_center.
 
+== Upgrade Notice ==
+* Freemius SDK security fix.
 
 
 

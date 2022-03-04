@@ -17,7 +17,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/public
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 class LDDFW_Public
 {
@@ -114,7 +114,7 @@ class LDDFW_Public
                 /* driver note */
                 $lddfw_driver_note = $order->get_meta( 'lddfw_driver_note' );
                 if ( '' !== $lddfw_driver_note ) {
-                    echo  '<p><b>' . esc_html( __( 'Driver note', 'lddfw' ) ) . ':</b><br> ' . $lddfw_driver_note . "</p>" ;
+                    echo  '<p><b>' . esc_html( __( 'Driver note', 'lddfw' ) ) . ':</b><br> ' . $lddfw_driver_note . '</p>' ;
                 }
             }
         

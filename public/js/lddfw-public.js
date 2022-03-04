@@ -1,7 +1,16 @@
 (function() {
     "use strict";
 
+
+
     
+
+    jQuery("body").on("click", "#lddfw-panel-listing-toggle", function() {
+        jQuery("#lddfw_directions-panel-lightbox").show();
+
+        return false;
+    });
+
     jQuery(".lddfw_premium-feature button").click(function() {
         jQuery(this).parent().find(".lddfw_lightbox").show();
     });
@@ -612,6 +621,12 @@ jQuery(".lddfw_form").validate({
                             lddfw_form.find("#lddfw_wpnonce").val(lddfw_json["nonce"]);
                             lddfw_nonce = { "nonce": lddfw_json["nonce"] };
                         }
+
+                        //Switch theme mode.
+                        if (jQuery("select[name='lddfw_driver_app_mode']").length) {
+                            jQuery("body").attr("class", jQuery("select[name='lddfw_driver_app_mode']").val());
+                        }
+
                         scrolltoelement(lddfw_alert_wrap);
                     }
 
@@ -663,4 +678,303 @@ jQuery("iframe.lazyload").each(function() {
     var $lddfw_src = jQuery(this).attr("data-src");
     jQuery(this).attr("src", $lddfw_src);
 });
+
+
+
+
+function lddfw_order_map() {
+    const directionsService = new google.maps.DirectionsService();
+    const directionsRenderer = new google.maps.DirectionsRenderer();
+
+    var LatLng = { lat: 41.85, lng: -87.65 };
+
+    if (lddfw_map_center != "") {
+        var lddfw_map_center_array = lddfw_map_center.split(",");
+        LatLng = new google.maps.LatLng(parseFloat(lddfw_map_center_array[0]), parseFloat(lddfw_map_center_array[1]));
+    }
+
+    const map = new google.maps.Map(document.getElementById("google_map"), {
+        zoom: 7,
+        center: LatLng,
+        styles: lddfw_map_style(),
+        disableDefaultUI: true,
+    });
+
+    directionsRenderer.setMap(map);
+
+    
+
+    directionsService.route({
+            origin: driver_origin,
+            destination: driver_destination,
+            travelMode: driver_travel_mode,
+            optimizeWaypoints: true,
+            transitOptions: { modes: ['SUBWAY', 'RAIL', 'TRAM', 'BUS', 'TRAIN'], routingPreference: 'LESS_WALKING' },
+        })
+        .then((response) => {
+            directionsRenderer.setDirections(response);
+
+            
+
+        })
+        .catch((e) => console.log("Directions request failed due to " + e));
+}
+
+
+
+function lddfw_computeTotalDistance(result) {
+    var lddfw_totalDist = 0;
+    var lddfw_totalTime = 0;
+    var lddfw_distance_text = '';
+    var lddfw_distance_array = '';
+    var lddfw_distance_type = '';
+
+    var lddfw_myroute = result.routes[0];
+    for (i = 0; i < lddfw_myroute.legs.length; i++) {
+        lddfw_totalTime += lddfw_myroute.legs[i].duration.value;
+        lddfw_distance_text = lddfw_myroute.legs[i].distance.text;
+        lddfw_distance_array = lddfw_distance_text.split(" ");
+        lddfw_totalDist += parseFloat(lddfw_distance_array[0]);
+        lddfw_distance_type = lddfw_distance_array[1];
+    }
+    lddfw_totalTime = (lddfw_totalTime / 60).toFixed(0);
+    lddfw_TotalTimeText = lddfw_timeConvert(lddfw_totalTime);
+    document.getElementById("lddfw_total_route").innerHTML = "<b>" + lddfw_TotalTimeText + "</b> <span>(" + (lddfw_totalDist).toFixed(1) + " " + lddfw_distance_type + ")</span> ";
+}
+
+
+function lddfw_timeConvert(n) {
+    var lddfw_num = n;
+    var lddfw_hours = (lddfw_num / 60);
+    var lddfw_rhours = Math.floor(lddfw_hours);
+    var lddfw_minutes = (lddfw_hours - lddfw_rhours) * 60;
+    var lddfw_rminutes = Math.round(lddfw_minutes);
+    var lddfw_result = '';
+    if (lddfw_rhours > 1) {
+        lddfw_result = lddfw_rhours + " " + lddfw_hours_text + " ";
+    }
+    if (lddfw_rhours == 1) {
+        lddfw_result = lddfw_rhours + " " + lddfw_hour_text + " ";
+    }
+    if (lddfw_rminutes > 0) {
+        lddfw_result += lddfw_rminutes + " " + lddfw_mins_text;
+    }
+    return lddfw_result;
+}
+
+
+
+
+
+function lddfw_numtoletter(lddfw_num) {
+    var lddfw_s = '',
+        lddfw_t;
+
+    while (lddfw_num > 0) {
+        lddfw_t = (lddfw_num - 1) % 26;
+        lddfw_s = String.fromCharCode(65 + lddfw_t) + lddfw_s;
+        lddfw_num = (lddfw_num - lddfw_t) / 26 | 0;
+    }
+    return lddfw_s || undefined;
+}
+
+function lddfw_map_style() {
+    let lddfw_dark_mode_style = [{
+            "featureType": "administrative",
+            "elementType": "geometry",
+            "stylers": [{
+                "visibility": "off"
+            }]
+        },
+        {
+            "featureType": "poi",
+            "stylers": [{
+                "visibility": "off"
+            }]
+        },
+        {
+            "featureType": "road",
+            "elementType": "labels.icon",
+            "stylers": [{
+                "visibility": "off"
+            }]
+        },
+        {
+            "featureType": "transit",
+            "stylers": [{
+                "visibility": "off"
+            }]
+        }
+    ];
+
+    if (jQuery("body").hasClass("dark")) {
+        lddfw_dark_mode_style = [{
+                "elementType": "geometry",
+                "stylers": [{
+                    "color": "#242f3e"
+                }]
+            },
+            {
+                "elementType": "labels.text.fill",
+                "stylers": [{
+                    "color": "#746855"
+                }]
+            },
+            {
+                "elementType": "labels.text.stroke",
+                "stylers": [{
+                    "color": "#242f3e"
+                }]
+            },
+            {
+                "featureType": "administrative",
+                "elementType": "geometry",
+                "stylers": [{
+                    "visibility": "off"
+                }]
+            },
+            {
+                "featureType": "administrative.locality",
+                "elementType": "labels.text.fill",
+                "stylers": [{
+                    "color": "#d59563"
+                }]
+            },
+            {
+                "featureType": "poi",
+                "stylers": [{
+                    "visibility": "off"
+                }]
+            },
+            {
+                "featureType": "poi",
+                "elementType": "labels.text.fill",
+                "stylers": [{
+                    "color": "#d59563"
+                }]
+            },
+            {
+                "featureType": "poi.park",
+                "elementType": "geometry",
+                "stylers": [{
+                    "color": "#263c3f"
+                }]
+            },
+            {
+                "featureType": "poi.park",
+                "elementType": "labels.text.fill",
+                "stylers": [{
+                    "color": "#6b9a76"
+                }]
+            },
+            {
+                "featureType": "road",
+                "elementType": "geometry",
+                "stylers": [{
+                    "color": "#38414e"
+                }]
+            },
+            {
+                "featureType": "road",
+                "elementType": "geometry.stroke",
+                "stylers": [{
+                    "color": "#212a37"
+                }]
+            },
+            {
+                "featureType": "road",
+                "elementType": "labels.icon",
+                "stylers": [{
+                    "visibility": "off"
+                }]
+            },
+            {
+                "featureType": "road",
+                "elementType": "labels.text.fill",
+                "stylers": [{
+                    "color": "#9ca5b3"
+                }]
+            },
+            {
+                "featureType": "road.highway",
+                "elementType": "geometry",
+                "stylers": [{
+                    "color": "#746855"
+                }]
+            },
+            {
+                "featureType": "road.highway",
+                "elementType": "geometry.stroke",
+                "stylers": [{
+                    "color": "#1f2835"
+                }]
+            },
+            {
+                "featureType": "road.highway",
+                "elementType": "labels.text.fill",
+                "stylers": [{
+                    "color": "#f3d19c"
+                }]
+            },
+            {
+                "featureType": "transit",
+                "stylers": [{
+                    "visibility": "off"
+                }]
+            },
+            {
+                "featureType": "transit",
+                "elementType": "geometry",
+                "stylers": [{
+                    "color": "#2f3948"
+                }]
+            },
+            {
+                "featureType": "transit.station",
+                "elementType": "labels.text.fill",
+                "stylers": [{
+                    "color": "#d59563"
+                }]
+            },
+            {
+                "featureType": "water",
+                "elementType": "geometry",
+                "stylers": [{
+                    "color": "#17263c"
+                }]
+            },
+            {
+                "featureType": "water",
+                "elementType": "labels.text.fill",
+                "stylers": [{
+                    "color": "#515c6d"
+                }]
+            },
+            {
+                "featureType": "water",
+                "elementType": "labels.text.stroke",
+                "stylers": [{
+                    "color": "#17263c"
+                }]
+            }
+        ];
+    }
+    return lddfw_dark_mode_style;
+}
+
+
+function lddfw_delivery_timer() {
+
+    
+
+}
+
+
+
+if (jQuery("#lddfw_page").hasClass("order")) {
+    if (jQuery("#google_map").length) {
+        jQuery("body").append("<script id='lddfw_google_map_script' async defer src='https://maps.googleapis.com/maps/api/js?key=" + lddfw_google_api_key + "&language=" + lddfw_map_language + "&callback=lddfw_order_map'></script>");
+    }
+    lddfw_delivery_timer();
+}
 

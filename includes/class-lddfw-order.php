@@ -7,7 +7,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 /**
  * Order page.
@@ -16,7 +16,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 class LDDFW_Order
 {
@@ -31,8 +31,15 @@ class LDDFW_Order
     public function lddfw_order_page( $order, $driver_id )
     {
         global  $lddfw_order_id ;
+        // Driver permissions.
         $driver_prices_permission = get_option( 'lddfw_driver_prices_permission', false );
         $driver_prices_permission = ( false === $driver_prices_permission || '1' === $driver_prices_permission ? true : false );
+        $driver_billing_permission = get_option( 'lddfw_driver_billing_permission', false );
+        $driver_billing_permission = ( false === $driver_billing_permission || '1' === $driver_billing_permission ? true : false );
+        $driver_whatsapp_permission = get_option( 'lddfw_driver_customer_whatsapp_permission', false );
+        $driver_whatsapp_permission = ( false === $driver_whatsapp_permission || '1' === $driver_whatsapp_permission ? true : false );
+        $driver_customer_permission = get_option( 'lddfw_driver_customer_permission', false );
+        $driver_customer_permission = ( false === $driver_customer_permission || '1' === $driver_customer_permission ? true : false );
         $date_format = lddfw_date_format( 'date' );
         $time_format = lddfw_date_format( 'time' );
         $order_status = $order->get_status();
@@ -72,24 +79,44 @@ class LDDFW_Order
         if ( '' === $origin ) {
             $origin = $store->lddfw_pickup_address( 'map_address', $order, $seller_id );
         }
-        // Replace the number sign on the map url.
-        $origin = str_replace( "#", "%23", $origin );
-        $shipping_direction_address = str_replace( "#", "%23", $shipping_direction_address );
-        $html = '<div class="lddfw_page_content">';
+        // Fix the address format.
+        $origin = str_replace( '#', '%23', $origin );
+        $shipping_direction_address = str_replace( '#', '%23', $shipping_direction_address );
+        $html = '<script>
+			let driver_origin = "' . esc_js( $origin ) . '";
+			let driver_destination ="' . esc_js( $shipping_direction_address ) . '";
+			let driver_travel_mode = "' . esc_js( LDDFW_Driver::get_driver_driving_mode( $driver_id, '' ) ) . '";
+			const lddfw_google_api_key = "' . esc_js( $lddfw_google_api_key ) . '";
+			let lddfw_order_id = "' . esc_js( $lddfw_order_id ) . '";
+			let tracking_timer;
+			
+			const FULL_DASH_ARRAY = 283;
+			const WARNING_THRESHOLD = 10;
+			const ALERT_THRESHOLD = 5;
+			const COLOR_CODES = {
+				info: {
+					color: "green"
+				},
+				warning: {
+					color: "orange",
+					threshold: WARNING_THRESHOLD
+				},
+				alert: {
+					color: "red",
+					threshold: ALERT_THRESHOLD
+				}
+			};
+			let countdown_started = 0;
+			let TIME_LIMIT = 0;
+			let timePassed = 0;
+			let timerInterval = null;
+			let remainingPathColor = COLOR_CODES.info.color;
+			let tracking_min_text  = "<span class=tracking_min_text>' . esc_js( __( 'Minutes', 'lddfw' ) ) . ' ' . esc_js( __( 'until delivered', 'lddfw' ) ) . '</span>";
+		</script>';
+        $html .= '<div class="lddfw_page_content">';
         // Map.
-        if ( '' !== $lddfw_google_api_key ) {
-            $html .= '
-		<div id="google_map" class="container-fluid p-0" >
-			<iframe
-				width="100%"
-				height="350"
-				frameborder="0"
-				style="border:0"
-				src="https://www.google.com/maps/embed/v1/directions?mode=' . LDDFW_Driver::get_driver_driving_mode( $driver_id, 'lowercase' ) . '&origin=' . $origin . '&destination=' . $shipping_direction_address . '&key=' . $lddfw_google_api_key . '"
-				allowfullscreen>
-			</iframe>
-		</div>
-		';
+        if ( '' !== $lddfw_google_api_key && get_option( 'lddfw_delivered_status', '' ) !== 'wc-' . $order_status ) {
+            $html .= '<div id="google_map" style="height:350px;width:100%" class="container-fluid p-0"></div>';
         }
         $html .= '
 	<div class="container" id="lddfw_order">
@@ -169,7 +196,7 @@ class LDDFW_Order
         $html .= '</div>';
         // Customer.
         
-        if ( '' !== $billing_first_name ) {
+        if ( '' !== $billing_first_name && true === $driver_customer_permission ) {
             $html .= '<div class=" lddfw_box">
 						<div class="row" id="lddfw_customer">
 							<div class="col-12">
@@ -181,20 +208,20 @@ class LDDFW_Order
 								<span class="lddfw_label">' . esc_html( __( 'Phone', 'lddfw' ) ) . ': ' . $billing_phone . '</span>
 							</div>';
             }
-            if ( '' !== $email ) {
-                $html .= '	<div class="col-12 mt-1">
-								<span class="lddfw_label">' . esc_html( __( 'Email', 'lddfw' ) ) . ': <a class="customer_email" href="mailto:' . esc_attr( $email ) . '?subject=' . esc_html( __( 'Order #', 'lddfw' ) ) . $lddfw_order_id . '">' . $email . '</a></span>
-							</div>';
-            }
+            
             if ( '' !== $billing_phone ) {
-                $html .= '<div class="col-6 mt-2">
+                $billing_phone_class = ( true === $driver_whatsapp_permission ? 'col-6 mt-2' : 'col-12' );
+                $html .= '<div class="' . esc_attr( $billing_phone_class ) . '">
 								<a class="btn billing_phone btn-secondary btn-block" href="tel:' . esc_attr( $billing_phone ) . '"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="phone" class="svg-inline--fa fa-phone fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z"></path></svg> ' . esc_html( __( 'Call', 'lddfw' ) ) . '</a>
-							</div>
-							<div class="col-6 mt-2">
-								<a class="btn whatsapp_phone btn-secondary btn-block" href="https://wa.me/' . $whatsapp_phone . '" target="_blank" ><svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="whatsapp" class="svg-inline--fa fa-whatsapp fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path></svg> ' . esc_html( __( 'WhatsApp', 'lddfw' ) ) . '</a>
+							</div>';
+                if ( true === $driver_whatsapp_permission ) {
+                    $html .= '<div class="' . esc_attr( $billing_phone_class ) . '">
+								<a class="btn whatsapp_phone btn-secondary btn-block" href="https://wa.me/' . esc_attr( $whatsapp_phone ) . '" target="_blank" ><svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="whatsapp" class="svg-inline--fa fa-whatsapp fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path></svg> ' . esc_html( __( 'WhatsApp', 'lddfw' ) ) . '</a>
 							</div>
 						  ';
+                }
             }
+            
             $html .= '</div>
 					</div>';
         }
@@ -204,18 +231,18 @@ class LDDFW_Order
             $html .= '<div class="alert alert-info"><span>
 			<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="sticky-note" class="svg-inline--fa fa-sticky-note fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M312 320h136V56c0-13.3-10.7-24-24-24H24C10.7 32 0 42.7 0 56v400c0 13.3 10.7 24 24 24h264V344c0-13.2 10.8-24 24-24zm129 55l-98 98c-4.5 4.5-10.6 7-17 7h-6V352h128v6.1c0 6.3-2.5 12.4-7 16.9z"></path></svg> Note</span><p>' . $customer_note . '</p></div>';
         }
-        // Items.
-        $product_html = $this->lddfw_order_items( $order );
-        $html .= $product_html;
         // Billing address.
         
-        if ( '' !== $billing_first_name ) {
+        if ( '' !== $billing_first_name && true === $driver_billing_permission ) {
             $html .= '<div class="lddfw_box">
-					<h3 class="lddfw_title"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="address-card" class="svg-inline--fa fa-address-card fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M528 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-352 96c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zm112 236.8c0 10.6-10 19.2-22.4 19.2H86.4C74 384 64 375.4 64 364.8v-19.2c0-31.8 30.1-57.6 67.2-57.6h5c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h5c37.1 0 67.2 25.8 67.2 57.6v19.2zM512 312c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16z"></path></svg> ' . esc_html( __( 'Billing Address', 'lddfw' ) ) . '</h3>
-					' . $billing_address;
+						<h3 class="lddfw_title"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="address-card" class="svg-inline--fa fa-address-card fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M528 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-352 96c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zm112 236.8c0 10.6-10 19.2-22.4 19.2H86.4C74 384 64 375.4 64 364.8v-19.2c0-31.8 30.1-57.6 67.2-57.6h5c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h5c37.1 0 67.2 25.8 67.2 57.6v19.2zM512 312c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16z"></path></svg> ' . esc_html( __( 'Billing Address', 'lddfw' ) ) . '</h3>
+						' . $billing_address;
             $html .= '</div>';
         }
         
+        // Items.
+        $product_html = $this->lddfw_order_items( $order );
+        $html .= $product_html;
         // Driver.
         $html .= '<div class="lddfw_box">
 			<h3 class="lddfw_title">

@@ -42,7 +42,7 @@ if ( !is_user_logged_in() ) {
     // Check if user is a delivery driver.
     $lddfw_user = wp_get_current_user();
     $lddfw_driver_id = $lddfw_user->ID;
-    //Get user on network.
+    // Get user on network.
     $lddfw_user = new WP_User( $lddfw_driver_id, '', get_current_blog_id() );
     $lddfw_driver_account = get_user_meta( $lddfw_driver_id, 'lddfw_driver_account', true );
     
@@ -202,7 +202,7 @@ echo  '<title>' . esc_js( __( 'Delivery Driver', 'lddfw' ) ) . '</title>' ;
 echo  get_site_icon_url( 32, esc_url( plugin_dir_url( __FILE__ ) . 'public/images/favicon-32x32.png?ver=' . LDDFW_VERSION ) ) ;
 ?>" >
 <?php 
-wp_print_styles( [ 'lddfw-fonts', 'lddfw-bootstrap', 'lddfw-public' ] );
+wp_print_styles( array( 'lddfw-fonts', 'lddfw-bootstrap', 'lddfw-public' ) );
 
 if ( is_rtl() === true ) {
     wp_register_style(
@@ -212,10 +212,10 @@ if ( is_rtl() === true ) {
         LDDFW_VERSION,
         'all'
     );
-    wp_print_styles( [ 'lddfw-public-rtl' ] );
+    wp_print_styles( array( 'lddfw-public-rtl' ) );
 }
 
-wp_print_scripts( [ 'lddfw-jquery-validate' ] );
+wp_print_scripts( array( 'lddfw-jquery-validate' ) );
 echo  '<script>
 	var lddfw_driver_id = "' . esc_js( $lddfw_driver_id ) . '";
 	var lddfw_ajax_url = "' . esc_url( admin_url( 'admin-ajax.php' ) ) . '";
@@ -225,25 +225,30 @@ echo  '<script>
 	var lddfw_hours_text = "' . esc_js( __( 'hours', 'lddfw' ) ) . '";
 	var lddfw_mins_text = "' . esc_js( __( 'mins', 'lddfw' ) ) . '";
 	var lddfw_dates = "' . esc_js( $lddfw_dates ) . '";
-	var lddfw_tracking_status = "' . esc_js( $lddfw_tracking_status ) . '";
+	let lddfw_tracking_status = "' . esc_js( $lddfw_tracking_status ) . '";
+	const lddfw_map_language = "' . esc_js( lddfw_get_map_language() ) . '";
+	let lddfw_map_center = "' . esc_js( lddfw_get_map_center( '', '' ) ) . '";' ;
+echo  '
 </script>' ;
 ?>
 
 
 </head>
-<body>
+<body class="<?php 
+echo  esc_attr( lddfw_get_app_mode( $lddfw_driver_id ) ) ;
+?>">
 	<div id="lddfw_page" class="<?php 
 echo  $lddfw_screen ;
 ?>" ><?php 
 echo  $lddfw_content ;
 ?></div>
 <?php 
-//Print scripts.
+// Print scripts.
 
 if ( lddfw_is_free() ) {
-    wp_print_scripts( [ 'lddfw-bootstrap', 'lddfw-public' ] );
+    wp_print_scripts( array( 'lddfw-bootstrap', 'lddfw-public' ) );
 } else {
-    wp_print_scripts( [ 'lddfw-bootstrap', 'lddfw-signature', 'lddfw-public' ] );
+    wp_print_scripts( array( 'lddfw-bootstrap', 'lddfw-signature', 'lddfw-public' ) );
 }
 
 ?>

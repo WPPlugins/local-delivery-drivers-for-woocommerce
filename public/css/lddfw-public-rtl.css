@@ -38,14 +38,24 @@ body,
 
 .lddfw_box .lddfw_order_address,
 .lddfw_box .lddfw_order_custom,
-.lddfw_box .lddfw_order_distance {
+.lddfw_box .lddfw_order_distance,
+.lddfw_box .lddfw_order_failed_date,
+.lddfw_box .lddfw_order_delivered_date {
     padding-left: 0px;
     padding-right: 45px;
 }
 
 .lddfw_order_view {
-    margin-right: 45px;
-    margin-left: 0px;
+    padding: 4px 8px;
+    position: absolute;
+    right: auto;
+    left: 13px;
+}
+
+.lddfw_box .lddfw_order_number {
+    display: block;
+    padding-left: 0px;
+    padding-right: 45px;
 }
 
 .lddfw_handle_column {

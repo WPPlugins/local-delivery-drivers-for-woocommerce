@@ -7,7 +7,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 /**
  * Plugin Screens.
@@ -16,7 +16,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 class LDDFW_Screens
 {
@@ -396,7 +396,7 @@ class LDDFW_Screens
         $html .= '<div id="lddfw_content" class="container lddfw_page_content">
 		<div class="row">
 		<div class="col-12">
-		<select class="custom-select custom-select-lg" id="lddfw_dates_range" data="' . lddfw_drivers_page_url( 'lddfw_screen=delivered' ) . '">
+		<select class="custom-select form-control custom-select-lg" id="lddfw_dates_range" data="' . lddfw_drivers_page_url( 'lddfw_screen=delivered' ) . '">
 		<option value="' . date_i18n( 'Y-m-d' ) . ',' . date_i18n( 'Y-m-d' ) . '">' . esc_html( __( 'Today', 'lddfw' ) ) . '</option>
 		<option value="' . date_i18n( 'Y-m-d', strtotime( '-1 days' ) ) . ',' . date_i18n( 'Y-m-d', strtotime( '-1 days' ) ) . '">' . esc_html( __( 'Yesterday', 'lddfw' ) ) . '</option>
 		<option value="' . date_i18n( 'Y-m-d', strtotime( 'first day of this month' ) ) . ',' . date_i18n( 'Y-m-d', strtotime( 'last day of this month' ) ) . '">' . esc_html( __( 'This month', 'lddfw' ) ) . '</option>

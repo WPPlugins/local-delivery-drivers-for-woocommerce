@@ -8,7 +8,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 /**
  * Admin panel metaboxes
@@ -18,7 +18,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 function lddfw_metaboxes()
 {

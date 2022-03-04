@@ -17,7 +17,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/admin
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 class LDDFW_Admin
 {
@@ -511,6 +511,8 @@ class LDDFW_Admin
         register_setting( 'lddfw-whatsapp-settings', 'lddfw_whatsapp_api_auth_token' );
         register_setting( 'lddfw-branding', 'lddfw_branding_logo' );
         register_setting( 'lddfw-tracking', 'lddfw_tracking_page' );
+        register_setting( 'lddfw', 'lddfw_store_address_longitude' );
+        register_setting( 'lddfw', 'lddfw_store_address_latitude' );
         /**
          * Update driver_assigned status if empty.
          * This update will be removed in the future versions.
@@ -551,6 +553,20 @@ class LDDFW_Admin
                 'lddfw-tracking',
                 'lddfw_tracking_section'
             );
+            add_settings_field(
+                'lddfw_drivers_tracking_interval',
+                __( 'Driver tracking interval', 'lddfw' ),
+                array( $this, 'lddfw_drivers_tracking_interval' ),
+                'lddfw-tracking',
+                'lddfw_tracking_section'
+            );
+            add_settings_field(
+                'lddfw_add_time_to_eta',
+                __( 'Add minutes to the ETA', 'lddfw' ),
+                array( $this, 'lddfw_add_time_to_eta' ),
+                'lddfw-tracking',
+                'lddfw_tracking_section'
+            );
         }
         
         
@@ -573,13 +589,6 @@ class LDDFW_Admin
                 'lddfw_google_api_key',
                 __( 'Google API key', 'lddfw' ),
                 array( $this, 'lddfw_google_api_key' ),
-                'lddfw',
-                'lddfw_setting_section'
-            );
-            add_settings_field(
-                'lddfw_dispatch_phone_number',
-                __( 'Dispatch phone number', 'lddfw' ),
-                array( $this, 'lddfw_dispatch_phone_number' ),
                 'lddfw',
                 'lddfw_setting_section'
             );
@@ -644,10 +653,44 @@ class LDDFW_Admin
                 'lddfw',
                 'lddfw_pickup_section'
             );
+            add_settings_field(
+                'lddfw_dispatch_phone_number',
+                __( 'Dispatch phone number', 'lddfw' ),
+                array( $this, 'lddfw_dispatch_phone_number' ),
+                'lddfw',
+                'lddfw_pickup_section'
+            );
         }
         
         
         if ( 'lddfw-drivers-settings' === $tab ) {
+            add_settings_section(
+                'lddfw_delivery_panel_section',
+                __( 'Drivers Panel', 'lddfw' ),
+                '',
+                'lddfw-drivers-settings'
+            );
+            add_settings_field(
+                'lddfw_app_mode',
+                __( 'Theme', 'lddfw' ),
+                array( $this, 'lddfw_app_mode' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_panel_section'
+            );
+            add_settings_field(
+                'lddfw_navigation_app',
+                __( 'Navigation APP', 'lddfw' ),
+                array( $this, 'lddfw_navigation_app' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_panel_section'
+            );
+            add_settings_field(
+                'lddfw_driver_feature_permission',
+                __( 'Driver permissions', 'lddfw' ),
+                array( $this, 'lddfw_driver_feature_permission' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_panel_section'
+            );
             add_settings_section(
                 'lddfw_delivery_notes',
                 __( 'Ready notes for the drivers', 'lddfw' ),
@@ -668,68 +711,66 @@ class LDDFW_Admin
                 'lddfw-drivers-settings',
                 'lddfw_delivery_notes'
             );
+            add_settings_section(
+                'lddfw_delivery_assign_section',
+                __( 'Assign Drivers to Orders', 'lddfw' ),
+                '',
+                'lddfw-drivers-settings'
+            );
             add_settings_field(
                 'lddfw_self_assign_delivery_drivers',
                 __( 'Drivers can claim orders', 'lddfw' ),
                 array( $this, 'lddfw_self_assign_delivery_drivers' ),
                 'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
+                'lddfw_delivery_assign_section'
             );
             add_settings_field(
                 'lddfw_self_assign_limitation',
                 __( 'Claim orders limitation', 'lddfw' ),
                 array( $this, 'lddfw_self_assign_limitation' ),
                 'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
+                'lddfw_delivery_assign_section'
             );
             add_settings_field(
                 'lddfw_auto_assign_delivery_drivers',
                 __( 'Auto-assign delivery drivers', 'lddfw' ),
                 array( $this, 'lddfw_auto_assign_delivery_drivers' ),
                 'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
+                'lddfw_delivery_assign_section'
             );
             add_settings_field(
                 'lddfw_auto_assign_method',
                 __( 'Auto-assign method', 'lddfw' ),
                 array( $this, 'lddfw_auto_assign_method' ),
                 'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
-            );
-            add_settings_field(
-                'lddfw_enable_virtual_items',
-                __( 'Virtual items', 'lddfw' ),
-                array( $this, 'lddfw_enable_virtual_items' ),
-                'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
+                'lddfw_delivery_assign_section'
             );
             add_settings_field(
                 'lddfw_driver_application',
                 __( 'New drivers application form', 'lddfw' ),
                 array( $this, 'lddfw_driver_application' ),
                 'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
+                'lddfw_delivery_assign_section'
             );
             add_settings_field(
-                'lddfw_navigation_app',
-                __( 'Navigation APP', 'lddfw' ),
-                array( $this, 'lddfw_navigation_app' ),
+                'lddfw_enable_virtual_items',
+                __( 'Virtual items', 'lddfw' ),
+                array( $this, 'lddfw_enable_virtual_items' ),
                 'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
+                'lddfw_delivery_assign_section'
+            );
+            add_settings_section(
+                'lddfw_delivery_commissions_section',
+                __( 'Commissions', 'lddfw' ),
+                '',
+                'lddfw-drivers-settings'
             );
             add_settings_field(
                 'lddfw_driver_commission_type',
                 __( 'Driver commissions', 'lddfw' ),
                 array( $this, 'lddfw_driver_commission_type' ),
                 'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
-            );
-            add_settings_field(
-                'lddfw_driver_feature_permission',
-                __( 'Driver permissions', 'lddfw' ),
-                array( $this, 'lddfw_driver_feature_permission' ),
-                'lddfw-drivers-settings',
-                'lddfw_delivery_notes'
+                'lddfw_delivery_commissions_section'
             );
         }
         
@@ -915,7 +956,16 @@ class LDDFW_Admin
      */
     public function lddfw_store_address_latitude()
     {
-        echo  lddfw_admin_premium_feature( '' ) ;
+        ?>
+				<input type='text' class='regular-text' name='lddfw_store_address_latitude' value='<?php 
+        echo  esc_attr( get_option( 'lddfw_store_address_latitude', '' ) ) ;
+        ?>'>
+				<p class="lddfw_description" id="lddfw_store_address_latitude-description">
+					<?php 
+        echo  esc_html( __( 'e.g. 37.819722', 'lddfw' ) ) ;
+        ?>
+				</p>
+				<?php 
     }
     
     /**
@@ -925,7 +975,16 @@ class LDDFW_Admin
      */
     public function lddfw_store_address_longitude()
     {
-        echo  lddfw_admin_premium_feature( '' ) ;
+        ?>
+			<input type='text' class='regular-text' name='lddfw_store_address_longitude' value='<?php 
+        echo  esc_attr( get_option( 'lddfw_store_address_longitude', '' ) ) ;
+        ?>'>
+			<p class="lddfw_description" id="lddfw_store_address_longitude-description">
+				<?php 
+        echo  esc_html( __( 'e.g. -122.478611', 'lddfw' ) ) ;
+        ?>
+			</p>
+		<?php 
     }
     
     /**
@@ -1170,10 +1229,38 @@ class LDDFW_Admin
     
     /**
      * Plugin settings.
+     */
+    public function lddfw_drivers_tracking_interval()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+        ?>
+		<?php 
+    }
+    
+    /**
+     * Plugin settings.
+     */
+    public function lddfw_add_time_to_eta()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+        ?>
+		<?php 
+    }
+    
+    /**
+     * Plugin settings.
      *
      * @since 1.1.2
      */
     public function lddfw_driver_commission_type()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     */
+    public function lddfw_app_mode()
     {
         echo  lddfw_admin_premium_feature( '' ) ;
     }
@@ -2028,6 +2115,17 @@ class LDDFW_Admin
 						<p class="lddfw_description"><?php 
             echo  esc_html( __( 'The delivery driver availability for work today.', 'lddfw' ) ) ;
             ?></p>
+					</td>
+			</tr>
+			<tr>
+					<th><label for="lddfw_driver_app_mode"><?php 
+            echo  esc_html( __( 'Driver panel theme', 'lddfw' ) ) ;
+            ?></label></th>
+					<td>
+							<?php 
+            $html = '';
+            echo  lddfw_admin_premium_feature( $html ) ;
+            ?>
 					</td>
 			</tr>
 			<tr>

@@ -54,7 +54,7 @@ function lddfw_update_sync_order( $order_id, $key, $value )
         if ( !lddfw_is_order_already_exists( $order_id ) ) {
             lddfw_insert_orderid_to_sync_order( $order_id );
         }
-        $table_name = $wpdb->prefix . "lddfw_orders";
+        $table_name = $wpdb->prefix . 'lddfw_orders';
         $wpdb->query( $wpdb->prepare( 'UPDATE ' . $table_name . '
 			SET ' . $column . ' = %s
 			WHERE order_id = %s', $value, $order_id ) );
@@ -186,9 +186,9 @@ function lddfw_insert_orderid_to_sync_order( $order_id )
 {
     global  $wpdb ;
     $table_name = $wpdb->prefix . 'lddfw_orders';
-    $wpdb->insert( $table_name, [
+    $wpdb->insert( $table_name, array(
         'order_id' => $order_id,
-    ], [ '%d' ] );
+    ), array( '%d' ) );
 }
 
 /**
@@ -212,7 +212,7 @@ function lddfw_insert_sync_order( $order )
     }
     // Delete duplicate orders.
     lddfw_delete_sync_order( $order->get_id() );
-    $wpdb->insert( $table_name, [
+    $wpdb->insert( $table_name, array(
         'order_id'              => $order->get_id(),
         'driver_id'             => $order->get_meta( 'lddfw_driverid' ),
         'seller_id'             => $seller_id,
@@ -223,7 +223,7 @@ function lddfw_insert_sync_order( $order )
         'order_refund_amount'   => $order->get_total_refunded(),
         'order_shipping_amount' => $order->get_shipping_total(),
         'order_shipping_city'   => $city,
-    ], [
+    ), array(
         '%d',
         '%d',
         '%d',
@@ -234,7 +234,7 @@ function lddfw_insert_sync_order( $order )
         '%f',
         '%f',
         '%s'
-    ] );
+    ) );
 }
 
 /**
@@ -336,7 +336,7 @@ function lddfw_sync_table()
 				left join ' . $wpdb->prefix . 'postmeta pm3 on p.ID = pm3.post_id and pm3.meta_key = \'lddfw_driver_commission\'
 				left join ' . $wpdb->prefix . 'postmeta pm4 on p.ID = pm4.post_id and pm4.meta_key = \'lddfw_order_sort\'
 				group by p.ID' );
-        //Remove duplicate orders.
+        // Remove duplicate orders.
         $wpdb->query( 'delete t1 from ' . $wpdb->prefix . 'lddfw_orders t1
 				INNER JOIN ' . $wpdb->prefix . 'lddfw_orders t2
 				WHERE
@@ -495,4 +495,71 @@ function lddfw_allowed_html()
         'ul'         => array(),
     );
     return $allowed_tags;
+}
+
+/**
+ * Get driver app mode.
+ *
+ * @param string $driver_id driver_id.
+ */
+function lddfw_get_app_mode( $driver_id )
+{
+    $lddfw_app_mode = '';
+    return $lddfw_app_mode;
+}
+
+/**
+ * Get map language.
+ */
+function lddfw_get_map_language()
+{
+    $language = get_locale();
+    
+    if ( strlen( $language ) > 0 ) {
+        $language = explode( '_', $language )[0];
+    } else {
+        $language = 'en';
+    }
+    
+    return $language;
+}
+
+/**
+ * Get map center.
+ */
+function lddfw_get_map_center( $order_id, $driver_id )
+{
+    $result = '';
+    // Store coordinates.
+    $latitude = get_option( 'lddfw_store_address_latitude' );
+    $longitude = get_option( 'lddfw_store_address_longitude' );
+    if ( '' !== $longitude && '' !== $latitude && '0' !== $longitude && '0' !== $latitude ) {
+        $result = $latitude . ',' . $longitude;
+    }
+    return $result;
+}
+
+/**
+ * Convert time to words.
+ *
+ * @param int $seconds seconds.
+ * @return string
+ */
+function lddfw_convert_seconds_to_words( $seconds )
+{
+    $hours = $seconds / 60 / 60;
+    $rhours = floor( $hours );
+    $minutes = ($hours - $rhours) * 60;
+    $rminutes = floor( $minutes );
+    $result = '';
+    if ( (int) $rhours > 1 ) {
+        $result = $rhours . ' ' . esc_html( __( 'hours', 'lddfw' ) ) . ' ';
+    }
+    if ( (int) $rhours === 1 ) {
+        $result = $rhours . ' ' . esc_html( __( 'hour', 'lddfw' ) ) . ' ';
+    }
+    if ( (int) $rminutes > 0 ) {
+        $result .= $rminutes . ' ' . esc_html( __( 'mins', 'lddfw' ) );
+    }
+    return $result;
 }

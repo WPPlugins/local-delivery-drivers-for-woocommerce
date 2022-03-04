@@ -6,7 +6,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 
 /**
@@ -16,7 +16,7 @@
  *
  * @package    LDDFW
  * @subpackage LDDFW/includes
- * @author     powerfulwp <cs@powerfulwp.com>
+ * @author     powerfulwp <apowerfulwp@gmail.com>
  */
 class LDDFW_Password {
 
@@ -32,55 +32,54 @@ class LDDFW_Password {
 		$error  = '';
 		$result = '0';
 		if ( isset( $_POST['lddfw_wpnonce'] ) ) {
-			 
-				if ( isset( $_POST['lddfw_user_email'] ) ) {
-					$email = sanitize_email( wp_unslash( $_POST['lddfw_user_email'] ) );
-				}
-				if ( empty( $email ) ) {
-					// email is empty.
-					$error = __( 'Email field is empty.', 'lddfw' );
+
+			if ( isset( $_POST['lddfw_user_email'] ) ) {
+				$email = sanitize_email( wp_unslash( $_POST['lddfw_user_email'] ) );
+			}
+			if ( empty( $email ) ) {
+				// email is empty.
+				$error = __( 'Email field is empty.', 'lddfw' );
+			} else {
+				// email is invalid.
+				if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+					$error = __( 'The email you entered is invalid.', 'lddfw' );
 				} else {
-					// email is invalid.
-					if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
-						$error = __( 'The email you entered is invalid.', 'lddfw' );
+					// Check if user exists in WordPress database.
+					$user = get_user_by( 'email', $email );
+					if ( ! $user ) {
+						// user not founded.
+						$error = __( 'The email you entered was not found.', 'lddfw' );
 					} else {
-						// Check if user exists in WordPress database.
-						$user = get_user_by( 'email', $email );
-						if ( ! $user ) {
-							// user not founded.
-							$error = __( 'The email you entered was not found.', 'lddfw' );
+						$user_id = $user->ID;
+						$user    = new WP_User( $user_id, '', get_current_blog_id() );
+
+						if ( ! in_array( 'driver', (array) $user->roles, true ) ) {
+							// user is not driver.
+							$error = __( 'You are not a registered delivery driver.', 'lddfw' );
 						} else {
-							$user_id = $user->ID;
-							$user = new WP_User( $user_id, '', get_current_blog_id() );
+							$user_login = $user->user_login;
+							$reset_url  = lddfw_drivers_page_url( 'lddfw_screen=resetpassword&lddfw_reset_key=' . get_password_reset_key( $user ) . '&lddfw_reset_login=' . rawurlencode( $user_login ) );
 
-							if ( ! in_array( 'driver', (array) $user->roles, true ) ) {
-								// user is not driver.
-								$error = __( 'You are not a registered delivery driver.', 'lddfw' );
+							// email content.
+							$message = __( 'Someone requested that the password be reset for the following account:', 'lddfw' ) . "\r\n\r\n";
+							/* translators: %s: email */
+							$message .= sprintf( __( 'Email: %s', 'lddfw' ), $email ) . "\r\n\r\n";
+							$message .= __( 'If this was a mistake, just ignore this email and nothing will happen.', 'lddfw' ) . "\r\n\r\n";
+							$message .= __( 'To reset your password, visit the following address:', 'lddfw' ) . "\r\n\r\n";
+							$message .= '<' . $reset_url . ">\r\n";
+
+							// send email.
+							$mail = wp_mail( $email, __( 'Password reset', 'lddfw' ), $message, '', '' );
+							if ( false === $mail ) {
+								$error  = __( 'An error occurred while sending mail.', 'lddfw' );
+								$result = '0';
 							} else {
-								$user_login = $user->user_login;
-								$reset_url  = lddfw_drivers_page_url( 'lddfw_screen=resetpassword&lddfw_reset_key=' . get_password_reset_key( $user ) . '&lddfw_reset_login=' . rawurlencode( $user_login ) );
-
-								// email content.
-								$message  = __( 'Someone requested that the password be reset for the following account:', 'lddfw' ) . "\r\n\r\n";
-								/* translators: %s: email */
-								$message .= sprintf( __( 'Email: %s', 'lddfw' ), $email ) . "\r\n\r\n";
-								$message .= __( 'If this was a mistake, just ignore this email and nothing will happen.', 'lddfw' ) . "\r\n\r\n";
-								$message .= __( 'To reset your password, visit the following address:', 'lddfw' ) . "\r\n\r\n";
-								$message .= '<' . $reset_url . ">\r\n";
-
-								// send email.
-								$mail = wp_mail( $email, __( 'Password reset', 'lddfw' ), $message, '', '' );
-								if ( false === $mail ) {
-									$error  = __( 'An error occurred while sending mail.', 'lddfw' );
-									$result = '0';
-								} else {
-									$result = '1';
-								}
+								$result = '1';
 							}
 						}
 					}
 				}
-			 
+			}
 		}
 		return "{\"result\":\"$result\",\"error\":\"$error\"}";
 	}
@@ -92,7 +91,7 @@ class LDDFW_Password {
 	 */
 	public function lddfw_new_password() {
 		if ( isset( $_POST['lddfw_wpnonce'] ) ) {
-			 
+
 				$new_password     = ( isset( $_POST['lddfw_new_password'] ) ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_new_password'] ) ) : '';
 				$confirm_password = ( isset( $_POST['lddfw_confirm_password'] ) ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_confirm_password'] ) ) : '';
 				$reset_key        = ( isset( $_POST['lddfw_reset_key'] ) ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_reset_key'] ) ) : '';
@@ -100,32 +99,31 @@ class LDDFW_Password {
 
 				$result = '0';
 				$error  = '';
-				if ( empty( $new_password ) ) {
-					// new password is empty.
-					$error = __( 'The new password field is empty.', 'lddfw' );
+			if ( empty( $new_password ) ) {
+				// new password is empty.
+				$error = __( 'The new password field is empty.', 'lddfw' );
+			} else {
+				if ( empty( $confirm_password ) ) {
+					// confirm password is empty.
+					$error = __( 'The confirm password field is empty.', 'lddfw' );
 				} else {
-					if ( empty( $confirm_password ) ) {
-						// confirm password is empty.
-						$error = __( 'The confirm password field is empty.', 'lddfw' );
+					if ( $new_password !== $confirm_password ) {
+						// Passwords not match.
+						$error = __( 'New password and confirm password do not match.', 'lddfw' );
 					} else {
-						if ( $new_password !== $confirm_password ) {
-							// Passwords not match.
-							$error = __( 'New password and confirm password do not match.', 'lddfw' );
-						} else {
-							$new_password     = wp_unslash( $new_password );
-							$confirm_password = wp_unslash( $confirm_password );
+						$new_password     = wp_unslash( $new_password );
+						$confirm_password = wp_unslash( $confirm_password );
 
-							$user = WC_Shortcode_My_Account::check_password_reset_key( $reset_key, $reset_login );
-							if ( $user instanceof WP_User ) {
-								WC_Shortcode_My_Account::reset_password( $user, $new_password );
-								$result = '1';
-							} else {
-								$error = __( 'This key is invalid or has already been used. Please reset your password again if needed.', 'lddfw' );
-							}
+						$user = WC_Shortcode_My_Account::check_password_reset_key( $reset_key, $reset_login );
+						if ( $user instanceof WP_User ) {
+							WC_Shortcode_My_Account::reset_password( $user, $new_password );
+							$result = '1';
+						} else {
+							$error = __( 'This key is invalid or has already been used. Please reset your password again if needed.', 'lddfw' );
 						}
 					}
 				}
-			 
+			}
 		}
 		return "{\"result\":\"$result\",\"error\":\"$error\"}";
 	}
