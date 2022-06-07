@@ -34,7 +34,7 @@ class LDDFW_Activator
         lddfw_create_sync_table();
         
         if ( !get_option( 'lddfw_delivery_drivers_page' ) ) {
-            update_option( 'lddfw_sync_table', '2' );
+            update_option( 'lddfw_sync_table', '3' );
         } else {
             // Sync data to table.
             lddfw_sync_table();

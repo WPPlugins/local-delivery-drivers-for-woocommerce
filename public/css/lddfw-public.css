@@ -1828,6 +1828,32 @@ hr {
     color: #ff0066;
 }
 
+#lddfw_loader {
+    border-radius: 50px;
+    position: fixed;
+    z-index: 9999;
+    top: 11px;
+    left: 10px;
+    width: 45px;
+    height: 45px;
+    text-align: center;
+    line-height: 45px;
+}
+
+#lddfw_loader .spinner-border {
+    color: #007bff;
+    width: 30px;
+    height: 30px;
+    top: 6px;
+    font-size: 20px;
+}
+
+.lddfw_back_column #lddfw_loader {
+    position: relative;
+    top: -7px;
+    left: -7px;
+}
+
 
 /* light colors */
 

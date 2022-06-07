@@ -273,6 +273,40 @@ class LDDFW_Reports
     }
     
     /**
+     * Drivers commissions query.
+     *
+     * @param date $fromdate fromdate.
+     * @param date $todate todate.
+     * @param int  $driver_id driver user id.
+     * @since 1.1.2
+     * @return html
+     */
+    public function payment_methods_query( $fromdate, $todate, $driver_id = '' )
+    {
+        global  $wpdb ;
+        $driver_query = '';
+        if ( '' !== $driver_id ) {
+            $driver_query = $wpdb->prepare( ' AND driver_id = %d ', array( $driver_id ) );
+        }
+        $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
+				driver_id,
+				IFNULL( order_payment_method, \'\') as order_payment_method ,
+				COALESCE(SUM( order_total - order_refund_amount ),0)  as orders_total
+			 	FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
+				ON p.ID = o.order_id
+				WHERE
+				p.post_type = \'shop_order\'
+				AND p.post_status = %s
+				' . $driver_query . '
+				AND CAST(delivered_date AS DATE) BETWEEN %s AND %s
+				GROUP BY driver_id,order_payment_method
+				ORDER BY driver_id, order_payment_method
+			    ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+        // db call ok; no-cache ok.
+        return $query;
+    }
+    
+    /**
      * Drivers commissions report.
      *
      * @since 1.1.0
@@ -283,14 +317,37 @@ class LDDFW_Reports
         $lddfw_dates_range = ( isset( $_GET['lddfw_dates_range'] ) ? sanitize_text_field( wp_unslash( $_GET['lddfw_dates_range'] ) ) : 'today' );
         $lddfw_dates_range_from = ( isset( $_GET['lddfw_dates_range_from'] ) ? sanitize_text_field( wp_unslash( $_GET['lddfw_dates_range_from'] ) ) : date_i18n( 'Y-m-d' ) );
         $lddfw_dates_range_to = ( isset( $_GET['lddfw_dates_range_to'] ) ? sanitize_text_field( wp_unslash( $_GET['lddfw_dates_range_to'] ) ) : date_i18n( 'Y-m-d' ) );
+        // This week dates.
+        $current_week = get_weekstartend( date_i18n( 'Y-m-d' ), '' );
+        $current_start_week = date( 'Y-m-d', $current_week['start'] );
+        $current_end_week = date( 'Y-m-d', $current_week['end'] );
+        // Last week dates.
+        $previous_start_week = date( 'Y-m-d', strtotime( $current_start_week . ' -7 day' ) );
+        $previous_end_week = date( 'Y-m-d', strtotime( $current_end_week . ' -7 day' ) );
+        // Commission query.
         $report_array = $this->lddfw_drivers_commission_query( $lddfw_dates_range_from, $lddfw_dates_range_to );
+        // Payment methods.
+        $payments_report_array = $this->payment_methods_query( $lddfw_dates_range_from, $lddfw_dates_range_to );
+        $gateways = WC()->payment_gateways->payment_gateways();
+        $payment_options = array();
+        // Create array of payment methods from query.
+        foreach ( $payments_report_array as $row ) {
+            // $order_payment_method = empty( $row->order_payment_method ) ? 'n/a' : $row->order_payment_method;
+            $payment_method_id = $row->order_payment_method;
+            $payment_title = ( empty($gateways[$payment_method_id]->title) ? esc_attr( __( 'No payment', 'lddfw' ) ) : $gateways[$payment_method_id]->title );
+            if ( !in_array( $payment_method_id, $payment_options ) ) {
+                $payment_options[$payment_method_id] = $payment_title;
+            }
+        }
         echo  '<h2>' . esc_html( __( 'Drivers commissions', 'lddfw' ) ) . '</h2>
 	<div id="lddfw_dates_range_wrap">
-		<form method="GET" action="">	
+		<form method="GET" action="">
 		<div id="lddfw_dates_range_select">' . esc_html( __( 'Dates', 'lddfw' ) ) . '
 			<select class="custom-select custom-select-lg" name="lddfw_dates_range" id="lddfw_dates_range" data="' . lddfw_drivers_page_url( 'lddfw_screen=delivered' ) . '">
 				<option ' . selected( $lddfw_dates_range, 'today', false ) . ' fromdate="' . date_i18n( 'Y-m-d' ) . '" todate="' . date_i18n( 'Y-m-d' ) . '" value="today">' . esc_html( __( 'Today', 'lddfw' ) ) . '</option>
 				<option ' . selected( $lddfw_dates_range, 'yesterday', false ) . ' fromdate="' . date_i18n( 'Y-m-d', strtotime( '-1 days' ) ) . '" todate="' . date_i18n( 'Y-m-d', strtotime( '-1 days' ) ) . '" value="yesterday">' . esc_html( __( 'Yesterday', 'lddfw' ) ) . '</option>
+				<option ' . selected( $lddfw_dates_range, 'thisweek', false ) . '  fromdate="' . $current_start_week . '" todate="' . $current_end_week . '"  value="thisweek">' . esc_html( __( 'This week', 'lddfw' ) ) . '</option>
+				<option ' . selected( $lddfw_dates_range, 'lastweek', false ) . '  fromdate="' . $previous_start_week . '" todate="' . $previous_end_week . '"  value="lastweek">' . esc_html( __( 'Last week', 'lddfw' ) ) . '</option>
 				<option ' . selected( $lddfw_dates_range, 'thismonth', false ) . '  fromdate="' . date_i18n( 'Y-m-d', strtotime( 'first day of this month' ) ) . '" todate="' . date_i18n( 'Y-m-d', strtotime( 'last day of this month' ) ) . '"  value="thismonth">' . esc_html( __( 'This month', 'lddfw' ) ) . '</option>
 				<option ' . selected( $lddfw_dates_range, 'lastmonth', false ) . '  fromdate="' . date_i18n( 'Y-m-d', strtotime( 'first day of last month' ) ) . '" todate="' . date_i18n( 'Y-m-d', strtotime( 'last day of last month' ) ) . '"  value="lastmonth">' . esc_html( __( 'Last month', 'lddfw' ) ) . '</option>
 				<option ' . selected( $lddfw_dates_range, 'custom', false ) . '  value="custom">' . esc_html( __( 'Custom', 'lddfw' ) ) . '</option>
@@ -303,14 +360,25 @@ class LDDFW_Reports
 		</div>
 		<input type="submit" name="submit" id="lddfw_dates_range_submit" class="button button-primary" value="' . esc_html( __( 'Send', 'lddfw' ) ) . '">
 		</form>
+		<div style="margin-top: 6px;font-size: 16px;">' . esc_html( __( 'From', 'lddfw' ) ) . ' <b>' . date( lddfw_date_format( 'date' ), strtotime( $lddfw_dates_range_from ) ) . '</b> ' . esc_html( __( 'To', 'lddfw' ) ) . ' <b>' . date( lddfw_date_format( 'date' ), strtotime( $lddfw_dates_range_to ) ) . '</b></div>
 	</div>
-
-
+' ;
+        echo  '
 	<table class="wp-list-table widefat fixed striped table-view-list posts">
 	<thead>
 		<tr>
 			<th class="manage-column column-primary ">' . esc_html( __( 'Drivers', 'lddfw' ) ) . '</td>
-			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Orders', 'lddfw' ) ) . '</td>
+			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Orders', 'lddfw' ) ) . '</td>' ;
+        $coulmn_counter = 0;
+        foreach ( $payment_options as $payment_id => $payment_name ) {
+            
+            if ( '' !== $payment_name ) {
+                echo  '<th class="manage-column column-primary lddfw-text-center">' . esc_html( $payment_name ) . '</td>' ;
+                $coulmn_counter++;
+            }
+        
+        }
+        echo  '
 			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Orders Total', 'lddfw' ) ) . '</td>
 			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Shipping Total', 'lddfw' ) ) . '</td>
 			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Commission', 'lddfw' ) ) . '</td>
@@ -327,11 +395,12 @@ class LDDFW_Reports
         $orders_counter_total = 0;
         $orders_total = 0;
         $shipping_total = 0;
+        $total_payments_array = array();
         
         if ( empty($report_array) ) {
             echo  '
 		<tr>
-			<td colspan="5" class="lddfw-text-center">' . esc_html( __( 'No orders', 'lddfw' ) ) . '</td>
+			<td colspan="' . esc_attr( $coulmn_counter + 5 ) . '" class="lddfw-text-center">' . esc_html( __( 'No orders', 'lddfw' ) ) . '</td>
 		</tr>' ;
         } else {
             foreach ( $report_array as $row ) {
@@ -345,7 +414,29 @@ class LDDFW_Reports
                     echo  '
 				<tr>
 					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'lddfw' ) ) . '" >' . $driver_name . '<button type="button" class="toggle-row"><span class="screen-reader-text">Show more details</span></button></td>
-					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . $orders_counter . '</a>' ) . '</td>
+					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . $orders_counter . '</a>' ) . '</td>' ;
+                    foreach ( $payment_options as $payment_id => $payment_name ) {
+                        echo  '<td class="manage-column column-primary lddfw-text-center">' ;
+                        if ( !empty($payments_report_array) ) {
+                            foreach ( $payments_report_array as $payment_row ) {
+                                
+                                if ( $payment_row->driver_id === $driver_id && $payment_row->order_payment_method === $payment_id ) {
+                                    echo  lddfw_admin_premium_feature( wc_price( $payment_row->orders_total ) ) ;
+                                    
+                                    if ( array_key_exists( $payment_id, $total_payments_array ) ) {
+                                        $total_payments_array[$payment_id] += $payment_row->orders_total;
+                                    } else {
+                                        $total_payments_array[$payment_id] = $payment_row->orders_total;
+                                    }
+                                    
+                                    break;
+                                }
+                            
+                            }
+                        }
+                        echo  '</td>' ;
+                    }
+                    echo  '
 					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders Price', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . wc_price( $orders_price ) . '</a>' ) . '</td>
 					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Shipping Price', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . wc_price( $shipping_price ) . '</a>' ) . '</td>
 					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Commission', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . wc_price( $commission ) . '</a>' ) . '</td>
@@ -356,15 +447,25 @@ class LDDFW_Reports
         }
         
         echo  '</tbody>' ;
+        
         if ( function_exists( 'wc_price' ) ) {
             echo  '<tfoot>
 			<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'lddfw' ) ) . '" >' . $driver_counter . ' ' . esc_html( __( 'Drivers', 'lddfw' ) ) . '</td>
-			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . $orders_counter_total . '</a>' ) . '</td>
+			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . $orders_counter_total . '</a>' ) . '</td>' ;
+            foreach ( $payment_options as $payment_id => $payment_name ) {
+                echo  '<td class="lddfw-text-center">' ;
+                if ( !empty($total_payments_array[$payment_id]) ) {
+                    echo  lddfw_admin_premium_feature( wc_price( $total_payments_array[$payment_id] ) ) ;
+                }
+                echo  '</td>' ;
+            }
+            echo  '
 			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders Price', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . wc_price( $orders_total ) . '</a>' ) . '</td>
 			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Shipping Price', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . wc_price( $shipping_total ) . '</a>' ) . '</td>
 			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Commission', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . wc_price( $commission_total ) . '</a>' ) . '</td>
 		</tfoot>' ;
         }
+        
         echo  '</table>' ;
     }
     

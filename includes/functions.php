@@ -87,7 +87,8 @@ function lddfw_update_all_sync_order( $order )
 			order_sort = %d,
 			order_refund_amount = %f,
 			order_shipping_amount = %f,
-			order_shipping_city = %s
+			order_shipping_city = %s,
+			order_payment_method = %s
 	 WHERE order_id = %s',
         $order->get_meta( 'lddfw_driverid' ),
         $seller_id,
@@ -98,6 +99,7 @@ function lddfw_update_all_sync_order( $order )
         $refund,
         $order->get_shipping_total(),
         $city,
+        $order->get_payment_method(),
         $order->get_id()
     ) );
 }
@@ -223,6 +225,7 @@ function lddfw_insert_sync_order( $order )
         'order_refund_amount'   => $order->get_total_refunded(),
         'order_shipping_amount' => $order->get_shipping_total(),
         'order_shipping_city'   => $city,
+        'order_payment_method'  => $order->get_payment_method(),
     ), array(
         '%d',
         '%d',
@@ -233,6 +236,7 @@ function lddfw_insert_sync_order( $order )
         '%d',
         '%f',
         '%f',
+        '%s',
         '%s'
     ) );
 }
@@ -282,11 +286,17 @@ function lddfw_create_sync_table()
 		  order_shipping_city varchar(200) DEFAULT NULL,
 		  driver_commission decimal(19,4) DEFAULT 0,
 		  delivered_date varchar(50) DEFAULT NULL,
+		  order_payment_method varchar(200) DEFAULT NULL,
           PRIMARY KEY (id),
           KEY order_id (order_id),
           KEY driver_id (driver_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8;';
     dbDelta( $sql );
+    // Add order payment method column.
+    $row = $wpdb->get_results( "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS\r\n\tWHERE table_name = '" . $wpdb->prefix . "lddfw_orders' AND column_name = 'order_payment_method'" );
+    if ( empty($row) ) {
+        $wpdb->query( 'ALTER TABLE ' . $wpdb->prefix . 'lddfw_orders ADD order_payment_method varchar(200) DEFAULT NULL' );
+    }
 }
 
 /**
@@ -297,7 +307,7 @@ function lddfw_create_sync_table()
 function lddfw_update_db_check()
 {
     
-    if ( '2' !== get_option( 'lddfw_sync_table', '' ) ) {
+    if ( '2' === get_option( 'lddfw_sync_table', '' ) || '' === get_option( 'lddfw_sync_table', '' ) ) {
         lddfw_create_sync_table();
         lddfw_sync_table();
     }
@@ -313,9 +323,13 @@ function lddfw_sync_table()
 {
     global  $wpdb ;
     // If plugin has been upgraded we sync table once.
-    
-    if ( '2' !== get_option( 'lddfw_sync_table', '' ) ) {
+    // If lddfw_sync_table is empty we truncate the table.
+    if ( '' === get_option( 'lddfw_sync_table', '' ) ) {
         $wpdb->query( "TRUNCATE TABLE {$wpdb->prefix}lddfw_orders" );
+    }
+    // If lddfw_sync_table is empty sync all data.
+    
+    if ( '' === get_option( 'lddfw_sync_table', '' ) ) {
         // Sync plugin data.
         $wpdb->query( '
 				insert into ' . $wpdb->prefix . 'lddfw_orders (
@@ -360,7 +374,7 @@ function lddfw_sync_table()
 				SET
 				o.order_shipping_city = CASE WHEN pm4.meta_value = \'\' Or pm4.meta_value IS NULL THEN pm5.meta_value else pm4.meta_value END
 				' );
-        // Sync seller
+        // Sync seller.
         switch ( LDDFW_MULTIVENDOR ) {
             case 'dokan':
                 $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
@@ -381,8 +395,21 @@ function lddfw_sync_table()
 						' );
                 break;
         }
-        // Add option that sync table has been synced
+        // Add option that sync table has been synced.
         update_option( 'lddfw_sync_table', '2' );
+    }
+    
+    // If lddfw_sync_table = 2 then sync payment method.
+    
+    if ( '2' === get_option( 'lddfw_sync_table', '' ) ) {
+        // Sync payment method.
+        $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+					left join ' . $wpdb->prefix . 'postmeta pm4 on o.order_id = pm4.post_id and pm4.meta_key = \'_payment_method\'
+					SET
+					o.order_payment_method = pm4.meta_value
+					' );
+        // Add option that sync table has been synced.
+        update_option( 'lddfw_sync_table', '3' );
     }
 
 }
@@ -562,4 +589,14 @@ function lddfw_convert_seconds_to_words( $seconds )
         $result .= $rminutes . ' ' . esc_html( __( 'mins', 'lddfw' ) );
     }
     return $result;
+}
+
+/**
+ * Allow protected order custom fields.
+ *
+ * @return array
+ */
+function lddfw_allow_protected_order_custom_fields()
+{
+    return array( '_delivery_date', '_delivery_time_frame', '_shipping_date' );
 }

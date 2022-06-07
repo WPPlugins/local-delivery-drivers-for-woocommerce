@@ -237,7 +237,12 @@ echo  '
 <body class="<?php 
 echo  esc_attr( lddfw_get_app_mode( $lddfw_driver_id ) ) ;
 ?>">
-	<div id="lddfw_page" class="<?php 
+<div id="lddfw_loader" style="display:none">
+	<div class="contanier">
+		<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>	
+	</div>
+</div>
+<div id="lddfw_page" class="<?php 
 echo  $lddfw_screen ;
 ?>" ><?php 
 echo  $lddfw_content ;
@@ -252,5 +257,6 @@ if ( lddfw_is_free() ) {
 }
 
 ?>
+
 </body>
 </html>

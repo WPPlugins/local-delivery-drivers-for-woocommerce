@@ -1,11 +1,11 @@
 === Local Delivery Drivers for WooCommerce ===
-Contributors: powerfulwp, freemius
+Contributors: powerfulwp
 Donate link: https://powerfulwp.com
 Tags: delivery, courier, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 5.9
-Stable tag: 1.8.4
+Tested up to: 6.0
+Stable tag: 1.8.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -464,8 +464,17 @@ Not at all. This plugin is straightforward to use.
 * Dev: New function lddfw_get_map_language.
 * Dev: New function lddfw_get_map_center.
 
+= 1.8.6 =
+* Tweak: Premium - Added current week and last week dates to admin reports and driver panel.
+* Tweak: Premium - Added payment methods to reports.
+* Tweak: Premium - New driver commissions calculation: time, distance + time.
+* Tweak: Show custom order numbers on the driver panel.
+* Add: Loading indicator.
+* Add: Protected custom fields that start with Underscore can be written with brackets.
+* Fix: translation.
+
 == Upgrade Notice ==
-* Freemius SDK security fix.
+
 
 
 
