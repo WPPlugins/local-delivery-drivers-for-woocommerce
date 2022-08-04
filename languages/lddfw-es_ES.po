@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Local Delivery Drivers for WooCommerce Premium\n"
 "Report-Msgid-Bugs-To: BUG-EMAIL-ADDR <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: yyyy-mm-dd hh:mm+0000\n"
-"PO-Revision-Date: 2022-02-23 20:11+0000\n"
+"PO-Revision-Date: 2022-08-04 13:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
@@ -16,18 +16,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.5.4; wp-5.8.1"
+"X-Loco-Version: 2.5.4; wp-6.0.1"
 
-#: admin/class-lddfw-admin.php:2117
+#: admin/class-lddfw-admin.php:2140
 #, php-format
 msgid "%s minutes"
 msgstr ""
 
-#: includes/class-lddfw-orders.php:1051
+#: includes/class-lddfw-orders.php:1066
 msgid "<<"
 msgstr "<<"
 
-#: includes/class-lddfw-orders.php:1052
+#: includes/class-lddfw-orders.php:1067
 msgid ">>"
 msgstr ">>"
 
@@ -35,7 +35,7 @@ msgstr ">>"
 msgid "A new order has been assigned to you!"
 msgstr "¡Se te ha asignado un nuevo pedido!"
 
-#: includes/class-lddfw-password.php:229
+#: includes/class-lddfw-password.php:227
 msgid ""
 "A password reset link was sent. Click the link in the email to create a new "
 "password. If you do not receive an email within 5 minutes, please click on "
@@ -46,55 +46,55 @@ msgstr ""
 "correo electrónico en 5 minutos, haga clic en el botón Reenviar correo "
 "electrónico a continuación."
 
-#: includes/class-lddfw-application.php:81
+#: includes/class-lddfw-application.php:80
 msgid "A server error occurred and your email was not sent"
 msgstr "Se produjo un error en el servidor y no se envió su correo electrónico"
 
-#: admin/class-lddfw-admin.php:2051
+#: admin/class-lddfw-admin.php:2074
 msgid "About the driver tracking:"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3823
+#: admin/class-lddfw-admin.php:3945
 msgid "About the tracking page:"
 msgstr ""
 
-#: includes/class-lddfw-screens.php:778
+#: includes/class-lddfw-screens.php:790
 msgid "Access Denied, You do not have permissions to access this order"
 msgstr "Acceso denegado, no tiene permisos para acceder a este pedido"
 
-#: includes/class-lddfw-driver.php:718
+#: includes/class-lddfw-driver.php:728
 msgid "Account"
 msgstr "Cuenta"
 
-#: admin/class-lddfw-admin.php:3355
+#: admin/class-lddfw-admin.php:3470
 msgid "Active"
 msgstr "Activo"
 
-#: includes/class-lddfw-reports.php:469
+#: includes/class-lddfw-reports.php:575
 msgid "Active drivers"
 msgstr "Repartidores activos"
 
-#: includes/class-lddfw-order.php:853 includes/class-lddfw-order.php:903
+#: includes/class-lddfw-order.php:856 includes/class-lddfw-order.php:906
 msgid "Add"
 msgstr "Agregar"
 
-#: includes/class-lddfw-order.php:834
+#: includes/class-lddfw-order.php:837
 msgid "Add a photo to order."
 msgstr "Agregue una foto al pedido"
 
-#: includes/class-lddfw-order.php:884
+#: includes/class-lddfw-order.php:887
 msgid "Add a signature to order."
 msgstr "Agregue una firma al pedido."
 
-#: admin/class-lddfw-admin.php:2124
+#: admin/class-lddfw-admin.php:2147
 msgid "Add minutes to the estimated time of arrival."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1202
+#: admin/class-lddfw-admin.php:1208
 msgid "Add minutes to the ETA"
 msgstr ""
 
-#: includes/class-lddfw-order.php:713
+#: includes/class-lddfw-order.php:716
 msgid "Add more orders"
 msgstr ""
 
@@ -107,7 +107,7 @@ msgstr "Agregar nuevo"
 msgid "Add New Custom Fields"
 msgstr "Agregar nuevos campos personalizados"
 
-#: includes/class-lddfw-reports.php:470
+#: includes/class-lddfw-reports.php:576
 msgid "Add new driver"
 msgstr "Agregar nuevo repartidor"
 
@@ -119,19 +119,19 @@ msgstr "Agregar Artículo Nuevo"
 msgid "Add New section"
 msgstr "Agregar nueva sección"
 
-#: includes/class-lddfw-reports.php:481 includes/class-lddfw-reports.php:567
+#: includes/class-lddfw-reports.php:587 includes/class-lddfw-reports.php:673
 msgid "Address"
 msgstr "Dirección"
 
-#: includes/class-lddfw-driver.php:838
+#: includes/class-lddfw-driver.php:849
 msgid "Address 1 is empty."
 msgstr "La dirección 1 está vacía."
 
-#: includes/class-lddfw-driver.php:654 includes/class-lddfw-driver.php:656
+#: includes/class-lddfw-driver.php:664 includes/class-lddfw-driver.php:666
 msgid "Address line 1"
 msgstr "Dirección Línea 1"
 
-#: includes/class-lddfw-driver.php:660 includes/class-lddfw-driver.php:662
+#: includes/class-lddfw-driver.php:670 includes/class-lddfw-driver.php:672
 msgid "Address line 2"
 msgstr "Línea de dirección 2"
 
@@ -139,7 +139,7 @@ msgstr "Línea de dirección 2"
 msgid "All Custom Fields"
 msgstr "Todos los campos personalizados"
 
-#: includes/class-lddfw-reports.php:473
+#: includes/class-lddfw-reports.php:579
 msgid "All drivers"
 msgstr "Todos los repartidores"
 
@@ -151,7 +151,7 @@ msgstr "Todos los artículos"
 msgid "All Sections"
 msgstr "Todas las secciones"
 
-#: admin/class-lddfw-admin.php:2251
+#: admin/class-lddfw-admin.php:2290
 #, fuzzy
 #| msgid ""
 #| "Allow the customer to see the driver information on emails and on his "
@@ -163,7 +163,7 @@ msgstr ""
 "Permita que el cliente vea la información del repartidor en los correos "
 "electrónicos y en su cuenta."
 
-#: admin/class-lddfw-admin.php:2336
+#: admin/class-lddfw-admin.php:2375
 msgid "Allow the driver to see features on the drivers panel."
 msgstr ""
 "Permita que el repartidor vea las funciones en el Panel de Repartidores."
@@ -177,7 +177,7 @@ msgstr "Se produjo un error al enviar el correo."
 msgid "An error occurred."
 msgstr ""
 
-#: includes/class-lddfw-route.php:615 includes/class-lddfw-route.php:736
+#: includes/class-lddfw-route.php:615 includes/class-lddfw-route.php:738
 msgid "An unexpected error has occurred, please try again."
 msgstr "Se ha producido un error inesperado, inténtelo de nuevo."
 
@@ -185,35 +185,35 @@ msgstr "Se ha producido un error inesperado, inténtelo de nuevo."
 msgid "An unexpected error has occurred."
 msgstr "Ha ocurrido un error inesperado."
 
-#: admin/class-lddfw-admin.php:1468 admin/class-lddfw-admin.php:1526
+#: admin/class-lddfw-admin.php:1497 admin/class-lddfw-admin.php:1555
 msgid "API AUTH TOKEN"
 msgstr "TOKEN DE AUTORIZACIÓN DE API"
 
-#: admin/class-lddfw-admin.php:1460 admin/class-lddfw-admin.php:1518
+#: admin/class-lddfw-admin.php:1489 admin/class-lddfw-admin.php:1547
 msgid "API SID"
 msgstr "API SID"
 
-#: admin/class-lddfw-admin.php:2201 includes/class-lddfw-driver.php:570
+#: admin/class-lddfw-admin.php:2240 includes/class-lddfw-driver.php:580
 msgid "Apple Maps"
 msgstr "Apple Maps"
 
-#: index.php:238 includes/class-lddfw-order.php:1032
+#: index.php:238 includes/class-lddfw-order.php:1035
 msgid "Are you sure?"
 msgstr "¿Estás seguro?"
 
-#: includes/lddfw-metaboxes.php:138
+#: includes/lddfw-metaboxes.php:137
 msgid "Assign a driver"
 msgstr "Asignar un repartidor"
 
-#: admin/class-lddfw-admin.php:3587
+#: admin/class-lddfw-admin.php:3709
 msgid "Assign a driver to orders"
 msgstr "Asignar un repartidor a los pedidos"
 
-#: admin/class-lddfw-admin.php:1373
+#: admin/class-lddfw-admin.php:1394
 msgid "Assign Drivers to Orders"
 msgstr ""
 
-#: includes/class-lddfw-screens.php:564
+#: includes/class-lddfw-screens.php:565
 msgid "Assign orders to you"
 msgstr "Asignarle pedidos"
 
@@ -221,135 +221,139 @@ msgstr "Asignarle pedidos"
 msgid "Auto - Farthest / Last address on route."
 msgstr "Auto - Prueba de Velocidad / Última dirección en la ruta."
 
-#: admin/class-lddfw-admin.php:2382
+#: admin/class-lddfw-admin.php:2444
 msgid "Auto-assign by pickup city."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2381
+#: admin/class-lddfw-admin.php:2443
 msgid ""
 "Auto-assign by pickup zip code, city, state, country, and the number of "
 "orders each driver has."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2383
+#: admin/class-lddfw-admin.php:2445
 msgid "Auto-assign by shipping city or pickup city."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2380
+#: admin/class-lddfw-admin.php:2442
 msgid "Auto-assign by shipping city."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2379
+#: admin/class-lddfw-admin.php:2441
 msgid ""
 "Auto-assign by shipping zip code, city, state, country, and the number of "
 "orders each driver has."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2378
+#: admin/class-lddfw-admin.php:2440
 msgid "Auto-assign by the number of orders each driver has."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1396
+#: admin/class-lddfw-admin.php:1417
 msgid "Auto-assign delivery drivers"
 msgstr "Asignar repartidores automáticamente"
 
-#: admin/class-lddfw-admin.php:2408
+#: admin/class-lddfw-admin.php:2470
 msgid "Auto-assign drivers action  happen on processing status orders."
 msgstr ""
 "La acción de asignación automática de repartidores ocurre en el "
 "procesamiento de estado de pedido."
 
-#: admin/class-lddfw-admin.php:1403
+#: admin/class-lddfw-admin.php:1432
+msgid "Auto-assign drivers to suborders"
+msgstr ""
+
+#: admin/class-lddfw-admin.php:1424
 msgid "Auto-assign method"
 msgstr "Método de asignación automática"
 
-#: includes/class-lddfw-reports.php:482 includes/class-lddfw-reports.php:568
+#: includes/class-lddfw-reports.php:588 includes/class-lddfw-reports.php:674
 msgid "Availability"
 msgstr "Disponibilidad"
 
-#: includes/class-lddfw-driver.php:486 includes/class-lddfw-driver.php:495
-#: includes/class-lddfw-screens.php:333 includes/class-lddfw-screens.php:342
+#: includes/class-lddfw-driver.php:496 includes/class-lddfw-driver.php:505
+#: includes/class-lddfw-screens.php:334 includes/class-lddfw-screens.php:343
 msgid "Availability status"
 msgstr "Estado de Disponibilidad"
 
-#: admin/class-lddfw-admin.php:3366 includes/class-lddfw-driver.php:483
-#: includes/class-lddfw-driver.php:492 includes/class-lddfw-screens.php:330
-#: includes/class-lddfw-screens.php:339 includes/lddfw-metaboxes.php:145
+#: admin/class-lddfw-admin.php:3481 includes/class-lddfw-driver.php:493
+#: includes/class-lddfw-driver.php:502 includes/class-lddfw-screens.php:331
+#: includes/class-lddfw-screens.php:340 includes/lddfw-metaboxes.php:144
 msgid "Available"
 msgstr "Disponible"
 
-#: includes/class-lddfw-reports.php:586
+#: includes/class-lddfw-reports.php:692
 msgid "Availables"
 msgstr "Disponibles"
 
-#: includes/class-lddfw-password.php:234 includes/class-lddfw-password.php:287
+#: includes/class-lddfw-password.php:232 includes/class-lddfw-password.php:285
 msgid "Back to forgot password"
 msgstr "Volver a contraseña olvidada"
 
-#: includes/class-lddfw-application.php:115
-#: includes/class-lddfw-application.php:161
-#: includes/class-lddfw-password.php:164
+#: includes/class-lddfw-application.php:113
+#: includes/class-lddfw-application.php:159
+#: includes/class-lddfw-password.php:162
 msgid "Back to login"
 msgstr ""
 "Atrás para iniciar sesión\n"
 
-#: admin/class-lddfw-admin.php:3401 includes/class-lddfw-driver.php:553
+#: admin/class-lddfw-admin.php:3523 includes/class-lddfw-driver.php:563
 msgid "Bicycling"
 msgstr "En la Bicicleta"
 
-#: includes/class-lddfw-order.php:540
+#: includes/class-lddfw-order.php:543
 msgid "Billing Address"
 msgstr "Dirección de Envío"
 
-#: admin/class-lddfw-admin.php:1852
+#: admin/class-lddfw-admin.php:1875
 msgid "Billing Address 1"
 msgstr "Dirección de Envío 1"
 
-#: admin/class-lddfw-admin.php:1853
+#: admin/class-lddfw-admin.php:1876
 msgid "Billing Address 2"
 msgstr "Dirección de Envío 2"
 
-#: admin/class-lddfw-admin.php:1854
+#: admin/class-lddfw-admin.php:1877
 msgid "Billing City"
 msgstr "Ciudad de Facturación"
 
-#: admin/class-lddfw-admin.php:1851
+#: admin/class-lddfw-admin.php:1874
 msgid "Billing Company"
 msgstr "Compañía de Facturación"
 
-#: admin/class-lddfw-admin.php:1857
+#: admin/class-lddfw-admin.php:1880
 msgid "Billing Country"
 msgstr "País de Facturación"
 
-#: admin/class-lddfw-admin.php:1849
+#: admin/class-lddfw-admin.php:1872
 msgid "Billing First Name"
 msgstr "Nombre de Facturación"
 
-#: admin/class-lddfw-admin.php:1850
+#: admin/class-lddfw-admin.php:1873
 msgid "Billing Last Name"
 msgstr "Apellido de Facturación"
 
-#: admin/class-lddfw-admin.php:1858
+#: admin/class-lddfw-admin.php:1881
 msgid "Billing Phone"
 msgstr "Teléfono de Facturación"
 
-#: admin/class-lddfw-admin.php:1856
+#: admin/class-lddfw-admin.php:1879
 msgid "Billing Postcode"
 msgstr "Código Postal de Facturación"
 
-#: admin/class-lddfw-admin.php:1855
+#: admin/class-lddfw-admin.php:1878
 msgid "Billing State"
 msgstr "Estado de Cuenta"
 
-#: admin/class-lddfw-admin.php:2995 admin/class-lddfw-admin.php:2996
+#: admin/class-lddfw-admin.php:3108 admin/class-lddfw-admin.php:3109
 msgid "Branding"
 msgstr "Marca"
 
-#: admin/class-lddfw-admin.php:1613
+#: admin/class-lddfw-admin.php:1642
 msgid "Button background"
 msgstr "Fondo del botón"
 
-#: admin/class-lddfw-admin.php:1606
+#: admin/class-lddfw-admin.php:1635
 msgid "Button text color"
 msgstr "Color del texto del botón"
 
@@ -358,197 +362,197 @@ msgstr "Color del texto del botón"
 msgid "by %s"
 msgstr "por %s"
 
-#: includes/class-lddfw-order.php:388 includes/class-lddfw-order.php:422
-#: includes/class-lddfw-order.php:518
+#: includes/class-lddfw-order.php:391 includes/class-lddfw-order.php:425
+#: includes/class-lddfw-order.php:521
 msgid "Call"
 msgstr "Llamar"
 
-#: includes/class-lddfw-order.php:256
+#: includes/class-lddfw-order.php:259
 msgid "Call Dispatch"
 msgstr "Llamar a Central"
 
-#: includes/class-lddfw-driver.php:1100 includes/class-lddfw-driver.php:1115
+#: includes/class-lddfw-driver.php:1141 includes/class-lddfw-driver.php:1156
 msgid "Call driver"
 msgstr "Llamar al Repartidor"
 
-#: includes/class-lddfw-reports.php:587
+#: includes/class-lddfw-reports.php:693
 msgid "Can claim"
 msgstr "Puede reclamar"
 
-#: includes/class-lddfw-reports.php:587
+#: includes/class-lddfw-reports.php:693
 msgid "Can't claim"
 msgstr "No puedo reclamar"
 
-#: includes/class-lddfw-driver.php:738 includes/class-lddfw-order.php:719
-#: includes/class-lddfw-order.php:737 includes/class-lddfw-order.php:773
-#: includes/class-lddfw-order.php:1034 includes/class-lddfw-order.php:1109
+#: includes/class-lddfw-driver.php:748 includes/class-lddfw-order.php:722
+#: includes/class-lddfw-order.php:740 includes/class-lddfw-order.php:776
+#: includes/class-lddfw-order.php:1037 includes/class-lddfw-order.php:1137
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: admin/class-lddfw-admin.php:3586
+#: admin/class-lddfw-admin.php:3708
 msgid "Change status to"
 msgstr "Cambiar estado a"
 
-#: includes/class-lddfw-screens.php:565
+#: includes/class-lddfw-screens.php:566
 msgid "Choose orders and click on the Claim Orders button"
 msgstr "Elija pedidos y haga clic en el botón Reclamar Pedidos"
 
-#: includes/class-lddfw-screens.php:506
+#: includes/class-lddfw-screens.php:507
 msgid "Choose orders and click on the Out For Delivery button"
 msgstr "Elija pedidos y haga clic en el botón Salir a Entregar"
 
-#: admin/class-lddfw-admin.php:1987
+#: admin/class-lddfw-admin.php:2010
 msgid "Choose which orders the drivers will be able to claim."
 msgstr ""
 
-#: includes/class-lddfw-driver.php:666 includes/class-lddfw-driver.php:668
+#: includes/class-lddfw-driver.php:676 includes/class-lddfw-driver.php:678
 msgid "City"
 msgstr "Ciudad"
 
-#: includes/class-lddfw-driver.php:841
+#: includes/class-lddfw-driver.php:852
 msgid "City is empty."
 msgstr "Ciudad está vacía."
 
-#: includes/class-lddfw-order.php:767
+#: includes/class-lddfw-order.php:770
 msgid "Claim more orders"
 msgstr ""
 
-#: includes/class-lddfw-order.php:754
+#: includes/class-lddfw-order.php:757
 msgid "Claim Order"
 msgstr ""
 
-#: includes/class-lddfw-screens.php:554 includes/class-lddfw-screens.php:589
+#: includes/class-lddfw-screens.php:555 includes/class-lddfw-screens.php:590
 msgid "Claim Orders"
 msgstr "Pedidos en Reclamo"
 
-#: includes/class-lddfw-reports.php:483 includes/class-lddfw-reports.php:569
-#: includes/class-lddfw-screens.php:102 includes/class-lddfw-screens.php:418
+#: includes/class-lddfw-reports.php:589 includes/class-lddfw-reports.php:675
+#: includes/class-lddfw-screens.php:103 includes/class-lddfw-screens.php:419
 msgid "Claim orders"
 msgstr "Pedidos en Reclamo"
 
-#: admin/class-lddfw-admin.php:1388
+#: admin/class-lddfw-admin.php:1409
 msgid "Claim orders limitation"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2011
+#: admin/class-lddfw-admin.php:2034
 msgid "Claim orders option available for processing status orders."
 msgstr ""
 "Opción de pedidos en reclamo disponible para procesar pedidos de estado."
 
-#: includes/class-lddfw-order.php:732
+#: includes/class-lddfw-order.php:735
 msgid "Close"
 msgstr ""
 
-#: includes/class-lddfw-reports.php:362 includes/class-lddfw-reports.php:411
-#: includes/class-lddfw-reports.php:423 includes/class-lddfw-screens.php:707
+#: includes/class-lddfw-reports.php:441 includes/class-lddfw-reports.php:508
+#: includes/class-lddfw-reports.php:529 includes/class-lddfw-screens.php:719
 msgid "Commission"
 msgstr "Comisión"
 
-#: admin/class-lddfw-admin.php:1427
+#: admin/class-lddfw-admin.php:1456
 msgid "Commissions"
 msgstr ""
 
-#: includes/class-lddfw-driver.php:648 includes/class-lddfw-driver.php:650
+#: includes/class-lddfw-driver.php:658 includes/class-lddfw-driver.php:660
 msgid "Company"
 msgstr "Empresa"
 
-#: includes/class-lddfw-password.php:275
+#: includes/class-lddfw-password.php:273
 msgid "Confirm password"
 msgstr "Confirmar contraseña"
 
-#: includes/class-lddfw-driver.php:601
+#: includes/class-lddfw-driver.php:611
 msgid "Contact Info"
 msgstr "Datos de contacto"
 
-#: includes/class-lddfw-order.php:272
+#: includes/class-lddfw-order.php:275
 msgid "Coordinates:"
 msgstr "Coordenadas"
 
-#: includes/class-lddfw-driver.php:688
+#: includes/class-lddfw-driver.php:698
 msgid "Country / Region"
 msgstr "País / Región"
 
-#: includes/class-lddfw-driver.php:844
+#: includes/class-lddfw-driver.php:855
 msgid "Country is empty."
 msgstr "País está vacío."
 
-#: includes/class-lddfw-password.php:272
+#: includes/class-lddfw-password.php:270
 msgid "Create a new password."
 msgstr "Crear una nueva contraseña."
 
-#: includes/class-lddfw-reports.php:342
+#: includes/class-lddfw-reports.php:409
 msgid "Custom"
 msgstr "Personalizado"
 
 #: admin/class-lddfw-admin.php:824 admin/class-lddfw-admin.php:839
-#: admin/class-lddfw-admin.php:840 admin/class-lddfw-admin.php:3076
+#: admin/class-lddfw-admin.php:840 admin/class-lddfw-admin.php:3189
 msgid "Custom Fields"
 msgstr "Campos Personalizados"
 
-#: includes/class-lddfw-order.php:472
+#: includes/class-lddfw-order.php:475
 msgid "Customer"
 msgstr "Cliente"
 
-#: includes/class-lddfw-order.php:835
+#: includes/class-lddfw-order.php:838
 msgid "Customer and admin can view the photo at any time."
 msgstr "El cliente y el administrador pueden ver la foto en cualquier momento."
 
-#: includes/class-lddfw-order.php:885
+#: includes/class-lddfw-order.php:888
 msgid "Customer and admin can view the signature at any time."
 msgstr ""
 "El cliente y el administrador pueden ver la firma en cualquier momento."
 
-#: admin/class-lddfw-admin.php:1178
+#: admin/class-lddfw-admin.php:1184
 msgid "Customer permissions"
 msgstr "Permisos del cliente"
 
-#: admin/class-lddfw-admin.php:2182 admin/class-lddfw-admin.php:3383
-#: includes/class-lddfw-driver.php:539
+#: admin/class-lddfw-admin.php:2218 admin/class-lddfw-admin.php:3501
+#: includes/class-lddfw-driver.php:549
 msgid "Dark Mode"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3070 includes/class-lddfw-reports.php:436
-#: includes/class-lddfw-screens.php:95 includes/class-lddfw-screens.php:318
+#: admin/class-lddfw-admin.php:3183 includes/class-lddfw-reports.php:542
+#: includes/class-lddfw-screens.php:96 includes/class-lddfw-screens.php:319
 msgid "Dashboard"
 msgstr "Tablero"
 
-#: includes/class-lddfw-order.php:185
+#: includes/class-lddfw-order.php:188
 msgid "Date"
 msgstr "Fecha"
 
-#: includes/class-lddfw-reports.php:336
+#: includes/class-lddfw-reports.php:401
 msgid "Dates"
 msgstr "Fechas"
 
-#: admin/class-lddfw-admin.php:1891 admin/class-lddfw-admin.php:1917
-#: admin/class-lddfw-admin.php:1954 admin/class-lddfw-admin.php:2455
-#: admin/class-lddfw-admin.php:2542 admin/class-lddfw-admin.php:2644
-#: admin/class-lddfw-admin.php:2670 admin/class-lddfw-admin.php:2707
+#: admin/class-lddfw-admin.php:1914 admin/class-lddfw-admin.php:1940
+#: admin/class-lddfw-admin.php:1977 admin/class-lddfw-admin.php:2517
+#: admin/class-lddfw-admin.php:2604 admin/class-lddfw-admin.php:2706
+#: admin/class-lddfw-admin.php:2732 admin/class-lddfw-admin.php:2769
 msgid "Default template"
 msgstr "Plantilla predeterminada"
 
-#: admin/class-lddfw-admin.php:1742 admin/class-lddfw-admin.php:3449
+#: admin/class-lddfw-admin.php:1765 admin/class-lddfw-admin.php:3571
 msgid "Delete image"
 msgstr "Eliminar Imagen"
 
-#: includes/class-lddfw-order.php:676 includes/class-lddfw-screens.php:115
-#: includes/class-lddfw-screens.php:450 includes/class-lddfw-screens.php:615
+#: includes/class-lddfw-order.php:679 includes/class-lddfw-screens.php:116
+#: includes/class-lddfw-screens.php:451 includes/class-lddfw-screens.php:625
 msgid "Delivered"
 msgstr "Entregado"
 
-#: includes/class-lddfw-orders.php:1106 includes/lddfw-metaboxes.php:85
+#: includes/class-lddfw-orders.php:1121 includes/lddfw-metaboxes.php:84
 msgid "Delivered Date"
 msgstr "Fecha de Entrega"
 
-#: includes/class-lddfw-order.php:199
+#: includes/class-lddfw-order.php:202
 msgid "Delivered date"
 msgstr "Fecha de entrega"
 
-#: admin/class-lddfw-admin.php:1261
+#: admin/class-lddfw-admin.php:1267
 msgid "Delivered status"
 msgstr "Estado entregado"
 
-#: includes/class-lddfw-activator.php:97
+#: includes/class-lddfw-activator.php:96
 msgid "Delivered to the customer."
 msgstr "Entregado al cliente."
 
@@ -561,7 +565,7 @@ msgstr "Entregado hoy"
 msgid "Delivery Driver"
 msgstr "Panel de Repartidores"
 
-#: includes/class-lddfw-activator.php:68
+#: includes/class-lddfw-activator.php:67
 msgid "Delivery driver"
 msgstr ""
 
@@ -570,15 +574,15 @@ msgstr ""
 msgid "Delivery driver %1$s has been assigned to order %2$s"
 msgstr "El repartidor %1$s se ha asignado al pedido %2$s"
 
-#: admin/class-lddfw-admin.php:3504
+#: admin/class-lddfw-admin.php:3626
 msgid "Delivery driver address coordinates"
 msgstr ""
 
-#: includes/class-lddfw-application.php:76
+#: includes/class-lddfw-application.php:75
 msgid "Delivery Driver Application"
 msgstr "Aplicación de Repartidor"
 
-#: admin/class-lddfw-admin.php:1836
+#: admin/class-lddfw-admin.php:1859
 msgid "Delivery Driver First Name"
 msgstr "Nombre del Repartidor"
 
@@ -586,85 +590,89 @@ msgstr "Nombre del Repartidor"
 msgid "Delivery driver has been assigned to order."
 msgstr "El repartidor ha sido asignado al pedido."
 
-#: admin/class-lddfw-admin.php:3347
+#: admin/class-lddfw-admin.php:3462
 msgid "Delivery Driver Info"
 msgstr "Información del Repartidor"
 
-#: admin/class-lddfw-admin.php:1837
+#: admin/class-lddfw-admin.php:1860
 msgid "Delivery Driver Last Name"
 msgstr "Apellido del Repartidor"
 
-#: admin/class-lddfw-admin.php:1838
+#: admin/class-lddfw-admin.php:1861
 msgid "Delivery Driver Page"
 msgstr "Página del Repartidor"
 
-#: admin/class-lddfw-admin.php:3069
+#: admin/class-lddfw-admin.php:3182
 msgid "Delivery Drivers"
 msgstr "Repartidores"
 
-#: admin/class-lddfw-admin.php:1222
+#: admin/class-lddfw-admin.php:1228
 msgid "Delivery drivers page"
 msgstr "Página de repartidores"
 
-#: admin/class-lddfw-admin.php:3069
+#: admin/class-lddfw-admin.php:3182
 msgid "Delivery Drivers Settings"
 msgstr "Configuración de Repartidores"
 
-#: includes/class-lddfw-driver.php:475
+#: includes/class-lddfw-driver.php:485
 msgid "Delivery Settings"
 msgstr "Configuración de Repartidores"
 
-#: admin/class-lddfw-admin.php:1238
+#: admin/class-lddfw-admin.php:1244
 msgid "Delivery statuses"
 msgstr "Estados de entrega"
 
-#: admin/class-lddfw-admin.php:2153
+#: admin/class-lddfw-admin.php:2177
 msgid "Delivery total percentage"
 msgstr "Porcentaje total de entrega"
 
-#: admin/class-lddfw-admin.php:3089
+#: admin/class-lddfw-admin.php:3202
 msgid "Developed by"
 msgstr "Desarrollado por"
 
-#: includes/class-lddfw-order.php:147
+#: includes/class-lddfw-order.php:148
 msgid "Direction"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3983
+#: admin/class-lddfw-admin.php:4111
 msgid "Disable auto assign drivers for this method."
 msgstr "Desactive la asignación automática de repartidores para este método."
 
-#: includes/class-lddfw-order.php:1377
+#: admin/class-lddfw-admin.php:4116
+msgid "Disable claim orders for this method."
+msgstr ""
+
+#: includes/class-lddfw-order.php:1416
 msgid "Discount"
 msgstr "Descuento"
 
-#: admin/class-lddfw-admin.php:1308
+#: admin/class-lddfw-admin.php:1314
 msgid "Dispatch phone number"
 msgstr "Número de teléfono de la central"
 
-#: includes/class-lddfw-orders.php:448 includes/class-lddfw-orders.php:654
-#: includes/class-lddfw-orders.php:1103
+#: admin/class-lddfw-admin.php:2179 includes/class-lddfw-orders.php:448
+#: includes/class-lddfw-orders.php:654 includes/class-lddfw-orders.php:1118
 msgid "Distance"
 msgstr "Distancia"
 
-#: admin/class-lddfw-admin.php:2155
-msgid "Distance based pricing - mile / km x price"
-msgstr "Precio basado en la distancia - milla/km x precio"
+#: admin/class-lddfw-admin.php:2181
+msgid "Distance + Time"
+msgstr ""
 
 #: includes/class-lddfw-route.php:382
 msgid "Distance service returned an error status."
 msgstr "El servicio a distancia devolvió un estado de error."
 
-#: admin/class-lddfw-admin.php:3089
+#: admin/class-lddfw-admin.php:3202
 msgid "Documents"
 msgstr "Documentos"
 
-#: includes/class-lddfw-order.php:929 includes/class-lddfw-order.php:1108
+#: includes/class-lddfw-order.php:932 includes/class-lddfw-order.php:1136
 #: includes/class-lddfw-route.php:106
 msgid "Done"
 msgstr "Hecho"
 
-#: includes/class-lddfw-order.php:923
+#: includes/class-lddfw-order.php:926
 msgid "Draw signature"
 msgstr "Dibujar firma"
 
@@ -672,11 +680,11 @@ msgstr "Dibujar firma"
 msgid "Drive to the next delivery"
 msgstr "Ir hasta la próxima entrega"
 
-#: admin/class-lddfw-admin.php:3249 includes/class-lddfw-order.php:580
+#: admin/class-lddfw-admin.php:3362 includes/class-lddfw-order.php:583
 #: includes/class-lddfw-reports.php:205 includes/class-lddfw-reports.php:225
-#: includes/class-lddfw-reports.php:407 includes/class-lddfw-reports.php:419
-#: includes/class-lddfw-reports.php:561 includes/class-lddfw-reports.php:580
-#: includes/class-lddfw-route.php:1261 includes/lddfw-metaboxes.php:47
+#: includes/class-lddfw-reports.php:486 includes/class-lddfw-reports.php:516
+#: includes/class-lddfw-reports.php:667 includes/class-lddfw-reports.php:686
+#: includes/class-lddfw-route.php:1264 includes/lddfw-metaboxes.php:47
 msgid "Driver"
 msgstr "Repartidor"
 
@@ -691,12 +699,12 @@ msgstr "El repartidor %s cambió el estado del pedido"
 msgid "Driver %s note"
 msgstr "Nota del repartidor %s"
 
-#: admin/class-lddfw-admin.php:3350
+#: admin/class-lddfw-admin.php:3465
 msgid "Driver account status"
 msgstr ""
 "Estado de cuenta del repartidor\n"
 
-#: includes/class-lddfw-application.php:145
+#: includes/class-lddfw-application.php:143
 msgid "Driver Application"
 msgstr "Aplicación de Repartidor"
 
@@ -717,15 +725,15 @@ msgid_plural "Driver Assigned <span class=\"count\">(%s)</span>"
 msgstr[0] "Repartidor Asignado <span class=\"count\">(%s)</span>"
 msgstr[1] "Repartidores Asignados <span class=\"count\">(%s)</span>"
 
-#: admin/class-lddfw-admin.php:1245
+#: admin/class-lddfw-admin.php:1251
 msgid "Driver assigned status"
 msgstr "Estado del repartidor asignado"
 
-#: admin/class-lddfw-admin.php:3361
+#: admin/class-lddfw-admin.php:3476
 msgid "Driver availability"
 msgstr "Repartidor Disponible"
 
-#: admin/class-lddfw-admin.php:3412
+#: admin/class-lddfw-admin.php:3534
 msgid "Driver can claim orders"
 msgstr "El repartidor puede reclamar pedidos"
 
@@ -739,20 +747,20 @@ msgstr "El repartidor cambió el estado del pedido"
 msgid "Driver Commission"
 msgstr "Comisión del Repartidor"
 
-#: admin/class-lddfw-admin.php:1434
+#: admin/class-lddfw-admin.php:1463
 msgid "Driver commissions"
 msgstr "Comisiones del Repartidor"
 
-#: includes/class-lddfw-driver.php:1071 includes/class-lddfw-driver.php:1073
+#: includes/class-lddfw-driver.php:1112 includes/class-lddfw-driver.php:1114
 msgid "Driver details"
 msgstr "Información del Repartidor"
 
-#: includes/lddfw-metaboxes.php:78
+#: includes/lddfw-metaboxes.php:77
 msgid "Driver Note"
 msgstr "Nota del Repartidor"
 
-#: admin/class-lddfw-admin.php:596 admin/class-lddfw-admin.php:3911
-#: admin/class-lddfw-admin.php:3936 includes/class-lddfw-order.php:607
+#: admin/class-lddfw-admin.php:596 admin/class-lddfw-admin.php:4033
+#: admin/class-lddfw-admin.php:4058 includes/class-lddfw-order.php:610
 #: public/class-lddfw-public.php:144
 #: woocommerce/emails/admin-delivered-order.php:43
 #: woocommerce/emails/customer-failed-delivery-order.php:47
@@ -761,65 +769,65 @@ msgstr "Nota del Repartidor"
 msgid "Driver note"
 msgstr "Nota del repartidor"
 
-#: includes/class-lddfw-driver.php:811
+#: includes/class-lddfw-driver.php:822
 msgid "Driver number is empty."
 msgstr "Número de repartidor está vacío."
 
 #: admin/class-lddfw-admin.php:936 admin/class-lddfw-admin.php:951
-#: admin/class-lddfw-admin.php:952 admin/class-lddfw-admin.php:3077
+#: admin/class-lddfw-admin.php:952 admin/class-lddfw-admin.php:3190
 msgid "Driver Pages"
 msgstr "Nombre del Repartidor"
 
-#: admin/class-lddfw-admin.php:3372
+#: admin/class-lddfw-admin.php:3487
 msgid "Driver panel theme"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1342
+#: admin/class-lddfw-admin.php:1348
 msgid "Driver permissions"
 msgstr "Permisos del repartidor"
 
-#: admin/class-lddfw-admin.php:3432
+#: admin/class-lddfw-admin.php:3554
 msgid "Driver Photo"
 msgstr "Foto del Repartidor"
 
-#: admin/class-lddfw-admin.php:1186
+#: admin/class-lddfw-admin.php:1192
 msgid "Driver tracking"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1194
+#: admin/class-lddfw-admin.php:1200
 msgid "Driver tracking interval"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3868 includes/class-lddfw-reports.php:140
-#: includes/class-lddfw-reports.php:223 includes/class-lddfw-reports.php:358
-#: includes/class-lddfw-reports.php:419 includes/class-lddfw-reports.php:478
-#: includes/class-lddfw-reports.php:578
+#: admin/class-lddfw-admin.php:3990 includes/class-lddfw-reports.php:140
+#: includes/class-lddfw-reports.php:223 includes/class-lddfw-reports.php:427
+#: includes/class-lddfw-reports.php:516 includes/class-lddfw-reports.php:584
+#: includes/class-lddfw-reports.php:684
 msgid "Drivers"
 msgstr "Repartidores"
 
-#: includes/lddfw-metaboxes.php:154
+#: includes/lddfw-metaboxes.php:153
 msgid "drivers"
 msgstr "repartidores"
 
-#: admin/class-lddfw-admin.php:3766
+#: admin/class-lddfw-admin.php:3888
 msgid "Drivers app"
 msgstr "APP de Repartidores"
 
-#: admin/class-lddfw-admin.php:2784
+#: admin/class-lddfw-admin.php:2897
 msgid "Drivers can call this number if they have questions about orders."
 msgstr ""
 "Los repartidores pueden llamar a este número si tienen preguntas sobre los "
 "pedidos."
 
-#: admin/class-lddfw-admin.php:1380
+#: admin/class-lddfw-admin.php:1401
 msgid "Drivers can claim orders"
 msgstr "Los repartidores pueden reclamar pedidos"
 
-#: includes/class-lddfw-reports.php:333
+#: includes/class-lddfw-reports.php:398
 msgid "Drivers commissions"
 msgstr "Comisiones de repartidores"
 
-#: admin/class-lddfw-admin.php:1561
+#: admin/class-lddfw-admin.php:1590
 msgid "Drivers initial screen"
 msgstr "Pantalla inicial de repartidores"
 
@@ -827,27 +835,27 @@ msgstr "Pantalla inicial de repartidores"
 msgid "Drivers orders"
 msgstr "Pedidos de repartidores"
 
-#: admin/class-lddfw-admin.php:1320
+#: admin/class-lddfw-admin.php:1326
 msgid "Drivers Panel"
 msgstr ""
 
-#: includes/class-lddfw-route.php:989
+#: includes/class-lddfw-route.php:991
 msgid "Drivers Routes"
 msgstr "Rutas de los Repartidores"
 
-#: admin/class-lddfw-admin.php:2977 admin/class-lddfw-admin.php:2978
+#: admin/class-lddfw-admin.php:3090 admin/class-lddfw-admin.php:3091
 msgid "Drivers settings"
 msgstr "Configuración de repartidores"
 
-#: admin/class-lddfw-admin.php:3399 includes/class-lddfw-driver.php:551
+#: admin/class-lddfw-admin.php:3521 includes/class-lddfw-driver.php:561
 msgid "Driving"
 msgstr "Conduciendo"
 
-#: admin/class-lddfw-admin.php:1674 admin/class-lddfw-admin.php:3544
+#: admin/class-lddfw-admin.php:1700 admin/class-lddfw-admin.php:3666
 msgid "e.g. -122.478611"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1657 admin/class-lddfw-admin.php:3529
+#: admin/class-lddfw-admin.php:1686 admin/class-lddfw-admin.php:3651
 msgid "e.g. 37.819722"
 msgstr ""
 
@@ -867,17 +875,17 @@ msgstr "Editar sección"
 msgid "Either the email or password you entered is invalid."
 msgstr "El correo electrónico o la contraseña que ingresaste no son válidos."
 
-#: includes/class-lddfw-application.php:151 includes/class-lddfw-login.php:69
-#: includes/class-lddfw-password.php:155 includes/class-lddfw-reports.php:480
-#: includes/class-lddfw-reports.php:566
+#: includes/class-lddfw-application.php:149 includes/class-lddfw-login.php:69
+#: includes/class-lddfw-password.php:153 includes/class-lddfw-reports.php:586
+#: includes/class-lddfw-reports.php:672
 msgid "Email"
 msgstr "Correo electrónico"
 
-#: includes/class-lddfw-driver.php:722
+#: includes/class-lddfw-driver.php:732
 msgid "Email address"
 msgstr "Dirección de correo electrónico"
 
-#: includes/class-lddfw-driver.php:826
+#: includes/class-lddfw-driver.php:837
 msgid "Email exist for another user."
 msgstr "El correo electrónico existe para otro usuario."
 
@@ -885,11 +893,11 @@ msgstr "El correo electrónico existe para otro usuario."
 msgid "Email field is empty."
 msgstr "El campo de correo electrónico está vacío."
 
-#: includes/class-lddfw-application.php:74
+#: includes/class-lddfw-application.php:73
 msgid "Email is invalid."
 msgstr "El correo electrónico es invalido."
 
-#: admin/class-lddfw-admin.php:3825
+#: admin/class-lddfw-admin.php:3947
 msgid ""
 "Email/SMS/WhatsApp sends the tracking URL. Please add the following "
 "[tracking_url] tag to the message."
@@ -900,11 +908,15 @@ msgstr ""
 msgid "Email: %s"
 msgstr "Correo Electrónico: %s"
 
-#: admin/class-lddfw-admin.php:1982
+#: admin/class-lddfw-admin.php:2005
 msgid "Enable all orders"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2428
+#: admin/class-lddfw-admin.php:2397
+msgid "Enable auto-assign drivers to suborders if they exist."
+msgstr ""
+
+#: admin/class-lddfw-admin.php:2490
 msgid ""
 "Enable auto-assigns and claim orders options for orders that contain virtual "
 "items."
@@ -912,40 +924,40 @@ msgstr ""
 "Habilite las opciones de asignación automática y reclamo de pedidos para "
 "pedidos que contengan artículos virtuales."
 
-#: admin/class-lddfw-admin.php:2406
+#: admin/class-lddfw-admin.php:2468
 msgid "Enable auto-assigns delivery drivers."
 msgstr "Habilite la asignación automática de repartidores."
 
-#: admin/class-lddfw-admin.php:2048
+#: admin/class-lddfw-admin.php:2071
 msgid "Enable driver tracking."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2009
+#: admin/class-lddfw-admin.php:2032
 msgid "Enable drivers to claim orders"
 msgstr "Permitir a los repartidores reclamar pedidos"
 
-#: admin/class-lddfw-admin.php:2357
+#: admin/class-lddfw-admin.php:2418
 msgid "Enable new drivers application form."
 msgstr "Habilite el formulario de solicitud de nuevos repartidores."
 
-#: admin/class-lddfw-admin.php:1984
+#: admin/class-lddfw-admin.php:2007
 msgid "Enable orders that pickup city is the same as driver city"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1985
+#: admin/class-lddfw-admin.php:2008
 msgid ""
 "Enable orders that pickup city or shipping city is the same as driver city"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1983
+#: admin/class-lddfw-admin.php:2006
 msgid "Enable orders that shipping city is the same as driver city"
 msgstr ""
 
-#: includes/class-lddfw-driver.php:724
+#: includes/class-lddfw-driver.php:734
 msgid "Enter email"
 msgstr "Ingrese correo electrónico"
 
-#: includes/class-lddfw-driver.php:735
+#: includes/class-lddfw-driver.php:745
 msgid "Enter password"
 msgstr "Introducir la contraseña"
 
@@ -953,13 +965,13 @@ msgstr "Introducir la contraseña"
 msgid "Enter your details below to continue."
 msgstr "Ingrese sus datos a continuación para continuar."
 
-#: includes/class-lddfw-password.php:152
+#: includes/class-lddfw-password.php:150
 msgid "Enter your email, and we'll email you a link to change your password."
 msgstr ""
 "Ingrese su correo electrónico y le enviaremos un enlace para cambiar su "
 "contraseña."
 
-#: includes/functions.php:643
+#: includes/functions.php:677
 msgid "Estimated time of arrival"
 msgstr "Tiempo estimado de llegada"
 
@@ -969,16 +981,16 @@ msgstr "Tiempo estimado de llegada"
 msgid "Estimated time of arrival: %s"
 msgstr "Hora estimada de llegada: %s"
 
-#: admin/class-lddfw-admin.php:1923 admin/class-lddfw-admin.php:2676
+#: admin/class-lddfw-admin.php:1946 admin/class-lddfw-admin.php:2738
 msgid "ETA"
 msgstr "ETA"
 
-#: admin/class-lddfw-admin.php:2082
+#: admin/class-lddfw-admin.php:2105
 #, php-format
 msgid "Every %s seconds"
 msgstr ""
 
-#: includes/lddfw-metaboxes.php:92
+#: includes/lddfw-metaboxes.php:91
 msgid "Failed Attempt Date"
 msgstr "Fecha de Intento Fallido"
 
@@ -986,11 +998,11 @@ msgstr "Fecha de Intento Fallido"
 msgid "Failed Date"
 msgstr "Fecha Fallida"
 
-#: includes/class-lddfw-order.php:193
+#: includes/class-lddfw-order.php:196
 msgid "Failed date"
 msgstr "Fecha fallida"
 
-#: index.php:89 admin/class-lddfw-admin.php:1357
+#: index.php:89 admin/class-lddfw-admin.php:1378
 #: includes/class-lddfw-reports.php:66 includes/class-lddfw-reports.php:119
 #: includes/class-lddfw-reports.php:145 includes/class-lddfw-reports.php:213
 msgid "Failed delivery"
@@ -1008,11 +1020,11 @@ msgid_plural "Failed Delivery Attempt <span class=\"count\">(%s)</span>"
 msgstr[0] "Intento de Entrega Fallido <span class=\"count\">(%s)</span>"
 msgstr[1] "Intentos de Entrega Fallidos <span class=\"count\">(%s)</span>"
 
-#: admin/class-lddfw-admin.php:1269
+#: admin/class-lddfw-admin.php:1275
 msgid "Failed delivery attempt status"
 msgstr "Estado de intento de entrega fallido"
 
-#: includes/class-lddfw-activator.php:94
+#: includes/class-lddfw-activator.php:93
 msgid "Failed delivery attempt."
 msgstr "Intento de entrega fallido."
 
@@ -1049,9 +1061,9 @@ msgstr "Error al enviar SMS, el proveedor de SMS no es compatible."
 msgid "Failed to send SMS, the SMS text is missing."
 msgstr "Error al enviar SMS, falta el texto del SMS."
 
-#: includes/class-lddfw-whatsapp.php:176
+#: includes/class-lddfw-whatsapp.php:175
 #, php-format
-msgid "Failed to send WhatsApp to %s, status %s"
+msgid "Failed to send WhatsApp to %1$s, status %2$s"
 msgstr ""
 
 #: includes/class-lddfw-whatsapp.php:47
@@ -1082,7 +1094,7 @@ msgstr ""
 msgid "Failed to send WhatsApp, the WhatsApp text is missing."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3860
+#: admin/class-lddfw-admin.php:3982
 msgid "Filter By"
 msgstr "Filtrado por"
 
@@ -1090,38 +1102,38 @@ msgstr "Filtrado por"
 msgid "Finish planning route"
 msgstr "Terminar ruta de planificación"
 
-#: includes/class-lddfw-driver.php:636 includes/class-lddfw-driver.php:638
+#: includes/class-lddfw-driver.php:646 includes/class-lddfw-driver.php:648
 msgid "First name"
 msgstr "Nombre"
 
-#: includes/class-lddfw-driver.php:829
+#: includes/class-lddfw-driver.php:840
 msgid "First name is empty."
 msgstr "Nombre está vacío."
 
-#: admin/class-lddfw-admin.php:2152
+#: admin/class-lddfw-admin.php:2176
 msgid "Fixed Price"
 msgstr "Precio Fijo"
 
-#: admin/class-lddfw-admin.php:2619
+#: admin/class-lddfw-admin.php:2681
 #, php-format
 msgid ""
 "For more information about how to create a WhatsApp account %1$sclick "
 "here%2$s."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2516
+#: admin/class-lddfw-admin.php:2578
 #, php-format
 msgid ""
 "For more information about how to create an SMS account %1$sclick here%2$s."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2062
+#: admin/class-lddfw-admin.php:2085
 #, php-format
 msgid ""
 "For more information about the tracking page, please %1$sclick here%2$s."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3826
+#: admin/class-lddfw-admin.php:3948
 msgid ""
 "For the tracking map, please enable Geocoding API on both google API keys."
 msgstr ""
@@ -1130,44 +1142,44 @@ msgstr ""
 msgid "Forgot password?"
 msgstr "¿Se te olvidó tu contraseña?"
 
-#: includes/class-lddfw-password.php:151
+#: includes/class-lddfw-password.php:149
 msgid "Forgot your password?"
 msgstr ""
 "¿Olvidaste tu contraseña?\n"
 
-#: includes/class-lddfw-reports.php:347
+#: includes/class-lddfw-reports.php:414 includes/class-lddfw-reports.php:419
 msgid "From"
 msgstr "Desde"
 
-#: includes/class-lddfw-driver.php:1000
+#: includes/class-lddfw-driver.php:1003
 msgid "from pickup address."
 msgstr "desde la dirección de recogida."
 
-#: includes/class-lddfw-application.php:149
+#: includes/class-lddfw-application.php:147
 msgid "Full name"
 msgstr "Nombre completo"
 
-#: admin/class-lddfw-admin.php:2959
+#: admin/class-lddfw-admin.php:3072
 msgid "General Settings"
 msgstr "Configuración General"
 
-#: admin/class-lddfw-admin.php:2968 admin/class-lddfw-admin.php:2969
+#: admin/class-lddfw-admin.php:3081 admin/class-lddfw-admin.php:3082
 msgid "General settings"
 msgstr "Configuración general"
 
-#: includes/class-lddfw-order.php:833 includes/class-lddfw-order.php:883
+#: includes/class-lddfw-order.php:836 includes/class-lddfw-order.php:886
 msgid "Get proof of delivery."
 msgstr "Obtenga comprobante de entrega."
 
-#: includes/class-lddfw-screens.php:227
+#: includes/class-lddfw-screens.php:228
 msgid "Get started"
 msgstr "Ingresar"
 
-#: admin/class-lddfw-admin.php:3423
+#: admin/class-lddfw-admin.php:3545
 msgid "Give the driver permission to claim orders."
 msgstr "Dar permiso al repartidor para reclamar pedidos."
 
-#: admin/class-lddfw-admin.php:1230
+#: admin/class-lddfw-admin.php:1236
 msgid "Google API key"
 msgstr "Clave de API de Google"
 
@@ -1175,14 +1187,18 @@ msgstr "Clave de API de Google"
 msgid "Google API key not exists."
 msgstr "La clave de API de Google no existe."
 
-#: admin/class-lddfw-admin.php:1635 admin/class-lddfw-admin.php:2202
-#: includes/class-lddfw-driver.php:571
+#: admin/class-lddfw-admin.php:1664 admin/class-lddfw-admin.php:2241
+#: includes/class-lddfw-driver.php:581
 msgid "Google Maps"
 msgstr "Google Maps"
 
-#: includes/class-lddfw-route.php:1004
+#: includes/class-lddfw-route.php:1006
 msgid "Google maps not showing – missing key."
 msgstr "No se muestran los mapas de Google - falta la clave."
+
+#: includes/class-lddfw-order.php:1064
+msgid "Got it"
+msgstr "Entiendo"
 
 #: woocommerce/emails/driver-assigned-order-admin.php:27
 #: woocommerce/emails/driver-assigned-order-vendor.php:37
@@ -1207,15 +1223,15 @@ msgstr "Hola %s,"
 msgid "Home"
 msgstr "Inicio"
 
-#: index.php:240 includes/class-lddfw-route.php:1017 includes/functions.php:865
+#: index.php:240 includes/class-lddfw-route.php:1019 includes/functions.php:906
 msgid "hour"
 msgstr "hora"
 
-#: index.php:241 includes/class-lddfw-route.php:1018 includes/functions.php:862
+#: index.php:241 includes/class-lddfw-route.php:1020 includes/functions.php:903
 msgid "hours"
 msgstr "horas"
 
-#: includes/class-lddfw-driver.php:479 includes/class-lddfw-screens.php:326
+#: includes/class-lddfw-driver.php:489 includes/class-lddfw-screens.php:327
 msgid "I am"
 msgstr "Yo estoy"
 
@@ -1225,7 +1241,7 @@ msgstr ""
 "Si esto fue un error, simplemente ignore este correo electrónico y no "
 "sucederá nada."
 
-#: admin/class-lddfw-admin.php:2795
+#: admin/class-lddfw-admin.php:2908
 #, php-format
 msgid ""
 "In order to use the Google Maps API, we need to create two keys for "
@@ -1236,27 +1252,27 @@ msgstr ""
 "fines de restricción de la aplicación. %1$s Para obtener más información "
 "sobre cómo crear la clave de la API de Google %2$sclic aquí%3$s."
 
-#: includes/class-lddfw-activator.php:93
+#: includes/class-lddfw-activator.php:92
 msgid "Incorrect address."
 msgstr "Dirección incorrecta."
 
-#: includes/class-lddfw-order.php:182
+#: includes/class-lddfw-order.php:185
 msgid "Info"
 msgstr "Información"
 
-#: includes/class-lddfw-screens.php:140 includes/class-lddfw-screens.php:813
+#: includes/class-lddfw-screens.php:141 includes/class-lddfw-screens.php:825
 msgid "Information"
 msgstr "Información"
 
-#: includes/class-lddfw-order.php:1230
+#: includes/class-lddfw-order.php:1269
 msgid "Item"
 msgstr "Artículo"
 
-#: includes/class-lddfw-activator.php:96
+#: includes/class-lddfw-activator.php:95
 msgid "Item damaged."
 msgstr "Artículo dañado."
 
-#: includes/class-lddfw-activator.php:95
+#: includes/class-lddfw-activator.php:94
 msgid "Item Lost."
 msgstr "Articulo Perdido."
 
@@ -1294,7 +1310,7 @@ msgstr ""
 msgid "Just to let you know &mdash; your order #%s is out for delivery."
 msgstr "Solo para informarle &mdash; su pedido #%s está listo para la entrega."
 
-#: admin/class-lddfw-admin.php:2802
+#: admin/class-lddfw-admin.php:2915
 #, fuzzy
 #| msgid ""
 #| "Key for Maps Directions API and Distance Matrix API. ( Application "
@@ -1306,7 +1322,7 @@ msgstr ""
 "Clave para la API de Maps Directions y la API de Distance Matrix. "
 "(Restricciones de la aplicación: direcciones IP)"
 
-#: admin/class-lddfw-admin.php:2798
+#: admin/class-lddfw-admin.php:2911
 #, fuzzy
 #| msgid ""
 #| "Key for Maps Embed API and Maps JavaScript API, Directions API. ( "
@@ -1318,19 +1334,23 @@ msgstr ""
 "Clave para Maps Embed API y Maps JavaScript API, Directions API. "
 "(Restricciones de la aplicación: referencias HTTP"
 
-#: includes/class-lddfw-reports.php:341 includes/class-lddfw-screens.php:626
+#: includes/class-lddfw-reports.php:408 includes/class-lddfw-screens.php:638
 msgid "Last month"
 msgstr "El mes pasado"
 
-#: includes/class-lddfw-driver.php:642 includes/class-lddfw-driver.php:644
+#: includes/class-lddfw-driver.php:652 includes/class-lddfw-driver.php:654
 msgid "Last name"
 msgstr "Apellido"
 
-#: includes/class-lddfw-driver.php:832
+#: includes/class-lddfw-driver.php:843
 msgid "Last name is empty."
 msgstr "Apellido está vacío."
 
-#: admin/class-lddfw-admin.php:1292 admin/class-lddfw-admin.php:3522
+#: includes/class-lddfw-reports.php:406 includes/class-lddfw-screens.php:636
+msgid "Last week"
+msgstr ""
+
+#: admin/class-lddfw-admin.php:1298 admin/class-lddfw-admin.php:3644
 msgid "Latitude"
 msgstr ""
 
@@ -1362,39 +1382,39 @@ msgstr "LDDFW - Se ha iniciado la entrega de su pedido"
 msgid "LDDFW - The Driver has been Claimed an Order"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3516
+#: admin/class-lddfw-admin.php:3638
 msgid "Leave blank for auto-filling."
 msgstr ""
 
-#: includes/class-lddfw-activator.php:98
+#: includes/class-lddfw-activator.php:97
 msgid "Left at the front door."
 msgstr "En la puerta principal."
 
-#: includes/class-lddfw-activator.php:99
+#: includes/class-lddfw-activator.php:98
 msgid "Left with the neighbor."
 msgstr "Con el vecino."
 
-#: admin/class-lddfw-admin.php:3472 admin/class-lddfw-admin.php:3479
-#: includes/class-lddfw-driver.php:590 includes/class-lddfw-driver.php:592
+#: admin/class-lddfw-admin.php:3594 admin/class-lddfw-admin.php:3601
+#: includes/class-lddfw-driver.php:600 includes/class-lddfw-driver.php:602
 msgid "License Plate"
 msgstr "Matrícula"
 
-#: admin/class-lddfw-admin.php:2181 admin/class-lddfw-admin.php:3382
-#: includes/class-lddfw-driver.php:538
+#: admin/class-lddfw-admin.php:2217 admin/class-lddfw-admin.php:3500
+#: includes/class-lddfw-driver.php:548
 msgid "Light Mode"
 msgstr ""
 
-#: includes/class-lddfw-application.php:158 includes/class-lddfw-driver.php:759
-#: includes/class-lddfw-login.php:76 includes/class-lddfw-password.php:161
-#: includes/class-lddfw-screens.php:535 includes/class-lddfw-screens.php:591
+#: includes/class-lddfw-application.php:156 includes/class-lddfw-driver.php:769
+#: includes/class-lddfw-login.php:76 includes/class-lddfw-password.php:159
+#: includes/class-lddfw-screens.php:536 includes/class-lddfw-screens.php:592
 msgid "Loading"
 msgstr "Cargando"
 
-#: includes/class-lddfw-order.php:808
+#: includes/class-lddfw-order.php:811
 msgid "Loading next delivery"
 msgstr "Cargando próxima entrega"
 
-#: index.php:8 admin/class-lddfw-admin.php:3845
+#: index.php:8 admin/class-lddfw-admin.php:3967
 msgid ""
 "Local delivery drivers for WooCommerce is a WooCommerce add-on, you must "
 "activate a WooCommerce on your site."
@@ -1402,72 +1422,80 @@ msgstr ""
 "Los controladores de entrega local para WooCommerce son un complemento de "
 "WooCommerce, debe activar un WooCommerce en su sitio."
 
-#: includes/class-lddfw-order.php:1388
+#: includes/class-lddfw-order.php:1427
 msgid "Local pickup"
 msgstr "Recogida local"
 
-#: includes/class-lddfw-screens.php:162 includes/class-lddfw-screens.php:163
+#: includes/class-lddfw-screens.php:163 includes/class-lddfw-screens.php:164
 msgid "Log out"
 msgstr "Cerrar sesión"
 
 #: includes/class-lddfw-login.php:64 includes/class-lddfw-login.php:72
-#: includes/class-lddfw-password.php:199
+#: includes/class-lddfw-password.php:197
 msgid "Login"
 msgstr "Iniciar sesión"
 
-#: admin/class-lddfw-admin.php:1568
+#: admin/class-lddfw-admin.php:1597
 msgid "Logo"
 msgstr "Logo"
 
-#: admin/class-lddfw-admin.php:1300 admin/class-lddfw-admin.php:3537
+#: admin/class-lddfw-admin.php:1306 admin/class-lddfw-admin.php:3659
 msgid "Longitude"
 msgstr ""
 
-#: includes/class-lddfw-order.php:306
+#: includes/class-lddfw-order.php:309
 msgid "Map"
 msgstr "Mapa"
 
-#: includes/class-lddfw-screens.php:505
+#: includes/class-lddfw-screens.php:506
 msgid "Mark orders as out for delivery"
 msgstr "Marcar pedidos como listos para entrega"
 
-#: includes/class-lddfw-application.php:152
+#: includes/class-lddfw-application.php:150
 msgid "Message"
 msgstr "Mensaje"
 
-#: index.php:242 includes/class-lddfw-route.php:1019 includes/functions.php:868
+#: admin/class-lddfw-admin.php:2179 admin/class-lddfw-admin.php:2181
+msgid "mile / km"
+msgstr ""
+
+#: index.php:242 includes/class-lddfw-route.php:1021 includes/functions.php:909
 msgid "mins"
 msgstr "minutos"
+
+#: admin/class-lddfw-admin.php:2180 admin/class-lddfw-admin.php:2181
+msgid "minute"
+msgstr ""
 
 #: includes/class-lddfw-order.php:124 includes/class-lddfw-tracking.php:207
 msgid "Minutes"
 msgstr ""
 
-#: includes/class-lddfw-order.php:592 includes/class-lddfw-order.php:915
+#: includes/class-lddfw-order.php:595 includes/class-lddfw-order.php:918
 msgid "Name"
 msgstr "Nombre"
 
-#: includes/class-lddfw-order.php:326 includes/class-lddfw-order.php:333
-#: includes/class-lddfw-order.php:340 includes/class-lddfw-order.php:393
-#: includes/class-lddfw-order.php:396 includes/class-lddfw-order.php:399
-#: includes/class-lddfw-order.php:451 includes/class-lddfw-order.php:454
-#: includes/class-lddfw-order.php:457
+#: includes/class-lddfw-order.php:329 includes/class-lddfw-order.php:336
+#: includes/class-lddfw-order.php:343 includes/class-lddfw-order.php:396
+#: includes/class-lddfw-order.php:399 includes/class-lddfw-order.php:402
+#: includes/class-lddfw-order.php:454 includes/class-lddfw-order.php:457
+#: includes/class-lddfw-order.php:460
 msgid "Navigate"
 msgstr "Navegar"
 
-#: includes/class-lddfw-screens.php:274
+#: includes/class-lddfw-screens.php:275
 msgid "Navigate with Waze, Apple Maps, or Google Maps."
 msgstr "Navega con Waze, Apple Maps o Google Maps."
 
-#: admin/class-lddfw-admin.php:1335 includes/class-lddfw-driver.php:566
+#: admin/class-lddfw-admin.php:1341 includes/class-lddfw-driver.php:576
 msgid "Navigation APP"
 msgstr "APP de Navegación"
 
-#: includes/class-lddfw-order.php:1442
+#: includes/class-lddfw-order.php:1481
 msgid "Net Total"
 msgstr "Total Neto"
 
-#: includes/class-lddfw-application.php:77
+#: includes/class-lddfw-application.php:76
 msgid "New Delivery Driver Application"
 msgstr "Nueva Aplicación de Repartidor"
 
@@ -1475,46 +1503,50 @@ msgstr "Nueva Aplicación de Repartidor"
 msgid "New Driver? Apply for Delivery Driver."
 msgstr "Repartidor nuevo? Solicitar Ser Repartidor"
 
-#: admin/class-lddfw-admin.php:1411
+#: admin/class-lddfw-admin.php:1440
 msgid "New drivers application form"
 msgstr "Formulario de solicitud de nuevos repartidores"
 
-#: includes/class-lddfw-password.php:274
+#: includes/class-lddfw-password.php:272
 msgid "New password"
 msgstr ""
 "Nueva contraseña\n"
 
-#: includes/class-lddfw-password.php:113
+#: includes/class-lddfw-password.php:112
 msgid "New password and confirm password do not match."
 msgstr ""
 "La contraseña nueva y la contraseña de confirmación no coinciden.\n"
 
-#: admin/class-lddfw-admin.php:3420
+#: admin/class-lddfw-admin.php:3542
 msgid "No"
 msgstr "No"
 
-#: includes/class-lddfw-reports.php:492
+#: includes/class-lddfw-reports.php:598
 msgid "No drivers"
 msgstr "Sin repartidores"
 
 #: includes/class-lddfw-reports.php:88 includes/class-lddfw-reports.php:167
-#: includes/class-lddfw-reports.php:381
+#: includes/class-lddfw-reports.php:461
 msgid "No orders"
 msgstr "Sin pedidos"
 
-#: includes/class-lddfw-route.php:638
+#: includes/class-lddfw-reports.php:392
+msgid "No payment"
+msgstr ""
+
+#: includes/class-lddfw-route.php:640
 msgid "no route could be found between the origin and address."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2112
+#: admin/class-lddfw-admin.php:2135
 msgid "None"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3353
+#: admin/class-lddfw-admin.php:3468
 msgid "Not active"
 msgstr "No activo"
 
-#: includes/class-lddfw-order.php:677
+#: includes/class-lddfw-order.php:680
 msgid "Not Delivered"
 msgstr "No Entregado"
 
@@ -1528,8 +1560,8 @@ msgstr "Extraviado"
 msgid "Not found in Trash"
 msgstr "No encontrado en la Papelera"
 
-#: includes/class-lddfw-order.php:976 includes/class-lddfw-order.php:1055
-#: includes/class-lddfw-order.php:1149
+#: includes/class-lddfw-order.php:537 includes/class-lddfw-order.php:979
+#: includes/class-lddfw-order.php:1085 includes/class-lddfw-order.php:1188
 msgid "Note"
 msgstr "Nota"
 
@@ -1537,7 +1569,7 @@ msgstr "Nota"
 msgid "Note to the driver"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3770 includes/class-lddfw-reports.php:606
+#: admin/class-lddfw-admin.php:3892 includes/class-lddfw-reports.php:712
 #, php-format
 msgid ""
 "Notice: If you want to be logged in as an administrator and to check the "
@@ -1551,11 +1583,19 @@ msgstr ""
 "administración y el panel de repartidores para que funcione correctamente. "
 "%3$s"
 
-#: includes/class-lddfw-order.php:1033
+#: admin/class-lddfw-admin.php:2177
+msgid "of delivery price"
+msgstr ""
+
+#: admin/class-lddfw-admin.php:2178
+msgid "of order total"
+msgstr ""
+
+#: includes/class-lddfw-order.php:1036
 msgid "Ok"
 msgstr "Ok"
 
-#: admin/class-lddfw-admin.php:3357
+#: admin/class-lddfw-admin.php:3472
 msgid "Only drivers with active accounts can access the drivers' panel."
 msgstr ""
 "Solo los repartidores con cuentas activas pueden acceder al Panel de "
@@ -1570,9 +1610,9 @@ msgid "Optimize route, please wait..."
 msgstr "Optimice la ruta, espere..."
 
 #: includes/class-lddfw-orders.php:444 includes/class-lddfw-orders.php:650
-#: includes/class-lddfw-orders.php:729 includes/class-lddfw-orders.php:967
-#: includes/class-lddfw-orders.php:1100 includes/class-lddfw-route.php:638
-#: includes/class-lddfw-route.php:644 includes/class-lddfw-screens.php:763
+#: includes/class-lddfw-orders.php:729 includes/class-lddfw-orders.php:982
+#: includes/class-lddfw-orders.php:1115 includes/class-lddfw-route.php:640
+#: includes/class-lddfw-route.php:646 includes/class-lddfw-screens.php:775
 msgid "Order #"
 msgstr "Pedido #"
 
@@ -1593,27 +1633,27 @@ msgstr "Se ha entregado el pedido #%s:"
 msgid "Order #{order_number}"
 msgstr "Pedido #{order_number}"
 
-#: admin/class-lddfw-admin.php:921 includes/class-lddfw-order.php:556
+#: admin/class-lddfw-admin.php:921 includes/class-lddfw-order.php:559
 msgid "Order - Billing Address"
 msgstr "Pedido: Dirección de Facturación"
 
-#: admin/class-lddfw-admin.php:920 includes/class-lddfw-order.php:503
+#: admin/class-lddfw-admin.php:920 includes/class-lddfw-order.php:506
 msgid "Order - Customer"
 msgstr "Pedido - Cliente"
 
-#: admin/class-lddfw-admin.php:918 includes/class-lddfw-order.php:239
+#: admin/class-lddfw-admin.php:918 includes/class-lddfw-order.php:242
 msgid "Order - Info"
 msgstr "Pedido - Información"
 
-#: admin/class-lddfw-admin.php:922 includes/class-lddfw-order.php:437
+#: admin/class-lddfw-admin.php:922 includes/class-lddfw-order.php:440
 msgid "Order - Pickup"
 msgstr "Pedido - Recogida"
 
-#: admin/class-lddfw-admin.php:919 includes/class-lddfw-order.php:289
+#: admin/class-lddfw-admin.php:919 includes/class-lddfw-order.php:292
 msgid "Order - Shipping Address"
 msgstr "Pedido - Dirección de Envío"
 
-#: admin/class-lddfw-admin.php:1844
+#: admin/class-lddfw-admin.php:1867
 msgid "Order Amount"
 msgstr "Total de la Orden"
 
@@ -1621,11 +1661,11 @@ msgstr "Total de la Orden"
 msgid "Order Assigned"
 msgstr "Pedido Asignado"
 
-#: admin/class-lddfw-admin.php:1842
+#: admin/class-lddfw-admin.php:1865
 msgid "Order Create Date"
 msgstr "Fecha de Creación del Pedido"
 
-#: admin/class-lddfw-admin.php:1845
+#: admin/class-lddfw-admin.php:1868
 msgid "Order Currency"
 msgstr "Moneda del Pedido"
 
@@ -1634,37 +1674,37 @@ msgid "Order Delivered"
 msgstr "Pedido Entregado"
 
 #: includes/class-lddfw-orders.php:443 includes/class-lddfw-orders.php:649
-#: includes/class-lddfw-orders.php:733 includes/class-lddfw-orders.php:966
-#: includes/class-lddfw-orders.php:1099
+#: includes/class-lddfw-orders.php:733 includes/class-lddfw-orders.php:981
+#: includes/class-lddfw-orders.php:1114
 msgid "Order details"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1841
+#: admin/class-lddfw-admin.php:1864
 msgid "Order Id"
 msgstr "Pedido ID"
 
-#: admin/class-lddfw-admin.php:1277
+#: admin/class-lddfw-admin.php:1283
 msgid "Order processing status"
 msgstr "Estado del procesamiento de pedidos"
 
-#: admin/class-lddfw-admin.php:1843
+#: admin/class-lddfw-admin.php:1866
 msgid "Order Status"
 msgstr "Estado del Pedido"
 
-#: admin/class-lddfw-admin.php:2154
+#: admin/class-lddfw-admin.php:2178
 msgid "Order total percentage"
 msgstr "Porcentaje total del pedido"
 
-#: includes/class-lddfw-reports.php:359 includes/class-lddfw-reports.php:408
-#: includes/class-lddfw-reports.php:420 includes/class-lddfw-screens.php:677
+#: includes/class-lddfw-reports.php:428 includes/class-lddfw-reports.php:487
+#: includes/class-lddfw-reports.php:517 includes/class-lddfw-screens.php:689
 msgid "Orders"
 msgstr "Pedidos"
 
-#: admin/class-lddfw-admin.php:917 includes/class-lddfw-orders.php:939
+#: admin/class-lddfw-admin.php:917 includes/class-lddfw-orders.php:954
 msgid "Orders - Claim Orders"
 msgstr "Pedidos - Pedidos en Reclamación"
 
-#: admin/class-lddfw-admin.php:916 includes/class-lddfw-orders.php:1028
+#: admin/class-lddfw-admin.php:916 includes/class-lddfw-orders.php:1043
 msgid "Orders - Delivered"
 msgstr "Pedidos - Entregados"
 
@@ -1680,7 +1720,7 @@ msgstr "Pedidos: Entrega Fallida"
 msgid "Orders - Out for Delivery"
 msgstr "Pedidos - En Proceso de Entrega"
 
-#: includes/class-lddfw-reports.php:409 includes/class-lddfw-reports.php:421
+#: includes/class-lddfw-reports.php:506 includes/class-lddfw-reports.php:527
 msgid "Orders Price"
 msgstr "Precio de Pedidos"
 
@@ -1692,7 +1732,7 @@ msgstr "Pedidos asignados correctamente a usted."
 msgid "Orders successfully marked as out for delivery."
 msgstr "Pedidos marcados correctamente en proceso de entrega."
 
-#: includes/class-lddfw-reports.php:360 includes/class-lddfw-screens.php:688
+#: includes/class-lddfw-reports.php:439 includes/class-lddfw-screens.php:700
 msgid "Orders Total"
 msgstr "Total de Pedidos"
 
@@ -1700,15 +1740,15 @@ msgstr "Total de Pedidos"
 msgid "Orders without drivers"
 msgstr "Pedidos sin repartidores"
 
-#: includes/class-lddfw-route.php:644
+#: includes/class-lddfw-route.php:646
 msgid "origin and/or address could not be geocoded."
 msgstr ""
 
-#: includes/class-lddfw-order.php:1007
+#: includes/class-lddfw-order.php:1010
 msgid "Other"
 msgstr "Otro"
 
-#: includes/class-lddfw-order.php:1194
+#: includes/class-lddfw-order.php:1233
 msgid "Other issues."
 msgstr "Otros asuntos."
 
@@ -1716,10 +1756,10 @@ msgstr "Otros asuntos."
 msgid "Out for Delivery"
 msgstr "Salir a Entregar"
 
-#: index.php:88 admin/class-lddfw-admin.php:3570
-#: includes/class-lddfw-order.php:699 includes/class-lddfw-reports.php:64
+#: index.php:88 admin/class-lddfw-admin.php:3692
+#: includes/class-lddfw-order.php:702 includes/class-lddfw-reports.php:64
 #: includes/class-lddfw-reports.php:117 includes/class-lddfw-reports.php:143
-#: includes/class-lddfw-reports.php:211 includes/class-lddfw-screens.php:533
+#: includes/class-lddfw-reports.php:211 includes/class-lddfw-screens.php:534
 msgid "Out for delivery"
 msgstr "Salir a entregar"
 
@@ -1730,15 +1770,15 @@ msgid_plural "Out for Delivery <span class=\"count\">(%s)</span>"
 msgstr[0] "Salir a Entregar <span class=\"count\">(%s)</span>"
 msgstr[1] "Salidas a Entregar <span class=\"count\">(%s)</span>"
 
-#: admin/class-lddfw-admin.php:1253
+#: admin/class-lddfw-admin.php:1259
 msgid "Out for delivery status"
 msgstr "Estado de pedidos por entregar"
 
-#: admin/class-lddfw-admin.php:1591
+#: admin/class-lddfw-admin.php:1620
 msgid "Page background"
 msgstr "Fondo de la página"
 
-#: includes/class-lddfw-driver.php:535
+#: includes/class-lddfw-driver.php:545
 msgid "Panel Theme"
 msgstr ""
 
@@ -1746,7 +1786,7 @@ msgstr ""
 msgid "Parent Rule"
 msgstr "Regla Principal"
 
-#: includes/class-lddfw-driver.php:730 includes/class-lddfw-login.php:70
+#: includes/class-lddfw-driver.php:740 includes/class-lddfw-login.php:70
 msgid "Password"
 msgstr "Contraseña"
 
@@ -1754,30 +1794,30 @@ msgstr "Contraseña"
 msgid "Password reset"
 msgstr "Restablecimiento de contraseña"
 
-#: admin/class-lddfw-admin.php:1847
+#: admin/class-lddfw-admin.php:1870
 msgid "Payment Method"
 msgstr "Método de Pago"
 
-#: includes/class-lddfw-order.php:206
+#: includes/class-lddfw-order.php:209
 msgid "Payment method"
 msgstr "Método de pago"
 
-#: includes/class-lddfw-application.php:150 includes/class-lddfw-order.php:384
-#: includes/class-lddfw-order.php:417 includes/class-lddfw-order.php:478
+#: includes/class-lddfw-application.php:148 includes/class-lddfw-order.php:387
+#: includes/class-lddfw-order.php:420 includes/class-lddfw-order.php:481
 #: includes/class-lddfw-reports.php:141 includes/class-lddfw-reports.php:209
-#: includes/class-lddfw-reports.php:479 includes/class-lddfw-reports.php:565
+#: includes/class-lddfw-reports.php:585 includes/class-lddfw-reports.php:671
 msgid "Phone"
 msgstr "Teléfono"
 
-#: includes/class-lddfw-driver.php:835
+#: includes/class-lddfw-driver.php:846
 msgid "Phone is empty."
 msgstr "Teléfono está vacío."
 
-#: includes/class-lddfw-driver.php:709 includes/class-lddfw-driver.php:711
+#: includes/class-lddfw-driver.php:719 includes/class-lddfw-driver.php:721
 msgid "Phone number"
 msgstr "Número de teléfono"
 
-#: admin/class-lddfw-admin.php:2481
+#: admin/class-lddfw-admin.php:2543
 msgid ""
 "Phone number to send SMS should be in the following format (+)(country code)"
 "(area code)(phone number) e.g +15024658206"
@@ -1786,16 +1826,16 @@ msgstr ""
 "(código de país) (código de área) (número de teléfono), por ejemplo, "
 "+15024658206"
 
-#: admin/class-lddfw-admin.php:2568
+#: admin/class-lddfw-admin.php:2630
 msgid ""
 "Phone number to send WhatsApp should be in the following format (+)(country "
 "code)(area code)(phone number) e.g +15024658206"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3927 admin/class-lddfw-admin.php:3949
-#: includes/class-lddfw-driver.php:606 includes/class-lddfw-order.php:630
-#: includes/class-lddfw-order.php:845 includes/class-lddfw-order.php:1069
-#: includes/lddfw-metaboxes.php:113 public/class-lddfw-public.php:163
+#: admin/class-lddfw-admin.php:4049 admin/class-lddfw-admin.php:4071
+#: includes/class-lddfw-driver.php:616 includes/class-lddfw-order.php:633
+#: includes/class-lddfw-order.php:848 includes/class-lddfw-order.php:1099
+#: includes/lddfw-metaboxes.php:112 public/class-lddfw-public.php:163
 #: woocommerce/emails/admin-delivered-order.php:59
 #: woocommerce/emails/customer-failed-delivery-order.php:63
 #: woocommerce/emails/plain/admin-delivered-order.php:54
@@ -1807,19 +1847,19 @@ msgstr "Foto"
 msgid "Pickup"
 msgstr "Recogida"
 
-#: includes/class-lddfw-order.php:367
+#: includes/class-lddfw-order.php:370
 msgid "Pickup Address"
 msgstr "Dirección de Recogida"
 
-#: admin/class-lddfw-admin.php:3504
+#: admin/class-lddfw-admin.php:3626
 msgid "Pickup address coordinates"
 msgstr ""
 
-#: includes/class-lddfw-route.php:97 includes/class-lddfw-screens.php:271
+#: includes/class-lddfw-route.php:97 includes/class-lddfw-screens.php:272
 msgid "Plan your route"
 msgstr "Planifica tu ruta"
 
-#: includes/class-lddfw-screens.php:272
+#: includes/class-lddfw-screens.php:273
 msgid "Plan your Route by Distance or Manually."
 msgstr "Planifique su ruta por distancia o manualmente."
 
@@ -1831,22 +1871,34 @@ msgstr ""
 msgid "Please choose the orders."
 msgstr "Elija los pedidos."
 
-#: includes/class-lddfw-password.php:197
+#: includes/class-lddfw-password.php:195
 msgid "Please click on the login button to login with your new password"
 msgstr ""
 "Haga clic en el botón de inicio de sesión para iniciar sesión con su nueva "
 "contraseña"
 
-#: includes/class-lddfw-application.php:146
+#: includes/class-lddfw-application.php:144
 msgid "Please fill out the form below, and we will contact you shortly."
 msgstr ""
 "Complete el siguiente formulario y nos comunicaremos con usted a la brevedad."
 
-#: admin/class-lddfw-admin.php:2089
+#: admin/class-lddfw-admin.php:2112
 msgid ""
 "Please note that shorter tracking intervals will drain the driver battery "
 "far quicker and makes more requests to your server."
 msgstr ""
+
+#: includes/class-lddfw-order.php:1150
+msgid "Please take a photo as proof of delivery."
+msgstr "Por favor tome una foto como prueba de entrega."
+
+#: includes/class-lddfw-order.php:1151
+msgid "Please take a photo or signature as proof of delivery."
+msgstr "Por favor tome una foto o firma como prueba de entrega."
+
+#: includes/class-lddfw-order.php:1149
+msgid "Please take the customer's signature as proof of delivery."
+msgstr "Por favor tome la firma del cliente como prueba de entrega."
 
 #: includes/class-lddfw-route.php:90
 msgid "Please wait..."
@@ -1872,53 +1924,57 @@ msgctxt "Post Type Singular Name"
 msgid "Driver Page"
 msgstr "Página del Repartidor"
 
-#: includes/class-lddfw-driver.php:672 includes/class-lddfw-driver.php:674
+#: includes/class-lddfw-driver.php:682 includes/class-lddfw-driver.php:684
 msgid "Postcode / ZIP"
 msgstr "Código Postal / ZIP"
 
-#: admin/class-lddfw-admin.php:3089
+#: admin/class-lddfw-admin.php:3202
 msgid "Premium"
 msgstr "Premium"
 
-#: local-delivery-drivers-for-wooCommerce.php:240
-#: local-delivery-drivers-for-wooCommerce.php:280 includes/functions.php:521
-#: includes/functions.php:525
+#: local-delivery-drivers-for-wooCommerce.php:189
+#: local-delivery-drivers-for-wooCommerce.php:229 includes/functions.php:555
+#: includes/functions.php:559
 msgid "Premium Feature"
 msgstr "Característica Premium"
 
-#: includes/class-lddfw-order.php:1226
+#: includes/class-lddfw-order.php:1265
 msgid "Products"
 msgstr "Productos"
+
+#: admin/class-lddfw-admin.php:1356
+msgid "Proof of delivery"
+msgstr ""
 
 #: includes/class-lddfw-reports.php:62 includes/class-lddfw-reports.php:112
 msgid "Ready for claim"
 msgstr "Listo para reclamar"
 
-#: admin/class-lddfw-admin.php:1350
+#: admin/class-lddfw-admin.php:1371
 msgid "Ready notes for the drivers"
 msgstr "Notas listas para los repartidores"
 
-#: includes/class-lddfw-order.php:1441
+#: includes/class-lddfw-order.php:1480
 msgid "Refund"
 msgstr "Reembolso"
 
-#: includes/class-lddfw-activator.php:92
+#: includes/class-lddfw-activator.php:91
 msgid "Refused by the recipient."
 msgstr "Rechazado por el destinatario."
 
-#: admin/class-lddfw-admin.php:3072 includes/class-lddfw-reports.php:453
+#: admin/class-lddfw-admin.php:3185 includes/class-lddfw-reports.php:559
 msgid "Reports"
 msgstr "Reportes"
 
-#: includes/class-lddfw-password.php:231
+#: includes/class-lddfw-password.php:229
 msgid "Resend email"
 msgstr "Reenviar correo electrónico"
 
-#: includes/class-lddfw-password.php:228
+#: includes/class-lddfw-password.php:226
 msgid "Reset password"
 msgstr "Restablecer la contraseña"
 
-#: includes/class-lddfw-route.php:838
+#: includes/class-lddfw-route.php:840
 msgid "Route"
 msgstr "Ruta"
 
@@ -1926,7 +1982,7 @@ msgstr "Ruta"
 msgid "Route Destination"
 msgstr "Ruta Destino"
 
-#: includes/class-lddfw-route.php:1077
+#: includes/class-lddfw-route.php:1079
 msgid "Route on map"
 msgstr "Ruta en el mapa"
 
@@ -1934,7 +1990,7 @@ msgstr "Ruta en el mapa"
 msgid "Route Origin"
 msgstr "Ruta de Origen"
 
-#: admin/class-lddfw-admin.php:3071
+#: admin/class-lddfw-admin.php:3184
 msgid "Routes"
 msgstr "Rutas"
 
@@ -1966,96 +2022,96 @@ msgstr ""
 "navegador y el mismo dispositivo. Si desea trabajar en ambos paneles, "
 "intente trabajar con dos navegadores diferentes."
 
-#: admin/class-lddfw-admin.php:2151
+#: admin/class-lddfw-admin.php:2175
 msgid "Select"
 msgstr "Seleccionar"
 
-#: admin/class-lddfw-admin.php:1741 admin/class-lddfw-admin.php:3448
+#: admin/class-lddfw-admin.php:1764 admin/class-lddfw-admin.php:3570
 msgid "Select a image"
 msgstr "Seleccionar una imagen"
 
-#: includes/class-lddfw-driver.php:690
+#: includes/class-lddfw-driver.php:700
 msgid "Select Country / Region"
 msgstr "Seleccionar País / Región"
 
-#: includes/class-lddfw-driver.php:700
+#: includes/class-lddfw-driver.php:710
 msgid "Select State / County"
 msgstr "Seleccionar Estado / Provincia"
 
-#: includes/class-lddfw-application.php:154
-#: includes/class-lddfw-password.php:157 includes/class-lddfw-password.php:279
-#: includes/class-lddfw-password.php:283 includes/class-lddfw-reports.php:350
+#: includes/class-lddfw-application.php:152
+#: includes/class-lddfw-password.php:155 includes/class-lddfw-password.php:277
+#: includes/class-lddfw-password.php:281 includes/class-lddfw-reports.php:417
 msgid "Send"
 msgstr "Enviar"
 
-#: includes/class-lddfw-driver.php:732
+#: includes/class-lddfw-driver.php:742
 msgid "Set New Password"
 msgstr "Establecer Nueva Contraseña"
 
-#: admin/class-lddfw-admin.php:3073 includes/class-lddfw-screens.php:119
-#: includes/class-lddfw-screens.php:120 includes/class-lddfw-screens.php:794
+#: admin/class-lddfw-admin.php:3186 includes/class-lddfw-screens.php:120
+#: includes/class-lddfw-screens.php:121 includes/class-lddfw-screens.php:806
 msgid "Settings"
 msgstr "Configuraciones"
 
-#: includes/class-lddfw-order.php:1408
+#: includes/class-lddfw-order.php:1447
 msgid "Shipping"
 msgstr "Envío"
 
-#: includes/class-lddfw-order.php:268
+#: includes/class-lddfw-order.php:271
 msgid "Shipping Address"
 msgstr "Dirección de Envío"
 
-#: admin/class-lddfw-admin.php:1863
+#: admin/class-lddfw-admin.php:1886
 msgid "Shipping Address 1"
 msgstr "Dirección de Envío 1"
 
-#: admin/class-lddfw-admin.php:1864
+#: admin/class-lddfw-admin.php:1887
 msgid "Shipping Address 2"
 msgstr "Dirección de Envío 2"
 
-#: admin/class-lddfw-admin.php:1865
+#: admin/class-lddfw-admin.php:1888
 msgid "Shipping City"
 msgstr "Ciudad de Envío"
 
-#: admin/class-lddfw-admin.php:1862
+#: admin/class-lddfw-admin.php:1885
 msgid "Shipping Company"
 msgstr "Compañía de Envíos"
 
-#: admin/class-lddfw-admin.php:1868
+#: admin/class-lddfw-admin.php:1891
 msgid "Shipping Country"
 msgstr "País de Envío"
 
-#: admin/class-lddfw-admin.php:1860
+#: admin/class-lddfw-admin.php:1883
 msgid "Shipping First Name"
 msgstr "Nombre de Envío"
 
-#: admin/class-lddfw-admin.php:1861
+#: admin/class-lddfw-admin.php:1884
 msgid "Shipping Last Name"
 msgstr "Apellido de Envío"
 
-#: admin/class-lddfw-admin.php:1846
+#: admin/class-lddfw-admin.php:1869
 msgid "Shipping Method"
 msgstr "Método de Envío"
 
-#: admin/class-lddfw-admin.php:1867
+#: admin/class-lddfw-admin.php:1890
 msgid "Shipping Postcode"
 msgstr "Código Postal de Envío"
 
-#: includes/class-lddfw-reports.php:410 includes/class-lddfw-reports.php:422
+#: includes/class-lddfw-reports.php:507 includes/class-lddfw-reports.php:528
 msgid "Shipping Price"
 msgstr "Precio de Envío"
 
-#: admin/class-lddfw-admin.php:1866
+#: admin/class-lddfw-admin.php:1889
 msgid "Shipping State"
 msgstr "Estado de Envío"
 
-#: includes/class-lddfw-reports.php:361 includes/class-lddfw-screens.php:696
+#: includes/class-lddfw-reports.php:440 includes/class-lddfw-screens.php:708
 msgid "Shipping Total"
 msgstr "Total de Envío"
 
-#: admin/class-lddfw-admin.php:3918 admin/class-lddfw-admin.php:3942
-#: includes/class-lddfw-order.php:619 includes/class-lddfw-order.php:896
-#: includes/class-lddfw-order.php:1062 includes/lddfw-metaboxes.php:103
+#: admin/class-lddfw-admin.php:4040 admin/class-lddfw-admin.php:4064
+#: includes/class-lddfw-order.php:622 includes/class-lddfw-order.php:899
+#: includes/class-lddfw-order.php:1092 includes/lddfw-metaboxes.php:102
 #: public/class-lddfw-public.php:154
 #: woocommerce/emails/admin-delivered-order.php:50
 #: woocommerce/emails/customer-failed-delivery-order.php:54
@@ -2064,7 +2120,11 @@ msgstr "Total de Envío"
 msgid "Signature"
 msgstr "Firma"
 
-#: includes/class-lddfw-order.php:1318
+#: admin/class-lddfw-admin.php:1363
+msgid "Signature & Photo"
+msgstr ""
+
+#: includes/class-lddfw-order.php:1357
 msgid "SKU:"
 msgstr ""
 
@@ -2073,48 +2133,48 @@ msgstr ""
 msgid "SMS has been sent successfully to %s"
 msgstr "El SMS se ha enviado correctamente a %s"
 
-#: admin/class-lddfw-admin.php:1534
+#: admin/class-lddfw-admin.php:1563
 msgid "SMS phone number"
 msgstr "Número de teléfono SMS"
 
-#: admin/class-lddfw-admin.php:1510
+#: admin/class-lddfw-admin.php:1539
 msgid "SMS provider"
 msgstr "Proveedor de SMS"
 
-#: admin/class-lddfw-admin.php:1503
+#: admin/class-lddfw-admin.php:1532
 msgid "SMS Settings"
 msgstr "Configuración de SMS"
 
-#: admin/class-lddfw-admin.php:2983 admin/class-lddfw-admin.php:2984
+#: admin/class-lddfw-admin.php:3096 admin/class-lddfw-admin.php:3097
 msgid "SMS settings"
 msgstr "Configuración de SMS"
 
-#: admin/class-lddfw-admin.php:1890 admin/class-lddfw-admin.php:1916
-#: admin/class-lddfw-admin.php:1953 admin/class-lddfw-admin.php:2454
+#: admin/class-lddfw-admin.php:1913 admin/class-lddfw-admin.php:1939
+#: admin/class-lddfw-admin.php:1976 admin/class-lddfw-admin.php:2516
 msgid "SMS template"
 msgstr "Plantilla de SMS"
 
-#: admin/class-lddfw-admin.php:1950
+#: admin/class-lddfw-admin.php:1973
 msgid "SMS to customer when delivery has been started."
 msgstr "Enviar SMS al cliente cuando se ha iniciado la entrega."
 
-#: admin/class-lddfw-admin.php:1887
+#: admin/class-lddfw-admin.php:1910
 msgid "SMS to customer when order is out for delivery."
 msgstr "SMS al cliente cuando el pedido está listo para la entrega."
 
-#: admin/class-lddfw-admin.php:1913
+#: admin/class-lddfw-admin.php:1936
 msgid "SMS to customer when the driver started the delivery."
 msgstr "SMS al cliente cuando el repartidor inició la entrega."
 
-#: admin/class-lddfw-admin.php:1550
+#: admin/class-lddfw-admin.php:1579
 msgid "SMS to the customer"
 msgstr "SMS al cliente"
 
-#: admin/class-lddfw-admin.php:2451
+#: admin/class-lddfw-admin.php:2513
 msgid "SMS to the delivery driver when a new order is assigned."
 msgstr "SMS al repartidor cuando se asigna un nuevo pedido."
 
-#: admin/class-lddfw-admin.php:1542
+#: admin/class-lddfw-admin.php:1571
 msgid "SMS to the driver"
 msgstr "SMS al repartidor"
 
@@ -2123,43 +2183,55 @@ msgid "Someone requested that the password be reset for the following account:"
 msgstr ""
 "Alguien solicitó que se restableciera la contraseña de la siguiente cuenta:"
 
-#: includes/class-lddfw-order.php:661
+#: includes/class-lddfw-order.php:664
 msgid "Start Delivery"
 msgstr "Iniciar Entrega"
 
-#: includes/class-lddfw-driver.php:698 includes/class-lddfw-driver.php:705
+#: includes/class-lddfw-driver.php:708 includes/class-lddfw-driver.php:715
 msgid "State / County"
 msgstr "Estado / Provincia"
 
-#: includes/class-lddfw-order.php:188
+#: includes/class-lddfw-order.php:191
 msgid "Status"
 msgstr "Estado"
 
-#: admin/class-lddfw-admin.php:1285
+#: admin/class-lddfw-admin.php:1291
 msgid "Store address coordinates"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1839
+#: admin/class-lddfw-admin.php:1862
 msgid "Store Name"
 msgstr "Nombre de la Tienda"
 
-#: includes/class-lddfw-order.php:171
+#: includes/class-lddfw-order.php:174
 msgid "Store note:"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1583
+#: admin/class-lddfw-admin.php:1612
 msgid "Subtitle"
 msgstr "Subtitular"
 
-#: admin/class-lddfw-admin.php:1365
+#: admin/class-lddfw-admin.php:1386
 msgid "Successful delivery"
 msgstr "Entrega exitosa"
 
-#: includes/class-lddfw-driver.php:929
+#: includes/class-lddfw-driver.php:939
 msgid "Successfully updated."
 msgstr "Actualizado exitosamente."
 
-#: admin/class-lddfw-admin.php:1599
+#: admin/class-lddfw-admin.php:2816
+msgid "Taking a customer's signature for proof of delivery is mandatory."
+msgstr ""
+
+#: admin/class-lddfw-admin.php:2827
+msgid "Taking a photo for proof of delivery is mandatory."
+msgstr ""
+
+#: admin/class-lddfw-admin.php:2838
+msgid "Taking a photo or signature for proof of delivery is mandatory."
+msgstr ""
+
+#: admin/class-lddfw-admin.php:1628
 msgid "Text color"
 msgstr "Color de texto"
 
@@ -2169,7 +2241,7 @@ msgstr "Color de texto"
 msgid "Thank you for your order."
 msgstr "Gracias por su pedido."
 
-#: includes/class-lddfw-order.php:802
+#: includes/class-lddfw-order.php:805
 msgid "Thank you!"
 msgstr "¡Gracias!"
 
@@ -2181,16 +2253,16 @@ msgstr "¡Gracias!"
 msgid "Thanks for using {site_address}!"
 msgstr "¡Gracias por comprar en {site_address}!"
 
-#: admin/class-lddfw-admin.php:2386
+#: admin/class-lddfw-admin.php:2448
 msgid ""
 "The auto-assign by address compares the address with the driver address."
 msgstr ""
 
-#: includes/class-lddfw-password.php:109
+#: includes/class-lddfw-password.php:108
 msgid "The confirm password field is empty."
 msgstr "El campo de confirmación de contraseña está vacío."
 
-#: admin/class-lddfw-admin.php:3824
+#: admin/class-lddfw-admin.php:3946
 msgid ""
 "The customer's order tracking page is only active when the order status is "
 "out for delivery. On other statuses, the tracking page redirects to the "
@@ -2201,11 +2273,11 @@ msgstr ""
 msgid "The delivery driver application is not enabled."
 msgstr "La aplicación del repartidor no está habilitada."
 
-#: admin/class-lddfw-admin.php:2857
+#: admin/class-lddfw-admin.php:2970
 msgid "The delivery driver attempted to deliver but failed."
 msgstr "El repartidor intentó entregar, pero no pudo."
 
-#: admin/class-lddfw-admin.php:3368
+#: admin/class-lddfw-admin.php:3483
 msgid "The delivery driver availability for work today."
 msgstr "Disponibilidad de repartidores para trabajar hoy."
 
@@ -2213,11 +2285,11 @@ msgstr "Disponibilidad de repartidores para trabajar hoy."
 msgid "The delivery driver changed the order status."
 msgstr "El repartidor cambió el estado del pedido."
 
-#: admin/class-lddfw-admin.php:2938
+#: admin/class-lddfw-admin.php:3051
 msgid "The delivery driver is about to deliver the shipment."
 msgstr "El repartidor está a punto de entregar el envío."
 
-#: admin/class-lddfw-admin.php:2912
+#: admin/class-lddfw-admin.php:3025
 msgid "The delivery driver was assigned to order."
 msgstr "El repartidor fue asignado al pedido."
 
@@ -2230,16 +2302,16 @@ msgstr ""
 msgid "The driver %1$s started delivery on %2$s"
 msgstr "El repartidor %1$s inició la entrega el %2$s"
 
-#: admin/class-lddfw-admin.php:2052
+#: admin/class-lddfw-admin.php:2075
 msgid "The driver must enable tracking on his driver panel."
 msgstr ""
 
-#: includes/class-lddfw-application.php:66 includes/class-lddfw-driver.php:816
+#: includes/class-lddfw-application.php:65 includes/class-lddfw-driver.php:827
 #: includes/class-lddfw-login.php:142
 msgid "The email field is empty."
 msgstr "El campo de correo electrónico está vacío."
 
-#: includes/class-lddfw-driver.php:820 includes/class-lddfw-login.php:150
+#: includes/class-lddfw-driver.php:831 includes/class-lddfw-login.php:150
 msgid "The email is invalid."
 msgstr "El correo electrónico no es válido."
 
@@ -2251,11 +2323,11 @@ msgstr "El correo electrónico que ingresó no es válido."
 msgid "The email you entered was not found."
 msgstr "No se encontró el correo electrónico que ingresó."
 
-#: includes/class-lddfw-application.php:62
+#: includes/class-lddfw-application.php:61
 msgid "The full name field is empty."
 msgstr "El campo del nombre está vacío."
 
-#: admin/class-lddfw-admin.php:3769 includes/class-lddfw-reports.php:605
+#: admin/class-lddfw-admin.php:3891 includes/class-lddfw-reports.php:711
 #, php-format
 msgid ""
 "The link above is the delivery driver's Mobile-Friendly panel URL. %1$s The "
@@ -2265,15 +2337,15 @@ msgstr ""
 "repartidor. %1$s Los repartidores pueden acceder a él desde sus teléfonos "
 "móviles. %2$s"
 
-#: includes/class-lddfw-password.php:105
+#: includes/class-lddfw-password.php:104
 msgid "The new password field is empty."
 msgstr "El campo de la nueva contraseña está vacío."
 
-#: includes/class-lddfw-order.php:766
+#: includes/class-lddfw-order.php:769
 msgid "The Order has been assigned to you."
 msgstr ""
 
-#: includes/class-lddfw-order.php:712
+#: includes/class-lddfw-order.php:715
 msgid "The order was successfully marked as out for delivery."
 msgstr ""
 
@@ -2281,7 +2353,7 @@ msgstr ""
 msgid "The order was successfully unassigned."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2830
+#: admin/class-lddfw-admin.php:2943
 msgid "The orders are ready for delivery and drivers are able to claim."
 msgstr ""
 "Los pedidos están listos para su entrega y los repartidores pueden reclamar."
@@ -2290,7 +2362,7 @@ msgstr ""
 msgid "The password field is empty."
 msgstr "El campo de contraseña está vacío."
 
-#: includes/class-lddfw-application.php:70
+#: includes/class-lddfw-application.php:69
 msgid "The phone field is empty."
 msgstr "El campo del teléfono está vacío."
 
@@ -2310,17 +2382,17 @@ msgstr ""
 "La ruta está lista para la optimización, puede realizar cambios arrastrando "
 "y soltando pedidos manualmente."
 
-#: admin/class-lddfw-admin.php:2884
+#: admin/class-lddfw-admin.php:2997
 msgid "The shipment was delivered successfully."
 msgstr "El envío se entregó con éxito."
 
-#: admin/class-lddfw-admin.php:2053
+#: admin/class-lddfw-admin.php:2076
 msgid ""
 "The tracking is enabled only in secure contexts (HTTPS), in some or all "
 "supporting browsers."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2054
+#: admin/class-lddfw-admin.php:2077
 msgid ""
 "The tracking works only when the driver uses the driver panel. When using "
 "other apps, the tracking doesn't work in the device's background. However, "
@@ -2328,21 +2400,21 @@ msgid ""
 "tracking."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1327
+#: admin/class-lddfw-admin.php:1333
 msgid "Theme"
 msgstr ""
 
 #: includes/class-lddfw-orders.php:579 includes/class-lddfw-orders.php:675
-#: includes/class-lddfw-orders.php:763 includes/class-lddfw-orders.php:994
-#: includes/class-lddfw-orders.php:1137
+#: includes/class-lddfw-orders.php:763 includes/class-lddfw-orders.php:1009
+#: includes/class-lddfw-orders.php:1152
 msgid "There are no orders."
 msgstr "No hay pedidos."
 
-#: includes/class-lddfw-route.php:992
+#: includes/class-lddfw-route.php:994
 msgid "There are no routes for drivers."
 msgstr "No hay rutas para repartidores."
 
-#: admin/class-lddfw-admin.php:2733
+#: admin/class-lddfw-admin.php:2795
 msgid ""
 "These are the driver ready notes for the delivery, to delete an option "
 "please leave blank."
@@ -2404,7 +2476,7 @@ msgid ""
 "details when a new driver has been assigned to order."
 msgstr ""
 
-#: includes/class-lddfw-password.php:123
+#: includes/class-lddfw-password.php:122
 msgid ""
 "This key is invalid or has already been used. Please reset your password "
 "again if needed."
@@ -2412,27 +2484,35 @@ msgstr ""
 "Esta clave no es válida o ya se ha utilizado. Restablezca su contraseña "
 "nuevamente si es necesario."
 
-#: includes/class-lddfw-reports.php:340 includes/class-lddfw-screens.php:625
+#: includes/class-lddfw-reports.php:407 includes/class-lddfw-screens.php:637
 msgid "This month"
 msgstr "Este mes"
 
-#: admin/class-lddfw-admin.php:2948
+#: admin/class-lddfw-admin.php:3061
 msgid "This Section Description"
 msgstr "Descripción de esta sección"
 
-#: admin/class-lddfw-admin.php:1575
+#: includes/class-lddfw-reports.php:405 includes/class-lddfw-screens.php:635
+msgid "This week"
+msgstr ""
+
+#: admin/class-lddfw-admin.php:2180
+msgid "Time"
+msgstr ""
+
+#: admin/class-lddfw-admin.php:1604
 msgid "Title"
 msgstr "Título"
 
-#: includes/class-lddfw-reports.php:348
+#: includes/class-lddfw-reports.php:415 includes/class-lddfw-reports.php:419
 msgid "To"
 msgstr "A"
 
-#: admin/class-lddfw-admin.php:1714 includes/class-lddfw-screens.php:192
+#: admin/class-lddfw-admin.php:1737 includes/class-lddfw-screens.php:193
 msgid "To delivery drivers manager"
 msgstr "Al gerente de repartidores"
 
-#: admin/class-lddfw-admin.php:1640
+#: admin/class-lddfw-admin.php:1669
 #, php-format
 msgid ""
 "To get the coordinates of a place, open %s, right-click the place on the map "
@@ -2443,26 +2523,26 @@ msgstr ""
 msgid "To reset your password, visit the following address:"
 msgstr "Para restablecer su contraseña, visite la siguiente dirección:"
 
-#: includes/class-lddfw-reports.php:338 includes/class-lddfw-screens.php:623
+#: includes/class-lddfw-reports.php:403 includes/class-lddfw-screens.php:633
 msgid "Today"
 msgstr "Hoy"
 
-#: includes/class-lddfw-screens.php:401
+#: includes/class-lddfw-screens.php:402
 msgid "Today Earnings"
 msgstr "Ganancias de hoy"
 
-#: includes/class-lddfw-order.php:220 includes/class-lddfw-order.php:1234
-#: includes/class-lddfw-order.php:1433 includes/class-lddfw-reports.php:67
+#: includes/class-lddfw-order.php:223 includes/class-lddfw-order.php:1273
+#: includes/class-lddfw-order.php:1472 includes/class-lddfw-reports.php:67
 #: includes/class-lddfw-reports.php:120 includes/class-lddfw-reports.php:146
 #: includes/class-lddfw-reports.php:214
 msgid "Total"
 msgstr "Total"
 
-#: includes/class-lddfw-route.php:1060
+#: includes/class-lddfw-route.php:1062
 msgid "Track drivers"
 msgstr "Seguimiento de repartidores"
 
-#: includes/class-lddfw-driver.php:508 includes/class-lddfw-screens.php:361
+#: includes/class-lddfw-driver.php:518 includes/class-lddfw-screens.php:362
 msgid "Track Me"
 msgstr "Sígueme"
 
@@ -2472,54 +2552,54 @@ msgstr "Sígueme"
 msgid "Track your order"
 msgstr ""
 
-#: tracking.php:32 admin/class-lddfw-admin.php:3001
-#: admin/class-lddfw-admin.php:3002
+#: tracking.php:32 admin/class-lddfw-admin.php:3114
+#: admin/class-lddfw-admin.php:3115
 msgid "Tracking"
 msgstr ""
 
-#: includes/class-lddfw-route.php:1356
+#: includes/class-lddfw-route.php:1359
 msgid "Tracking is off"
 msgstr "El seguimiento está desactivado"
 
-#: includes/class-lddfw-route.php:1352
+#: includes/class-lddfw-route.php:1355
 msgid "Tracking is on"
 msgstr "El seguimiento está activado"
 
-#: admin/class-lddfw-admin.php:1170
+#: admin/class-lddfw-admin.php:1176
 msgid "Tracking page"
 msgstr ""
 
-#: includes/class-lddfw-driver.php:512 includes/class-lddfw-screens.php:365
+#: includes/class-lddfw-driver.php:522 includes/class-lddfw-screens.php:366
 msgid "Tracking status"
 msgstr "Estado de seguimiento"
 
-#: admin/class-lddfw-admin.php:1924 admin/class-lddfw-admin.php:2677
+#: admin/class-lddfw-admin.php:1947 admin/class-lddfw-admin.php:2739
 msgid "Tracking URL"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3402 includes/class-lddfw-driver.php:554
+#: admin/class-lddfw-admin.php:3524 includes/class-lddfw-driver.php:564
 msgid "Transit"
 msgstr "Tránsito"
 
-#: admin/class-lddfw-admin.php:3389 includes/class-lddfw-driver.php:548
+#: admin/class-lddfw-admin.php:3511 includes/class-lddfw-driver.php:558
 msgid "Transportation Mode"
 msgstr "Modo de Transporte"
 
-#: includes/class-lddfw-order.php:695
+#: includes/class-lddfw-order.php:698
 msgid "Unassign"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3364 includes/class-lddfw-driver.php:483
-#: includes/class-lddfw-driver.php:492 includes/class-lddfw-screens.php:330
-#: includes/class-lddfw-screens.php:339 includes/lddfw-metaboxes.php:145
+#: admin/class-lddfw-admin.php:3479 includes/class-lddfw-driver.php:493
+#: includes/class-lddfw-driver.php:502 includes/class-lddfw-screens.php:331
+#: includes/class-lddfw-screens.php:340 includes/lddfw-metaboxes.php:144
 msgid "Unavailable"
 msgstr "Indisponible"
 
-#: includes/class-lddfw-reports.php:586
+#: includes/class-lddfw-reports.php:692
 msgid "Unavailables"
 msgstr "Indisponibles"
 
-#: admin/class-lddfw-admin.php:3125 includes/functions.php:528
+#: admin/class-lddfw-admin.php:3238 includes/functions.php:562
 msgid "UNLOCK PREMIUM"
 msgstr ""
 
@@ -2527,7 +2607,7 @@ msgstr ""
 msgid "until delivered"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:943 includes/class-lddfw-driver.php:755
+#: admin/class-lddfw-admin.php:943 includes/class-lddfw-driver.php:765
 msgid "Update"
 msgstr "Actualizar"
 
@@ -2539,7 +2619,7 @@ msgstr "Actualizar Campos Personalizados"
 msgid "Update section"
 msgstr "Actualizar sección"
 
-#: admin/class-lddfw-admin.php:3124 includes/functions.php:527
+#: admin/class-lddfw-admin.php:3237 includes/functions.php:561
 msgid "Upgrading to Premium will unlock it."
 msgstr ""
 
@@ -2551,16 +2631,16 @@ msgstr "El usuario no es un repartidor"
 msgid "User is not a driver"
 msgstr "El usuario no es un repartidor"
 
-#: includes/class-lddfw-driver.php:1038 includes/class-lddfw-driver.php:1042
+#: includes/class-lddfw-driver.php:1079 includes/class-lddfw-driver.php:1083
 msgid "Vehicle"
 msgstr "Vehículo"
 
-#: admin/class-lddfw-admin.php:3457 includes/class-lddfw-driver.php:580
-#: includes/class-lddfw-driver.php:582
+#: admin/class-lddfw-admin.php:3579 includes/class-lddfw-driver.php:590
+#: includes/class-lddfw-driver.php:592
 msgid "Vehicle type"
 msgstr "Tipo de Vehículo"
 
-#: includes/class-lddfw-order.php:1408
+#: includes/class-lddfw-order.php:1447
 msgid "via"
 msgstr "vía"
 
@@ -2568,7 +2648,7 @@ msgstr "vía"
 msgid "View assigned orders"
 msgstr "Ver pedidos asignados"
 
-#: admin/class-lddfw-admin.php:2294
+#: admin/class-lddfw-admin.php:2333
 msgid "View commission."
 msgstr "Ver comisión."
 
@@ -2576,43 +2656,43 @@ msgstr "Ver comisión."
 msgid "View Custom Fields"
 msgstr "Ver Campos Personalizados"
 
-#: admin/class-lddfw-admin.php:2328
+#: admin/class-lddfw-admin.php:2367
 msgid "View customer billing address."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2306
+#: admin/class-lddfw-admin.php:2345
 msgid "View customer details."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2317
+#: admin/class-lddfw-admin.php:2356
 msgid "View customer WhatsApp button."
 msgstr ""
 
-#: includes/class-lddfw-order.php:813
+#: includes/class-lddfw-order.php:816
 msgid "View deliveries"
 msgstr "Ver entregas"
 
-#: admin/class-lddfw-admin.php:2236
+#: admin/class-lddfw-admin.php:2275
 msgid "View driver name."
 msgstr "Ver el nombre del conductor."
 
-#: admin/class-lddfw-admin.php:2247
+#: admin/class-lddfw-admin.php:2286
 msgid "View driver phone number."
 msgstr "Ver el número de teléfono del conductor."
 
-#: admin/class-lddfw-admin.php:2226
+#: admin/class-lddfw-admin.php:2265
 msgid "View driver photo."
 msgstr "Ver foto del conductor."
 
-#: admin/class-lddfw-admin.php:3121
+#: admin/class-lddfw-admin.php:3234
 msgid "View drivers' routes on a map."
 msgstr "Ver las rutas de los repartidores en un mapa."
 
-#: includes/class-lddfw-screens.php:403
+#: includes/class-lddfw-screens.php:404
 msgid "View how much money did you make today."
 msgstr "Vea cuánto dinero ganó hoy."
 
-#: includes/class-lddfw-screens.php:670
+#: includes/class-lddfw-screens.php:682
 msgid "View how much money did you make, orders total, and shipping total."
 msgstr "Vea cuánto dinero ganó, el total de pedidos y el total de envío."
 
@@ -2620,15 +2700,15 @@ msgstr "Vea cuánto dinero ganó, el total de pedidos y el total de envío."
 msgid "View Items"
 msgstr "Ver artículos"
 
-#: includes/class-lddfw-order.php:714 includes/class-lddfw-order.php:768
+#: includes/class-lddfw-order.php:717 includes/class-lddfw-order.php:771
 msgid "View order"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2284
+#: admin/class-lddfw-admin.php:2323
 msgid "View order products."
 msgstr "Ver productos de pedido."
 
-#: includes/class-lddfw-screens.php:509
+#: includes/class-lddfw-screens.php:510
 msgid "View orders details on this screen."
 msgstr "Ver detalles de pedidos en esta pantalla."
 
@@ -2636,15 +2716,15 @@ msgstr "Ver detalles de pedidos en esta pantalla."
 msgid "View out for delivery orders"
 msgstr "Ver pedidos en proceso de entrega"
 
-#: admin/class-lddfw-admin.php:2274
+#: admin/class-lddfw-admin.php:2313
 msgid "View pricing."
 msgstr "Ver precios."
 
-#: includes/class-lddfw-route.php:813
+#: includes/class-lddfw-route.php:815
 msgid "View Route"
 msgstr "Ver Ruta"
 
-#: admin/class-lddfw-admin.php:3122
+#: admin/class-lddfw-admin.php:3235
 msgid "View routes' duration and distance."
 msgstr "Ver la duración y la distancia de las rutas."
 
@@ -2652,89 +2732,89 @@ msgstr "Ver la duración y la distancia de las rutas."
 msgid "View section"
 msgstr "Ver sección"
 
-#: includes/class-lddfw-screens.php:273
+#: includes/class-lddfw-screens.php:274
 msgid "View your Route on Google Maps."
 msgstr "Vea su ruta en Google Maps."
 
-#: admin/class-lddfw-admin.php:1419
+#: admin/class-lddfw-admin.php:1448
 msgid "Virtual items"
 msgstr "Artículos Virtuales"
 
-#: admin/class-lddfw-admin.php:3400 includes/class-lddfw-driver.php:552
+#: admin/class-lddfw-admin.php:3522 includes/class-lddfw-driver.php:562
 msgid "Walking"
 msgstr "Caminando"
 
-#: admin/class-lddfw-admin.php:2200 includes/class-lddfw-driver.php:569
+#: admin/class-lddfw-admin.php:2239 includes/class-lddfw-driver.php:579
 msgid "Waze"
 msgstr "Waze"
 
-#: includes/class-lddfw-application.php:113
+#: includes/class-lddfw-application.php:111
 msgid "We will contact you shortly."
 msgstr "Te contactaremos a la brevedad."
 
-#: includes/class-lddfw-order.php:1372
+#: includes/class-lddfw-order.php:1411
 msgid "Weight"
 msgstr "Peso"
 
-#: admin/class-lddfw-admin.php:1698 includes/class-lddfw-screens.php:191
+#: admin/class-lddfw-admin.php:1721 includes/class-lddfw-screens.php:192
 msgid "WELCOME"
 msgstr "BIENVENIDO"
 
-#: includes/class-lddfw-order.php:522
+#: includes/class-lddfw-order.php:525
 msgid "WhatsApp"
 msgstr ""
 
-#: includes/class-lddfw-whatsapp.php:173
+#: includes/class-lddfw-whatsapp.php:172
 #, php-format
 msgid "WhatsApp has been sent successfully to %s"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1476
+#: admin/class-lddfw-admin.php:1505
 msgid "WhatsApp phone number"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1452
+#: admin/class-lddfw-admin.php:1481
 msgid "WhatsApp provider"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1445
+#: admin/class-lddfw-admin.php:1474
 msgid "WhatsApp Settings"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2989 admin/class-lddfw-admin.php:2990
+#: admin/class-lddfw-admin.php:3102 admin/class-lddfw-admin.php:3103
 msgid "WhatsApp settings"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2541 admin/class-lddfw-admin.php:2643
-#: admin/class-lddfw-admin.php:2669 admin/class-lddfw-admin.php:2706
+#: admin/class-lddfw-admin.php:2603 admin/class-lddfw-admin.php:2705
+#: admin/class-lddfw-admin.php:2731 admin/class-lddfw-admin.php:2768
 msgid "WhatsApp template"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1492
+#: admin/class-lddfw-admin.php:1521
 msgid "WhatsApp to the customer"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2703
+#: admin/class-lddfw-admin.php:2765
 msgid "WhatsApp to the customer when delivery has been started."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2666
+#: admin/class-lddfw-admin.php:2728
 msgid "WhatsApp to the customer when the driver started the delivery."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2640
+#: admin/class-lddfw-admin.php:2702
 msgid "WhatsApp to the customer when the order is out for delivery."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:2538
+#: admin/class-lddfw-admin.php:2600
 msgid "WhatsApp to the delivery driver when a new order is assigned."
 msgstr ""
 
-#: admin/class-lddfw-admin.php:1484
+#: admin/class-lddfw-admin.php:1513
 msgid "WhatsApp to the driver"
 msgstr ""
 
-#: admin/class-lddfw-admin.php:3404 includes/class-lddfw-driver.php:556
+#: admin/class-lddfw-admin.php:3526 includes/class-lddfw-driver.php:566
 msgid ""
 "When you calculate directions, you may specify the transportation mode to "
 "use."
@@ -2742,15 +2822,15 @@ msgstr ""
 "Cuando calcule las direcciones, puede especificar el modo de transporte que "
 "utilizará."
 
-#: admin/class-lddfw-admin.php:3863
+#: admin/class-lddfw-admin.php:3985
 msgid "With drivers"
 msgstr "Con repartidores"
 
-#: local-delivery-drivers-for-wooCommerce.php:243
+#: local-delivery-drivers-for-wooCommerce.php:192
 msgid "With premium version you will be able to:"
 msgstr "Con la versión premium podrás:"
 
-#: admin/class-lddfw-admin.php:3866
+#: admin/class-lddfw-admin.php:3988
 msgid "Without drivers"
 msgstr "Sin repartidores"
 
@@ -2759,27 +2839,27 @@ msgstr "Sin repartidores"
 msgid "woocommerce"
 msgstr "woocommerce"
 
-#: admin/class-lddfw-admin.php:3464 includes/class-lddfw-driver.php:583
+#: admin/class-lddfw-admin.php:3586 includes/class-lddfw-driver.php:593
 msgid "Write the driver vehicle type / model."
 msgstr "Escriba el tipo/modelo del vehículo del repartidor."
 
-#: includes/class-lddfw-order.php:911
+#: includes/class-lddfw-order.php:914
 msgid "Write the signer's name and add a signature."
 msgstr "Escriba el nombre del firmante y agregue una firma."
 
-#: includes/class-lddfw-order.php:1010 includes/class-lddfw-order.php:1197
+#: includes/class-lddfw-order.php:1013 includes/class-lddfw-order.php:1236
 msgid "Write your note"
 msgstr "Escribe tu nota"
 
-#: includes/class-lddfw-order.php:982 includes/class-lddfw-order.php:1155
+#: includes/class-lddfw-order.php:985 includes/class-lddfw-order.php:1194
 msgid "Write your note for the customer."
 msgstr "Escriba su nota para el cliente."
 
-#: admin/class-lddfw-admin.php:3421
+#: admin/class-lddfw-admin.php:3543
 msgid "Yes"
 msgstr "Si"
 
-#: includes/class-lddfw-reports.php:339 includes/class-lddfw-screens.php:624
+#: includes/class-lddfw-reports.php:404 includes/class-lddfw-screens.php:634
 msgid "Yesterday"
 msgstr "Ayer"
 
@@ -2787,7 +2867,7 @@ msgstr "Ayer"
 msgid "You are not a registered delivery driver."
 msgstr "No es un repartidor registrado."
 
-#: local-delivery-drivers-for-wooCommerce.php:241 includes/functions.php:526
+#: local-delivery-drivers-for-wooCommerce.php:190 includes/functions.php:560
 msgid "You Discovered a Premium Feature!"
 msgstr "¡Descubrió una Función Premium!"
 
@@ -2795,7 +2875,7 @@ msgstr "¡Descubrió una Función Premium!"
 msgid "Your account is not active, please contact the dispatch center."
 msgstr "Su cuenta no está activa, comuníquese con la central"
 
-#: includes/class-lddfw-application.php:112
+#: includes/class-lddfw-application.php:110
 msgid "Your application has been sent successfully."
 msgstr "Su solicitud ha sido enviada con éxito."
 
@@ -2807,19 +2887,19 @@ msgstr "Su ruta de entrega está completa"
 msgid "Your next delivery"
 msgstr "Tu próxima entrega"
 
-#: includes/class-lddfw-tracking.php:472
+#: includes/class-lddfw-tracking.php:453
 msgid "Your order has been delivered"
 msgstr ""
 
-#: includes/class-lddfw-tracking.php:468
+#: includes/class-lddfw-tracking.php:449
 msgid "Your order is failed to deliver"
 msgstr ""
 
-#: includes/class-lddfw-tracking.php:476
+#: includes/class-lddfw-tracking.php:457
 msgid "Your order is now ready and being delivered"
 msgstr ""
 
-#: includes/class-lddfw-tracking.php:122 includes/class-lddfw-tracking.php:448
+#: includes/class-lddfw-tracking.php:122 includes/class-lddfw-tracking.php:429
 msgid "Your order is on its way"
 msgstr ""
 
@@ -2827,7 +2907,7 @@ msgstr ""
 msgid "Your order is out for delivery"
 msgstr ""
 
-#: includes/class-lddfw-password.php:196
+#: includes/class-lddfw-password.php:194
 msgid "Your password has been changed successfully."
 msgstr ""
 "Tu contraseña ha sido cambiada exitosamente.\n"

@@ -1,30 +1,30 @@
 (function() {
     "use strict";
 
-	function lddfw_show_loader(obj){
-		 
-		 if ( obj.hasClass("lddfw_loader_fixed") ){
-			jQuery('#lddfw_loader').show();
-		 } else {
-			jQuery(".lddfw_back_link").hide();
-			jQuery('#lddfw_loader').appendTo(".lddfw_back_column");
-			jQuery('#lddfw_loader').show();
-		 }
-	}
+    function lddfw_show_loader(obj) {
 
-	function lddfw_hide_loader(){
-		jQuery('#lddfw_loader').hide();
-		jQuery(".lddfw_back_link").show();
-		jQuery('#lddfw_loader').appendTo("body");
-	}
+        if (obj.hasClass("lddfw_loader_fixed")) {
+            jQuery('#lddfw_loader').show();
+        } else {
+            jQuery(".lddfw_back_link").hide();
+            jQuery('#lddfw_loader').appendTo(".lddfw_back_column");
+            jQuery('#lddfw_loader').show();
+        }
+    }
 
-	jQuery(window).bind("pageshow", function(event) {
-		lddfw_hide_loader();
-	});
+    function lddfw_hide_loader() {
+        jQuery('#lddfw_loader').hide();
+        jQuery(".lddfw_back_link").show();
+        jQuery('#lddfw_loader').appendTo("body");
+    }
 
-	jQuery('body').on('click','.lddfw_loader',function(){
-		lddfw_show_loader( jQuery(this) );
-	});
+    jQuery(window).bind("pageshow", function(event) {
+        lddfw_hide_loader();
+    });
+
+    jQuery('body').on('click', '.lddfw_loader', function() {
+        lddfw_show_loader(jQuery(this));
+    });
 
     
 
@@ -169,8 +169,8 @@
     jQuery("#lddfw_dates_range").change(
         function() {
             var lddfw_location = jQuery(this).attr("data") + '&lddfw_dates=' + this.value;
-			lddfw_show_loader( jQuery(this) );
-			window.location.replace(lddfw_location);
+            lddfw_show_loader(jQuery(this));
+            window.location.replace(lddfw_location);
             return false;
         }
     );
@@ -276,8 +276,18 @@
         jQuery("#lddfw_failed_delivery_form .custom-control.custom-radio").hide();
     }
 
+
+    jQuery(".lddfw_alert_screen .lddfw_ok").click(function() {
+        jQuery(".lddfw_alert_screen .lddfw_lightbox_close").trigger("click");
+    });
+
+
     jQuery("#lddfw_driver_complete_btn").click(
         function() {
+
+            
+
+
             jQuery("#lddfw_delivery_screen").hide();
             if (jQuery(this).attr("delivery") == "success") {
                 jQuery("#lddfw_delivered_confirmation").show();

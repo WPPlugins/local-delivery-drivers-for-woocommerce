@@ -5,7 +5,7 @@ Tags: delivery, courier, drivers, woocommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
 Tested up to: 6.0
-Stable tag: 1.8.6
+Stable tag: 1.8.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,7 +184,7 @@ On each order, the store owners can write a note for the driver, and the driver 
 
 ## CREDIT
 [SVG created by fontawesome - www.fontawesome.com](https://fontawesome.com/license)
-[Design vector created by freepik - www.freepik.com](https://www.freepik.com/vectors/design)
+[Design vector created by Freepik - Freepik.com](https://www.freepik.com)
 
 == Installation ==
 1. Make a backup of your website and database
@@ -472,6 +472,24 @@ Not at all. This plugin is straightforward to use.
 * Add: Loading indicator.
 * Add: Protected custom fields that start with Underscore can be written with brackets.
 * Fix: translation.
+
+
+= 1.8.7 =
+* Tweak: Premium - New settings options - Taking a signature or photo is mandatory.
+* Tweak: Premium - New settings options - Enable auto assign drivers to suborders if exist.
+* Tweak: Premium - Disable claim orders by shipping method.
+* Fix: Enable links on the driver panel product description.
+* Fix: Russian translation.
+* Fix: App mode on the admin user edit page.
+* Fix: Style.
+
+
+
+
+
+
+
+
 
 == Upgrade Notice ==
 

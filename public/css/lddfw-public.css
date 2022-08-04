@@ -980,12 +980,20 @@ a.lddfw_closebtn {
     padding-bottom: 63px;
 }
 
-.lddfw_confirmation .lddfw_lightbox_close {
+.lddfw_confirmation .lddfw_lightbox_close,
+.lddfw_alert_screen .lddfw_lightbox_close {
     display: none;
 }
 
-.lddfw_confirmation h2 {
+.lddfw_confirmation h2,
+.lddfw_alert_screen h2 {
     text-align: center;
+    margin-bottom: 50px;
+}
+
+.lddfw_confirmation svg,
+.lddfw_alert_screen svg {
+    width: 100px;
     margin-bottom: 50px;
 }
 
@@ -1156,11 +1164,13 @@ body {
     font-size: small;
 }
 
-.lddfw_lightbox.lddfw_confirmation {
+.lddfw_lightbox.lddfw_confirmation,
+.lddfw_lightbox.lddfw_alert_screen {
     padding-top: 0px;
 }
 
-.lddfw_lightbox.lddfw_confirmation .lddfw_lightbox_wrap {
+.lddfw_lightbox.lddfw_confirmation .lddfw_lightbox_wrap,
+.lddfw_lightbox.lddfw_alert_screen .lddfw_lightbox_wrap {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1195,7 +1205,7 @@ body {
     min-height: 300px;
 }
 
-svg.fa-camera {
+.delivery_proof_photo svg.fa-camera {
     width: 27px;
 }
 
@@ -1350,6 +1360,7 @@ svg.fa-camera {
     .delivery_proof_bar {
         margin-bottom: 2px;
     }
+    #lddfw_order_unassign_button,
     #lddfw_delivered_screen_btn,
     #lddfw_failed_delivered_screen_btn {
         margin-bottom: 0px;
@@ -1442,6 +1453,7 @@ svg.fa-camera {
     #lddfw_page.dashboard span.lddfw_label {
         font-size: 17px;
     }
+    #lddfw_order_unassign_button,
     #lddfw_delivered_screen_btn {
         margin-bottom: 10px;
     }

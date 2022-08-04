@@ -34,7 +34,7 @@ function lddfw_metaboxes()
 
 add_action( 'add_meta_boxes', 'lddfw_metaboxes' );
 /**
- * Building the metabox
+ * Building the metabox.
  */
 function lddfw_metaboxes_build()
 {

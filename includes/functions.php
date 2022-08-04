@@ -487,6 +487,10 @@ function lddfw_get_international_phone_number( $country_code, $phone )
 function lddfw_allowed_html()
 {
     $allowed_tags = array(
+        'a'          => array(
+        'href'   => array(),
+        'target' => array(),
+    ),
         'abbr'       => array(),
         'b'          => array(),
         'blockquote' => array(),

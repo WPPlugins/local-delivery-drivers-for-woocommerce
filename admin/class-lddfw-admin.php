@@ -692,6 +692,19 @@ class LDDFW_Admin
                 'lddfw_delivery_panel_section'
             );
             add_settings_section(
+                'lddfw_proof_of_delivery',
+                __( 'Proof of delivery', 'lddfw' ),
+                '',
+                'lddfw-drivers-settings'
+            );
+            add_settings_field(
+                'lddfw_proof_of_delivery_signature_photo',
+                __( 'Signature & Photo', 'lddfw' ),
+                array( $this, 'lddfw_proof_of_delivery_signature_photo' ),
+                'lddfw-drivers-settings',
+                'lddfw_proof_of_delivery'
+            );
+            add_settings_section(
                 'lddfw_delivery_notes',
                 __( 'Ready notes for the drivers', 'lddfw' ),
                 array( $this, 'lddfw_delivery_notes_section' ),
@@ -742,6 +755,13 @@ class LDDFW_Admin
                 'lddfw_auto_assign_method',
                 __( 'Auto-assign method', 'lddfw' ),
                 array( $this, 'lddfw_auto_assign_method' ),
+                'lddfw-drivers-settings',
+                'lddfw_delivery_assign_section'
+            );
+            add_settings_field(
+                'lddfw_auto_assign_suborders',
+                __( 'Auto-assign drivers to suborders', 'lddfw' ),
+                array( $this, 'lddfw_auto_assign_suborders' ),
                 'lddfw-drivers-settings',
                 'lddfw_delivery_assign_section'
             );
@@ -1300,6 +1320,16 @@ class LDDFW_Admin
      *
      * @since 1.0.0
      */
+    public function lddfw_auto_assign_suborders()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
     public function lddfw_driver_application()
     {
         echo  lddfw_admin_premium_feature( '' ) ;
@@ -1452,6 +1482,16 @@ class LDDFW_Admin
      */
     public function lddfw_delivery_notes_section()
     {
+    }
+    
+    /**
+     * Plugin settings.
+     *
+     * @since 1.0.0
+     */
+    public function lddfw_proof_of_delivery_signature_photo()
+    {
+        echo  lddfw_admin_premium_feature( '' ) ;
     }
     
     /**

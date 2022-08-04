@@ -446,6 +446,32 @@ class LDDFW_Order
     }
     
     /**
+     * Alert page.
+     *
+     * @since 1.0.0
+     * @param int $id div id.
+     * @return html
+     */
+    public function alert_screen( $id, $note, $icon )
+    {
+        $html = '<div id="' . $id . '" style="display:none" class="lddfw_alert_screen lddfw_lightbox">
+			<div class="lddfw_lightbox_wrap">
+				<a href="#" class="lddfw_lightbox_close">×</a>
+				<div class="container">
+					<div class="row">';
+        if ( '' !== $icon ) {
+            $html .= '<div class="col-12 text-center">' . $icon . '</h2></div>';
+        }
+        $html .= '<div class="col-12 text-center"><h2>' . $note . '</h2></div>
+						<div class="col-12 text-center"><button class="lddfw_ok btn btn-lg btn-block btn-primary">' . esc_html( __( 'Got it', 'lddfw' ) ) . '</button></div>
+					</div>
+				</div>
+			</div>
+		</div>';
+        return $html;
+    }
+    
+    /**
      * Proof of Delivery bar
      *
      * @since 1.3.0
@@ -505,7 +531,7 @@ class LDDFW_Order
 							<div class="col-12">
 							' . $this->lddfw_order_delivery_proof_bar() . '
 							</div>
-							<div class="col-6"><a href="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" delivery="" id="lddfw_driver_complete_btn" order_id="' . esc_attr( $lddfw_order_id ) . '" driver_id="' . esc_attr( $driver_id ) . '"  failed_status="' . esc_attr( get_option( 'lddfw_failed_attempt_status', '' ) ) . '"  delivered_status="' . esc_attr( get_option( 'lddfw_delivered_status', '' ) ) . '" class="lddfw_btn btn btn-block btn-lg btn-primary">' . esc_html( __( 'Done', 'lddfw' ) ) . '</a></div>
+							<div class="col-6"><a href="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" delivery="" id="lddfw_driver_complete_btn" order_id="' . esc_attr( $lddfw_order_id ) . '" driver_id="' . esc_attr( $driver_id ) . '" pod="' . esc_attr( get_option( 'lddfw_proof_of_delivery_one_mandatory', '' ) ) . '"  signature="' . esc_attr( get_option( 'lddfw_proof_of_delivery_signature', '' ) ) . '" photo="' . esc_attr( get_option( 'lddfw_proof_of_delivery_photo', '' ) ) . '" failed_status="' . esc_attr( get_option( 'lddfw_failed_attempt_status', '' ) ) . '"  delivered_status="' . esc_attr( get_option( 'lddfw_delivered_status', '' ) ) . '" class="lddfw_btn btn btn-block btn-lg btn-primary">' . esc_html( __( 'Done', 'lddfw' ) ) . '</a></div>
 							<div class="col-6"><a href="#" id="lddfw_driver_cancel_btn" class="lddfw_btn btn btn-block btn-lg btn-secondary">' . esc_html( __( 'Cancel', 'lddfw' ) ) . '</a></div>
 			 			</div>
 					</div>

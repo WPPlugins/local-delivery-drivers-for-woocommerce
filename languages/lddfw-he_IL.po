@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: BUG-EMAIL-ADDR <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: yyyy-mm-dd hh:mm+0000\n"
-"PO-Revision-Date: 2022-02-23 20:12+0000\n"
+"PO-Revision-Date: 2022-08-04 13:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew\n"
 "Language: he_IL\n"
@@ -17,18 +17,18 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : n>10 && n%10==0 ? 2 :"
 " 3);\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.5.4; wp-5.8.1"
+"X-Loco-Version: 2.5.4; wp-6.0.1"
 
-#: admin/class-lddfw-admin.php:2117
+#: admin/class-lddfw-admin.php:2140
 #, php-format
 msgid "%s minutes"
-msgstr ""
+msgstr "%s דקות"
 
-#: includes/class-lddfw-orders.php:1051
+#: includes/class-lddfw-orders.php:1066
 msgid "<<"
 msgstr "<<"
 
-#: includes/class-lddfw-orders.php:1052
+#: includes/class-lddfw-orders.php:1067
 msgid ">>"
 msgstr ">>"
 
@@ -36,7 +36,7 @@ msgstr ">>"
 msgid "A new order has been assigned to you!"
 msgstr "הזמנה חדשה שויכה אליך!"
 
-#: includes/class-lddfw-password.php:229
+#: includes/class-lddfw-password.php:227
 msgid ""
 "A password reset link was sent. Click the link in the email to create a new "
 "password. If you do not receive an email within 5 minutes, please click on "
@@ -45,55 +45,55 @@ msgstr ""
 "נשלח קישור לאיפוס סיסמה. לחץ על הקישור בדוא\"ל כדי ליצור סיסמה חדשה. אם אינך "
 "מקבל דוא\"ל תוך חמש דקות, לחץ על כפתור הדוא\"ל שלח שוב למטה."
 
-#: includes/class-lddfw-application.php:81
+#: includes/class-lddfw-application.php:80
 msgid "A server error occurred and your email was not sent"
 msgstr "אירעה שגיאת שרת והדוא\"ל שלך לא נשלח"
 
-#: admin/class-lddfw-admin.php:2051
+#: admin/class-lddfw-admin.php:2074
 msgid "About the driver tracking:"
-msgstr ""
+msgstr "אודות מעקב אחר נהגים:"
 
-#: admin/class-lddfw-admin.php:3823
+#: admin/class-lddfw-admin.php:3945
 msgid "About the tracking page:"
-msgstr ""
+msgstr "אודות דף המעקב:"
 
-#: includes/class-lddfw-screens.php:778
+#: includes/class-lddfw-screens.php:790
 msgid "Access Denied, You do not have permissions to access this order"
 msgstr "הגישה נדחתה, אין לך הרשאות לגשת להזמנה זו"
 
-#: includes/class-lddfw-driver.php:718
+#: includes/class-lddfw-driver.php:728
 msgid "Account"
 msgstr "חשבון"
 
-#: admin/class-lddfw-admin.php:3355
+#: admin/class-lddfw-admin.php:3470
 msgid "Active"
 msgstr "פעיל"
 
-#: includes/class-lddfw-reports.php:469
+#: includes/class-lddfw-reports.php:575
 msgid "Active drivers"
 msgstr "שליחים פעילים"
 
-#: includes/class-lddfw-order.php:853 includes/class-lddfw-order.php:903
+#: includes/class-lddfw-order.php:856 includes/class-lddfw-order.php:906
 msgid "Add"
 msgstr "הוסף"
 
-#: includes/class-lddfw-order.php:834
+#: includes/class-lddfw-order.php:837
 msgid "Add a photo to order."
 msgstr "הוסף תמונה להזמנה."
 
-#: includes/class-lddfw-order.php:884
+#: includes/class-lddfw-order.php:887
 msgid "Add a signature to order."
 msgstr "הוסף חתימה להזמנה."
 
-#: admin/class-lddfw-admin.php:2124
+#: admin/class-lddfw-admin.php:2147
 msgid "Add minutes to the estimated time of arrival."
-msgstr ""
+msgstr "הוסף דקות לזמן ההגעה המשוער."
 
-#: admin/class-lddfw-admin.php:1202
+#: admin/class-lddfw-admin.php:1208
 msgid "Add minutes to the ETA"
-msgstr ""
+msgstr "הוסף דקות ל-ETA"
 
-#: includes/class-lddfw-order.php:713
+#: includes/class-lddfw-order.php:716
 msgid "Add more orders"
 msgstr "הוסף הזמנות נוספות"
 
@@ -106,7 +106,7 @@ msgstr "הוסף חדש"
 msgid "Add New Custom Fields"
 msgstr "הוסף שדה מיוחד"
 
-#: includes/class-lddfw-reports.php:470
+#: includes/class-lddfw-reports.php:576
 msgid "Add new driver"
 msgstr "הוסף שליח חדש"
 
@@ -118,19 +118,19 @@ msgstr "הוסף פריט חדש"
 msgid "Add New section"
 msgstr "הוסף אזור חדש"
 
-#: includes/class-lddfw-reports.php:481 includes/class-lddfw-reports.php:567
+#: includes/class-lddfw-reports.php:587 includes/class-lddfw-reports.php:673
 msgid "Address"
 msgstr "כתובת"
 
-#: includes/class-lddfw-driver.php:838
+#: includes/class-lddfw-driver.php:849
 msgid "Address 1 is empty."
 msgstr "כתובת 1 ריקה"
 
-#: includes/class-lddfw-driver.php:654 includes/class-lddfw-driver.php:656
+#: includes/class-lddfw-driver.php:664 includes/class-lddfw-driver.php:666
 msgid "Address line 1"
 msgstr "כתובת 1"
 
-#: includes/class-lddfw-driver.php:660 includes/class-lddfw-driver.php:662
+#: includes/class-lddfw-driver.php:670 includes/class-lddfw-driver.php:672
 msgid "Address line 2"
 msgstr "כתובת 2"
 
@@ -138,7 +138,7 @@ msgstr "כתובת 2"
 msgid "All Custom Fields"
 msgstr "כל השדות המיוחדים"
 
-#: includes/class-lddfw-reports.php:473
+#: includes/class-lddfw-reports.php:579
 msgid "All drivers"
 msgstr "כל השליחים"
 
@@ -150,7 +150,7 @@ msgstr "כל הפריטים"
 msgid "All Sections"
 msgstr "כל האזורים"
 
-#: admin/class-lddfw-admin.php:2251
+#: admin/class-lddfw-admin.php:2290
 #| msgid ""
 #| "Allow the customer to see the driver information on emails and on his "
 #| "account."
@@ -159,7 +159,7 @@ msgid ""
 "emails and on his account."
 msgstr "אפשר ללקוח לראות את פרטי השליח במיילים ובחשבונו."
 
-#: admin/class-lddfw-admin.php:2336
+#: admin/class-lddfw-admin.php:2375
 msgid "Allow the driver to see features on the drivers panel."
 msgstr "אפשר לשליח לראות תכונות במימשק השליחים."
 
@@ -172,7 +172,7 @@ msgstr "אירעה שגיאה בעת שליחת מייל."
 msgid "An error occurred."
 msgstr "חלה תקלה"
 
-#: includes/class-lddfw-route.php:615 includes/class-lddfw-route.php:736
+#: includes/class-lddfw-route.php:615 includes/class-lddfw-route.php:738
 msgid "An unexpected error has occurred, please try again."
 msgstr "חלה תקלה, נסה שנית."
 
@@ -180,35 +180,35 @@ msgstr "חלה תקלה, נסה שנית."
 msgid "An unexpected error has occurred."
 msgstr "שגיאה בלתי צפויה התרחשה."
 
-#: admin/class-lddfw-admin.php:1468 admin/class-lddfw-admin.php:1526
+#: admin/class-lddfw-admin.php:1497 admin/class-lddfw-admin.php:1555
 msgid "API AUTH TOKEN"
 msgstr "API AUTH TOKEN"
 
-#: admin/class-lddfw-admin.php:1460 admin/class-lddfw-admin.php:1518
+#: admin/class-lddfw-admin.php:1489 admin/class-lddfw-admin.php:1547
 msgid "API SID"
 msgstr "API SID"
 
-#: admin/class-lddfw-admin.php:2201 includes/class-lddfw-driver.php:570
+#: admin/class-lddfw-admin.php:2240 includes/class-lddfw-driver.php:580
 msgid "Apple Maps"
 msgstr "Apple Maps"
 
-#: index.php:238 includes/class-lddfw-order.php:1032
+#: index.php:238 includes/class-lddfw-order.php:1035
 msgid "Are you sure?"
 msgstr "האם אתה בטוח?"
 
-#: includes/lddfw-metaboxes.php:138
+#: includes/lddfw-metaboxes.php:137
 msgid "Assign a driver"
 msgstr "שייך לשליח"
 
-#: admin/class-lddfw-admin.php:3587
+#: admin/class-lddfw-admin.php:3709
 msgid "Assign a driver to orders"
 msgstr "שייך הזמנה לשליח"
 
-#: admin/class-lddfw-admin.php:1373
+#: admin/class-lddfw-admin.php:1394
 msgid "Assign Drivers to Orders"
-msgstr ""
+msgstr "שייך נהגים להזמנות"
 
-#: includes/class-lddfw-screens.php:564
+#: includes/class-lddfw-screens.php:565
 msgid "Assign orders to you"
 msgstr "שייך הזמנה אליך"
 
@@ -216,132 +216,136 @@ msgstr "שייך הזמנה אליך"
 msgid "Auto - Farthest / Last address on route."
 msgstr "אוטומטי - כתובת רחוקה ביותר / אחרונה במסלול."
 
-#: admin/class-lddfw-admin.php:2382
+#: admin/class-lddfw-admin.php:2444
 msgid "Auto-assign by pickup city."
 msgstr "שיוך לשליח לפי עיר איסוף"
 
-#: admin/class-lddfw-admin.php:2381
+#: admin/class-lddfw-admin.php:2443
 msgid ""
 "Auto-assign by pickup zip code, city, state, country, and the number of "
 "orders each driver has."
 msgstr "שיוך לשליח לפי מיקוד, מדינה, ארץ כתובת האיסוף ומספר הזמנות לשליח"
 
-#: admin/class-lddfw-admin.php:2383
+#: admin/class-lddfw-admin.php:2445
 msgid "Auto-assign by shipping city or pickup city."
 msgstr "שיוך לשליח לפי עיר כתובת המשלוח או עיר כתובת האיסוף"
 
-#: admin/class-lddfw-admin.php:2380
+#: admin/class-lddfw-admin.php:2442
 msgid "Auto-assign by shipping city."
 msgstr "שיוך לשליח לפי עיר המשלוח"
 
-#: admin/class-lddfw-admin.php:2379
+#: admin/class-lddfw-admin.php:2441
 msgid ""
 "Auto-assign by shipping zip code, city, state, country, and the number of "
 "orders each driver has."
 msgstr "שיוך לשליח לפי מיקוד, מדינה, ארץ כתובת המשלוח ומספר הזמנות לשליח"
 
-#: admin/class-lddfw-admin.php:2378
+#: admin/class-lddfw-admin.php:2440
 msgid "Auto-assign by the number of orders each driver has."
 msgstr "שיוך לשליח לפי מספר ההזמנות לשליח"
 
-#: admin/class-lddfw-admin.php:1396
+#: admin/class-lddfw-admin.php:1417
 msgid "Auto-assign delivery drivers"
 msgstr "שיוך אוטומטי לשליחים"
 
-#: admin/class-lddfw-admin.php:2408
+#: admin/class-lddfw-admin.php:2470
 msgid "Auto-assign drivers action  happen on processing status orders."
 msgstr "פעולת שיוך הזמנות אוטומטית לשליחים מתרחשת בסטטוס הזמנה בתהליך."
 
-#: admin/class-lddfw-admin.php:1403
+#: admin/class-lddfw-admin.php:1432
+msgid "Auto-assign drivers to suborders"
+msgstr "שיוך אוטומטי של נהגים להזמנות משנה"
+
+#: admin/class-lddfw-admin.php:1424
 msgid "Auto-assign method"
 msgstr "שיטת חלוקת הזמנות אוטומטית לשליחים"
 
-#: includes/class-lddfw-reports.php:482 includes/class-lddfw-reports.php:568
+#: includes/class-lddfw-reports.php:588 includes/class-lddfw-reports.php:674
 msgid "Availability"
 msgstr "זמינות"
 
-#: includes/class-lddfw-driver.php:486 includes/class-lddfw-driver.php:495
-#: includes/class-lddfw-screens.php:333 includes/class-lddfw-screens.php:342
+#: includes/class-lddfw-driver.php:496 includes/class-lddfw-driver.php:505
+#: includes/class-lddfw-screens.php:334 includes/class-lddfw-screens.php:343
 msgid "Availability status"
 msgstr "סטטוס זמינות"
 
-#: admin/class-lddfw-admin.php:3366 includes/class-lddfw-driver.php:483
-#: includes/class-lddfw-driver.php:492 includes/class-lddfw-screens.php:330
-#: includes/class-lddfw-screens.php:339 includes/lddfw-metaboxes.php:145
+#: admin/class-lddfw-admin.php:3481 includes/class-lddfw-driver.php:493
+#: includes/class-lddfw-driver.php:502 includes/class-lddfw-screens.php:331
+#: includes/class-lddfw-screens.php:340 includes/lddfw-metaboxes.php:144
 msgid "Available"
 msgstr "פנוי"
 
-#: includes/class-lddfw-reports.php:586
+#: includes/class-lddfw-reports.php:692
 msgid "Availables"
 msgstr "זמין"
 
-#: includes/class-lddfw-password.php:234 includes/class-lddfw-password.php:287
+#: includes/class-lddfw-password.php:232 includes/class-lddfw-password.php:285
 msgid "Back to forgot password"
 msgstr "חזרה לשכחת סיסמא"
 
-#: includes/class-lddfw-application.php:115
-#: includes/class-lddfw-application.php:161
-#: includes/class-lddfw-password.php:164
+#: includes/class-lddfw-application.php:113
+#: includes/class-lddfw-application.php:159
+#: includes/class-lddfw-password.php:162
 msgid "Back to login"
 msgstr "חזרה להתחברות"
 
-#: admin/class-lddfw-admin.php:3401 includes/class-lddfw-driver.php:553
+#: admin/class-lddfw-admin.php:3523 includes/class-lddfw-driver.php:563
 msgid "Bicycling"
 msgstr "רכיבה על אופניים"
 
-#: includes/class-lddfw-order.php:540
+#: includes/class-lddfw-order.php:543
 msgid "Billing Address"
 msgstr "כתובת המזמין"
 
-#: admin/class-lddfw-admin.php:1852
+#: admin/class-lddfw-admin.php:1875
 msgid "Billing Address 1"
 msgstr "כתובת 1"
 
-#: admin/class-lddfw-admin.php:1853
+#: admin/class-lddfw-admin.php:1876
 msgid "Billing Address 2"
 msgstr "כתובת 2"
 
-#: admin/class-lddfw-admin.php:1854
+#: admin/class-lddfw-admin.php:1877
 msgid "Billing City"
 msgstr "עיר"
 
-#: admin/class-lddfw-admin.php:1851
+#: admin/class-lddfw-admin.php:1874
 msgid "Billing Company"
 msgstr "שם חברה"
 
-#: admin/class-lddfw-admin.php:1857
+#: admin/class-lddfw-admin.php:1880
 msgid "Billing Country"
 msgstr "ארץ"
 
-#: admin/class-lddfw-admin.php:1849
+#: admin/class-lddfw-admin.php:1872
 msgid "Billing First Name"
 msgstr "שם פרטי"
 
-#: admin/class-lddfw-admin.php:1850
+#: admin/class-lddfw-admin.php:1873
 msgid "Billing Last Name"
 msgstr "שם משפחה"
 
-#: admin/class-lddfw-admin.php:1858
+#: admin/class-lddfw-admin.php:1881
 msgid "Billing Phone"
 msgstr "טלפון המזמין"
 
-#: admin/class-lddfw-admin.php:1856
+#: admin/class-lddfw-admin.php:1879
 msgid "Billing Postcode"
 msgstr "מיקוד"
 
-#: admin/class-lddfw-admin.php:1855
+#: admin/class-lddfw-admin.php:1878
 msgid "Billing State"
 msgstr "מדינה"
 
-#: admin/class-lddfw-admin.php:2995 admin/class-lddfw-admin.php:2996
+#: admin/class-lddfw-admin.php:3108 admin/class-lddfw-admin.php:3109
 msgid "Branding"
 msgstr "מיתוג"
 
-#: admin/class-lddfw-admin.php:1613
+#: admin/class-lddfw-admin.php:1642
 msgid "Button background"
 msgstr "צפה רקע הכפתור"
 
-#: admin/class-lddfw-admin.php:1606
+#: admin/class-lddfw-admin.php:1635
 msgid "Button text color"
 msgstr "צפה כתב הכפתור"
 
@@ -350,196 +354,196 @@ msgstr "צפה כתב הכפתור"
 msgid "by %s"
 msgstr "על ידי %s"
 
-#: includes/class-lddfw-order.php:388 includes/class-lddfw-order.php:422
-#: includes/class-lddfw-order.php:518
+#: includes/class-lddfw-order.php:391 includes/class-lddfw-order.php:425
+#: includes/class-lddfw-order.php:521
 msgid "Call"
 msgstr "חייג"
 
-#: includes/class-lddfw-order.php:256
+#: includes/class-lddfw-order.php:259
 msgid "Call Dispatch"
 msgstr "התקשר לחנות"
 
-#: includes/class-lddfw-driver.php:1100 includes/class-lddfw-driver.php:1115
+#: includes/class-lddfw-driver.php:1141 includes/class-lddfw-driver.php:1156
 msgid "Call driver"
 msgstr "התקשר לשליח"
 
-#: includes/class-lddfw-reports.php:587
+#: includes/class-lddfw-reports.php:693
 msgid "Can claim"
 msgstr "יכול לשייך"
 
-#: includes/class-lddfw-reports.php:587
+#: includes/class-lddfw-reports.php:693
 msgid "Can't claim"
 msgstr "אינו יכול לשייך"
 
-#: includes/class-lddfw-driver.php:738 includes/class-lddfw-order.php:719
-#: includes/class-lddfw-order.php:737 includes/class-lddfw-order.php:773
-#: includes/class-lddfw-order.php:1034 includes/class-lddfw-order.php:1109
+#: includes/class-lddfw-driver.php:748 includes/class-lddfw-order.php:722
+#: includes/class-lddfw-order.php:740 includes/class-lddfw-order.php:776
+#: includes/class-lddfw-order.php:1037 includes/class-lddfw-order.php:1137
 msgid "Cancel"
 msgstr "ביטול"
 
-#: admin/class-lddfw-admin.php:3586
+#: admin/class-lddfw-admin.php:3708
 msgid "Change status to"
 msgstr "שנה סטטוס ל-"
 
-#: includes/class-lddfw-screens.php:565
+#: includes/class-lddfw-screens.php:566
 msgid "Choose orders and click on the Claim Orders button"
 msgstr "בחר הזמנות ולחץ על כפתור שיוך הזמנות"
 
-#: includes/class-lddfw-screens.php:506
+#: includes/class-lddfw-screens.php:507
 msgid "Choose orders and click on the Out For Delivery button"
 msgstr "בחר הזמנות ולחץ על כפתור למשלוח"
 
-#: admin/class-lddfw-admin.php:1987
+#: admin/class-lddfw-admin.php:2010
 msgid "Choose which orders the drivers will be able to claim."
 msgstr "בחר אילו הזמנות השליח יוכל לשייך לעצמו"
 
-#: includes/class-lddfw-driver.php:666 includes/class-lddfw-driver.php:668
+#: includes/class-lddfw-driver.php:676 includes/class-lddfw-driver.php:678
 msgid "City"
 msgstr "עיר"
 
-#: includes/class-lddfw-driver.php:841
+#: includes/class-lddfw-driver.php:852
 msgid "City is empty."
 msgstr "שדה עיר ריק."
 
-#: includes/class-lddfw-order.php:767
+#: includes/class-lddfw-order.php:770
 msgid "Claim more orders"
 msgstr "שייך עוד הזמנות"
 
-#: includes/class-lddfw-order.php:754
+#: includes/class-lddfw-order.php:757
 msgid "Claim Order"
 msgstr "שייך הזמנות"
 
-#: includes/class-lddfw-screens.php:554 includes/class-lddfw-screens.php:589
+#: includes/class-lddfw-screens.php:555 includes/class-lddfw-screens.php:590
 msgid "Claim Orders"
 msgstr "שיוך הזמנות"
 
-#: includes/class-lddfw-reports.php:483 includes/class-lddfw-reports.php:569
-#: includes/class-lddfw-screens.php:102 includes/class-lddfw-screens.php:418
+#: includes/class-lddfw-reports.php:589 includes/class-lddfw-reports.php:675
+#: includes/class-lddfw-screens.php:103 includes/class-lddfw-screens.php:419
 msgid "Claim orders"
 msgstr "שייך הזמנות"
 
-#: admin/class-lddfw-admin.php:1388
+#: admin/class-lddfw-admin.php:1409
 msgid "Claim orders limitation"
 msgstr "הגבלות שיוך לשליח"
 
-#: admin/class-lddfw-admin.php:2011
+#: admin/class-lddfw-admin.php:2034
 msgid "Claim orders option available for processing status orders."
 msgstr "אפשרות לשייך הזמנות זמינה לסטטוס הזמנה בתהליך."
 
-#: includes/class-lddfw-order.php:732
+#: includes/class-lddfw-order.php:735
 msgid "Close"
 msgstr "סגור"
 
-#: includes/class-lddfw-reports.php:362 includes/class-lddfw-reports.php:411
-#: includes/class-lddfw-reports.php:423 includes/class-lddfw-screens.php:707
+#: includes/class-lddfw-reports.php:441 includes/class-lddfw-reports.php:508
+#: includes/class-lddfw-reports.php:529 includes/class-lddfw-screens.php:719
 msgid "Commission"
 msgstr "עמלה"
 
-#: admin/class-lddfw-admin.php:1427
+#: admin/class-lddfw-admin.php:1456
 msgid "Commissions"
-msgstr ""
+msgstr "עמלות"
 
-#: includes/class-lddfw-driver.php:648 includes/class-lddfw-driver.php:650
+#: includes/class-lddfw-driver.php:658 includes/class-lddfw-driver.php:660
 msgid "Company"
 msgstr "חברה"
 
-#: includes/class-lddfw-password.php:275
+#: includes/class-lddfw-password.php:273
 msgid "Confirm password"
 msgstr "חזור על הסיסמא"
 
-#: includes/class-lddfw-driver.php:601
+#: includes/class-lddfw-driver.php:611
 msgid "Contact Info"
 msgstr "פרטים"
 
-#: includes/class-lddfw-order.php:272
+#: includes/class-lddfw-order.php:275
 msgid "Coordinates:"
 msgstr "קורדינטות:"
 
-#: includes/class-lddfw-driver.php:688
+#: includes/class-lddfw-driver.php:698
 msgid "Country / Region"
 msgstr "מדינה / אזור"
 
-#: includes/class-lddfw-driver.php:844
+#: includes/class-lddfw-driver.php:855
 msgid "Country is empty."
 msgstr ""
 "שדה מדינה ריק.\n"
 
-#: includes/class-lddfw-password.php:272
+#: includes/class-lddfw-password.php:270
 msgid "Create a new password."
 msgstr "צור סיסמא חדשה."
 
-#: includes/class-lddfw-reports.php:342
+#: includes/class-lddfw-reports.php:409
 msgid "Custom"
 msgstr "מיוחד"
 
 #: admin/class-lddfw-admin.php:824 admin/class-lddfw-admin.php:839
-#: admin/class-lddfw-admin.php:840 admin/class-lddfw-admin.php:3076
+#: admin/class-lddfw-admin.php:840 admin/class-lddfw-admin.php:3189
 msgid "Custom Fields"
 msgstr "שדות מיוחדים"
 
-#: includes/class-lddfw-order.php:472
+#: includes/class-lddfw-order.php:475
 msgid "Customer"
 msgstr "לקוח"
 
-#: includes/class-lddfw-order.php:835
+#: includes/class-lddfw-order.php:838
 msgid "Customer and admin can view the photo at any time."
 msgstr "לקוח ומנהל יכולים לצפות בתמונה בכל עת."
 
-#: includes/class-lddfw-order.php:885
+#: includes/class-lddfw-order.php:888
 msgid "Customer and admin can view the signature at any time."
 msgstr "לקוח ומנהל יכולים לצפות בחתימה בכל עת."
 
-#: admin/class-lddfw-admin.php:1178
+#: admin/class-lddfw-admin.php:1184
 msgid "Customer permissions"
 msgstr "הרשאות לקוח"
 
-#: admin/class-lddfw-admin.php:2182 admin/class-lddfw-admin.php:3383
-#: includes/class-lddfw-driver.php:539
+#: admin/class-lddfw-admin.php:2218 admin/class-lddfw-admin.php:3501
+#: includes/class-lddfw-driver.php:549
 msgid "Dark Mode"
-msgstr ""
+msgstr "מימשק כהה"
 
-#: admin/class-lddfw-admin.php:3070 includes/class-lddfw-reports.php:436
-#: includes/class-lddfw-screens.php:95 includes/class-lddfw-screens.php:318
+#: admin/class-lddfw-admin.php:3183 includes/class-lddfw-reports.php:542
+#: includes/class-lddfw-screens.php:96 includes/class-lddfw-screens.php:319
 msgid "Dashboard"
 msgstr "ראשי"
 
-#: includes/class-lddfw-order.php:185
+#: includes/class-lddfw-order.php:188
 msgid "Date"
 msgstr "תאריך"
 
-#: includes/class-lddfw-reports.php:336
+#: includes/class-lddfw-reports.php:401
 msgid "Dates"
 msgstr "תאריכים"
 
-#: admin/class-lddfw-admin.php:1891 admin/class-lddfw-admin.php:1917
-#: admin/class-lddfw-admin.php:1954 admin/class-lddfw-admin.php:2455
-#: admin/class-lddfw-admin.php:2542 admin/class-lddfw-admin.php:2644
-#: admin/class-lddfw-admin.php:2670 admin/class-lddfw-admin.php:2707
+#: admin/class-lddfw-admin.php:1914 admin/class-lddfw-admin.php:1940
+#: admin/class-lddfw-admin.php:1977 admin/class-lddfw-admin.php:2517
+#: admin/class-lddfw-admin.php:2604 admin/class-lddfw-admin.php:2706
+#: admin/class-lddfw-admin.php:2732 admin/class-lddfw-admin.php:2769
 msgid "Default template"
 msgstr "תבנית ברירת מחדל"
 
-#: admin/class-lddfw-admin.php:1742 admin/class-lddfw-admin.php:3449
+#: admin/class-lddfw-admin.php:1765 admin/class-lddfw-admin.php:3571
 msgid "Delete image"
 msgstr "מחק תמונה"
 
-#: includes/class-lddfw-order.php:676 includes/class-lddfw-screens.php:115
-#: includes/class-lddfw-screens.php:450 includes/class-lddfw-screens.php:615
+#: includes/class-lddfw-order.php:679 includes/class-lddfw-screens.php:116
+#: includes/class-lddfw-screens.php:451 includes/class-lddfw-screens.php:625
 msgid "Delivered"
 msgstr "נשלח"
 
-#: includes/class-lddfw-orders.php:1106 includes/lddfw-metaboxes.php:85
+#: includes/class-lddfw-orders.php:1121 includes/lddfw-metaboxes.php:84
 msgid "Delivered Date"
 msgstr "תאריך משלוח"
 
-#: includes/class-lddfw-order.php:199
+#: includes/class-lddfw-order.php:202
 msgid "Delivered date"
 msgstr "תאריך משלוח"
 
-#: admin/class-lddfw-admin.php:1261
+#: admin/class-lddfw-admin.php:1267
 msgid "Delivered status"
 msgstr "סטטוס סופק"
 
-#: includes/class-lddfw-activator.php:97
+#: includes/class-lddfw-activator.php:96
 msgid "Delivered to the customer."
 msgstr "סופק ללקוח."
 
@@ -552,7 +556,7 @@ msgstr "נשלח היום"
 msgid "Delivery Driver"
 msgstr "שליח"
 
-#: includes/class-lddfw-activator.php:68
+#: includes/class-lddfw-activator.php:67
 msgid "Delivery driver"
 msgstr "שליח"
 
@@ -561,15 +565,15 @@ msgstr "שליח"
 msgid "Delivery driver %1$s has been assigned to order %2$s"
 msgstr "השליח %1$s שויך להזמנה %2$s"
 
-#: admin/class-lddfw-admin.php:3504
+#: admin/class-lddfw-admin.php:3626
 msgid "Delivery driver address coordinates"
 msgstr "קורדינטות כתובת השליח"
 
-#: includes/class-lddfw-application.php:76
+#: includes/class-lddfw-application.php:75
 msgid "Delivery Driver Application"
 msgstr "טופס שליח"
 
-#: admin/class-lddfw-admin.php:1836
+#: admin/class-lddfw-admin.php:1859
 msgid "Delivery Driver First Name"
 msgstr "שם פרטי של השליח"
 
@@ -577,85 +581,89 @@ msgstr "שם פרטי של השליח"
 msgid "Delivery driver has been assigned to order."
 msgstr "שליח שויך להזמנה."
 
-#: admin/class-lddfw-admin.php:3347
+#: admin/class-lddfw-admin.php:3462
 msgid "Delivery Driver Info"
 msgstr "מידע אודות השליח"
 
-#: admin/class-lddfw-admin.php:1837
+#: admin/class-lddfw-admin.php:1860
 msgid "Delivery Driver Last Name"
 msgstr "שם משפחה של השליח"
 
-#: admin/class-lddfw-admin.php:1838
+#: admin/class-lddfw-admin.php:1861
 msgid "Delivery Driver Page"
 msgstr "עמוד השליחים"
 
-#: admin/class-lddfw-admin.php:3069
+#: admin/class-lddfw-admin.php:3182
 msgid "Delivery Drivers"
 msgstr "שליחים"
 
-#: admin/class-lddfw-admin.php:1222
+#: admin/class-lddfw-admin.php:1228
 msgid "Delivery drivers page"
 msgstr "דף שליחים"
 
-#: admin/class-lddfw-admin.php:3069
+#: admin/class-lddfw-admin.php:3182
 msgid "Delivery Drivers Settings"
 msgstr "הגדרות שליח"
 
-#: includes/class-lddfw-driver.php:475
+#: includes/class-lddfw-driver.php:485
 msgid "Delivery Settings"
 msgstr "הגדרות משלוח"
 
-#: admin/class-lddfw-admin.php:1238
+#: admin/class-lddfw-admin.php:1244
 msgid "Delivery statuses"
 msgstr "סטטוס משלוחים"
 
-#: admin/class-lddfw-admin.php:2153
+#: admin/class-lddfw-admin.php:2177
 msgid "Delivery total percentage"
 msgstr "אחוז ממחיר המשלוח"
 
-#: admin/class-lddfw-admin.php:3089
+#: admin/class-lddfw-admin.php:3202
 msgid "Developed by"
 msgstr "פותח ע\"י"
 
-#: includes/class-lddfw-order.php:147
+#: includes/class-lddfw-order.php:148
 msgid "Direction"
-msgstr ""
+msgstr "כיוון"
 
-#: admin/class-lddfw-admin.php:3983
+#: admin/class-lddfw-admin.php:4111
 msgid "Disable auto assign drivers for this method."
 msgstr "השבת שיוך אוטומטי לשליח למשלוח זה."
 
-#: includes/class-lddfw-order.php:1377
+#: admin/class-lddfw-admin.php:4116
+msgid "Disable claim orders for this method."
+msgstr "השבת שיוך הזמנות עבור שיטה זו."
+
+#: includes/class-lddfw-order.php:1416
 msgid "Discount"
 msgstr "הנחה"
 
-#: admin/class-lddfw-admin.php:1308
+#: admin/class-lddfw-admin.php:1314
 msgid "Dispatch phone number"
 msgstr "טלפון החנות"
 
-#: includes/class-lddfw-orders.php:448 includes/class-lddfw-orders.php:654
-#: includes/class-lddfw-orders.php:1103
+#: admin/class-lddfw-admin.php:2179 includes/class-lddfw-orders.php:448
+#: includes/class-lddfw-orders.php:654 includes/class-lddfw-orders.php:1118
 msgid "Distance"
 msgstr "מרחק"
 
-#: admin/class-lddfw-admin.php:2155
-msgid "Distance based pricing - mile / km x price"
-msgstr "תמחור מבוסס מרחק - מייל / ק\"מ x מחיר"
+#: admin/class-lddfw-admin.php:2181
+msgid "Distance + Time"
+msgstr "מרחק + זמן"
 
 #: includes/class-lddfw-route.php:382
 msgid "Distance service returned an error status."
 msgstr "שירות המרחק החזיר מצב שגיאה."
 
-#: admin/class-lddfw-admin.php:3089
+#: admin/class-lddfw-admin.php:3202
 msgid "Documents"
 msgstr "מסמכים"
 
-#: includes/class-lddfw-order.php:929 includes/class-lddfw-order.php:1108
+#: includes/class-lddfw-order.php:932 includes/class-lddfw-order.php:1136
 #: includes/class-lddfw-route.php:106
 msgid "Done"
 msgstr "סיים"
 
-#: includes/class-lddfw-order.php:923
+#: includes/class-lddfw-order.php:926
 msgid "Draw signature"
 msgstr "צייר חתימה"
 
@@ -663,11 +671,11 @@ msgstr "צייר חתימה"
 msgid "Drive to the next delivery"
 msgstr "צא למשלוח הבא"
 
-#: admin/class-lddfw-admin.php:3249 includes/class-lddfw-order.php:580
+#: admin/class-lddfw-admin.php:3362 includes/class-lddfw-order.php:583
 #: includes/class-lddfw-reports.php:205 includes/class-lddfw-reports.php:225
-#: includes/class-lddfw-reports.php:407 includes/class-lddfw-reports.php:419
-#: includes/class-lddfw-reports.php:561 includes/class-lddfw-reports.php:580
-#: includes/class-lddfw-route.php:1261 includes/lddfw-metaboxes.php:47
+#: includes/class-lddfw-reports.php:486 includes/class-lddfw-reports.php:516
+#: includes/class-lddfw-reports.php:667 includes/class-lddfw-reports.php:686
+#: includes/class-lddfw-route.php:1264 includes/lddfw-metaboxes.php:47
 msgid "Driver"
 msgstr "שליח"
 
@@ -682,11 +690,11 @@ msgstr "השליח %s שינה את סטטוס ההזמנה"
 msgid "Driver %s note"
 msgstr "הערת השליח %s "
 
-#: admin/class-lddfw-admin.php:3350
+#: admin/class-lddfw-admin.php:3465
 msgid "Driver account status"
 msgstr "סטטוס חשבון שליח"
 
-#: includes/class-lddfw-application.php:145
+#: includes/class-lddfw-application.php:143
 msgid "Driver Application"
 msgstr "טופס שליח"
 
@@ -709,15 +717,15 @@ msgstr[1] "שליח שוייך <span class=\"count\">(%s)</span>"
 msgstr[2] "שליח שוייך <span class=\"count\">(%s)</span>"
 msgstr[3] "שליח שוייך <span class=\"count\">(%s)</span>"
 
-#: admin/class-lddfw-admin.php:1245
+#: admin/class-lddfw-admin.php:1251
 msgid "Driver assigned status"
 msgstr "סטטוס שויך לשליח"
 
-#: admin/class-lddfw-admin.php:3361
+#: admin/class-lddfw-admin.php:3476
 msgid "Driver availability"
 msgstr "זמינות השליח"
 
-#: admin/class-lddfw-admin.php:3412
+#: admin/class-lddfw-admin.php:3534
 msgid "Driver can claim orders"
 msgstr "שליחים יכולים לשייך הזמנות"
 
@@ -731,20 +739,20 @@ msgstr "השליח שינה את סטטוס ההזמנה"
 msgid "Driver Commission"
 msgstr "עמלת שליח"
 
-#: admin/class-lddfw-admin.php:1434
+#: admin/class-lddfw-admin.php:1463
 msgid "Driver commissions"
 msgstr "עמלות שליחים"
 
-#: includes/class-lddfw-driver.php:1071 includes/class-lddfw-driver.php:1073
+#: includes/class-lddfw-driver.php:1112 includes/class-lddfw-driver.php:1114
 msgid "Driver details"
 msgstr "פרטי השליח"
 
-#: includes/lddfw-metaboxes.php:78
+#: includes/lddfw-metaboxes.php:77
 msgid "Driver Note"
 msgstr "הערת שליח"
 
-#: admin/class-lddfw-admin.php:596 admin/class-lddfw-admin.php:3911
-#: admin/class-lddfw-admin.php:3936 includes/class-lddfw-order.php:607
+#: admin/class-lddfw-admin.php:596 admin/class-lddfw-admin.php:4033
+#: admin/class-lddfw-admin.php:4058 includes/class-lddfw-order.php:610
 #: public/class-lddfw-public.php:144
 #: woocommerce/emails/admin-delivered-order.php:43
 #: woocommerce/emails/customer-failed-delivery-order.php:47
@@ -753,63 +761,63 @@ msgstr "הערת שליח"
 msgid "Driver note"
 msgstr "הערת השליח"
 
-#: includes/class-lddfw-driver.php:811
+#: includes/class-lddfw-driver.php:822
 msgid "Driver number is empty."
 msgstr "מספר הנהג ריק."
 
 #: admin/class-lddfw-admin.php:936 admin/class-lddfw-admin.php:951
-#: admin/class-lddfw-admin.php:952 admin/class-lddfw-admin.php:3077
+#: admin/class-lddfw-admin.php:952 admin/class-lddfw-admin.php:3190
 msgid "Driver Pages"
 msgstr "דפי נהג"
 
-#: admin/class-lddfw-admin.php:3372
+#: admin/class-lddfw-admin.php:3487
 msgid "Driver panel theme"
-msgstr ""
+msgstr "תבנית מימשק נהגים"
 
-#: admin/class-lddfw-admin.php:1342
+#: admin/class-lddfw-admin.php:1348
 msgid "Driver permissions"
 msgstr "הרשאות שליח"
 
-#: admin/class-lddfw-admin.php:3432
+#: admin/class-lddfw-admin.php:3554
 msgid "Driver Photo"
 msgstr "תמונת השליח"
 
-#: admin/class-lddfw-admin.php:1186
+#: admin/class-lddfw-admin.php:1192
 msgid "Driver tracking"
-msgstr ""
+msgstr "מעקב אחר נהגים"
 
-#: admin/class-lddfw-admin.php:1194
+#: admin/class-lddfw-admin.php:1200
 msgid "Driver tracking interval"
-msgstr ""
+msgstr "מרווח מעקב אחר נהג"
 
-#: admin/class-lddfw-admin.php:3868 includes/class-lddfw-reports.php:140
-#: includes/class-lddfw-reports.php:223 includes/class-lddfw-reports.php:358
-#: includes/class-lddfw-reports.php:419 includes/class-lddfw-reports.php:478
-#: includes/class-lddfw-reports.php:578
+#: admin/class-lddfw-admin.php:3990 includes/class-lddfw-reports.php:140
+#: includes/class-lddfw-reports.php:223 includes/class-lddfw-reports.php:427
+#: includes/class-lddfw-reports.php:516 includes/class-lddfw-reports.php:584
+#: includes/class-lddfw-reports.php:684
 msgid "Drivers"
 msgstr "שליחים"
 
-#: includes/lddfw-metaboxes.php:154
+#: includes/lddfw-metaboxes.php:153
 msgid "drivers"
 msgstr "שליחים"
 
-#: admin/class-lddfw-admin.php:3766
+#: admin/class-lddfw-admin.php:3888
 msgid "Drivers app"
 msgstr "אפליקציית שליחים"
 
-#: admin/class-lddfw-admin.php:2784
+#: admin/class-lddfw-admin.php:2897
 msgid "Drivers can call this number if they have questions about orders."
 msgstr "שליחים יכולים להתקשר למספר זה אם יש להם שאלות לגבי הזמנות."
 
-#: admin/class-lddfw-admin.php:1380
+#: admin/class-lddfw-admin.php:1401
 msgid "Drivers can claim orders"
 msgstr "שליחים יכולים לשייך הזמנות"
 
-#: includes/class-lddfw-reports.php:333
+#: includes/class-lddfw-reports.php:398
 msgid "Drivers commissions"
 msgstr "עמלות שליחים"
 
-#: admin/class-lddfw-admin.php:1561
+#: admin/class-lddfw-admin.php:1590
 msgid "Drivers initial screen"
 msgstr "מסך פתיחה לשליחים"
 
@@ -817,27 +825,27 @@ msgstr "מסך פתיחה לשליחים"
 msgid "Drivers orders"
 msgstr "הזמנות שליחים"
 
-#: admin/class-lddfw-admin.php:1320
+#: admin/class-lddfw-admin.php:1326
 msgid "Drivers Panel"
-msgstr ""
+msgstr "מימשק נהגים"
 
-#: includes/class-lddfw-route.php:989
+#: includes/class-lddfw-route.php:991
 msgid "Drivers Routes"
 msgstr "מסלולי שליחים"
 
-#: admin/class-lddfw-admin.php:2977 admin/class-lddfw-admin.php:2978
+#: admin/class-lddfw-admin.php:3090 admin/class-lddfw-admin.php:3091
 msgid "Drivers settings"
 msgstr "הגדרות שליחים"
 
-#: admin/class-lddfw-admin.php:3399 includes/class-lddfw-driver.php:551
+#: admin/class-lddfw-admin.php:3521 includes/class-lddfw-driver.php:561
 msgid "Driving"
 msgstr "נהיגה"
 
-#: admin/class-lddfw-admin.php:1674 admin/class-lddfw-admin.php:3544
+#: admin/class-lddfw-admin.php:1700 admin/class-lddfw-admin.php:3666
 msgid "e.g. -122.478611"
 msgstr "e.g. -122.478611"
 
-#: admin/class-lddfw-admin.php:1657 admin/class-lddfw-admin.php:3529
+#: admin/class-lddfw-admin.php:1686 admin/class-lddfw-admin.php:3651
 msgid "e.g. 37.819722"
 msgstr "e.g. 37.819722"
 
@@ -857,17 +865,17 @@ msgstr "ערוך אזור"
 msgid "Either the email or password you entered is invalid."
 msgstr "הדוא\"ל או הסיסמה שהזנת אינם חוקיים."
 
-#: includes/class-lddfw-application.php:151 includes/class-lddfw-login.php:69
-#: includes/class-lddfw-password.php:155 includes/class-lddfw-reports.php:480
-#: includes/class-lddfw-reports.php:566
+#: includes/class-lddfw-application.php:149 includes/class-lddfw-login.php:69
+#: includes/class-lddfw-password.php:153 includes/class-lddfw-reports.php:586
+#: includes/class-lddfw-reports.php:672
 msgid "Email"
 msgstr "מייל"
 
-#: includes/class-lddfw-driver.php:722
+#: includes/class-lddfw-driver.php:732
 msgid "Email address"
 msgstr "כתובת דוא\"ל"
 
-#: includes/class-lddfw-driver.php:826
+#: includes/class-lddfw-driver.php:837
 msgid "Email exist for another user."
 msgstr "דוא\"ל קיים עבור משתמש אחר."
 
@@ -875,26 +883,32 @@ msgstr "דוא\"ל קיים עבור משתמש אחר."
 msgid "Email field is empty."
 msgstr "כתובת מייל ריקה."
 
-#: includes/class-lddfw-application.php:74
+#: includes/class-lddfw-application.php:73
 msgid "Email is invalid."
 msgstr "כתובת מייל אינה תקינה."
 
-#: admin/class-lddfw-admin.php:3825
+#: admin/class-lddfw-admin.php:3947
 msgid ""
 "Email/SMS/WhatsApp sends the tracking URL. Please add the following "
 "[tracking_url] tag to the message."
 msgstr ""
+"כתובת המעקב נשלחת ב EMAIL/SMS/WhatsApp, אנא הוסף את התג [tracking_url] "
+"להודעה."
 
 #: includes/class-lddfw-password.php:66
 #, php-format
 msgid "Email: %s"
 msgstr "מייל: %s"
 
-#: admin/class-lddfw-admin.php:1982
+#: admin/class-lddfw-admin.php:2005
 msgid "Enable all orders"
 msgstr "כל ההזמנות"
 
-#: admin/class-lddfw-admin.php:2428
+#: admin/class-lddfw-admin.php:2397
+msgid "Enable auto-assign drivers to suborders if they exist."
+msgstr "אפשר שיוך אוטומטי של נהגים להזמנות משנה אם קיימות."
+
+#: admin/class-lddfw-admin.php:2490
 msgid ""
 "Enable auto-assigns and claim orders options for orders that contain virtual "
 "items."
@@ -902,42 +916,42 @@ msgstr ""
 "אפשר שיוך אוטומטי לשליח ושיוך הזמנות ע\"י השליח להזמנות המכילות פריטים "
 "וירטואליים."
 
-#: admin/class-lddfw-admin.php:2406
+#: admin/class-lddfw-admin.php:2468
 msgid "Enable auto-assigns delivery drivers."
 msgstr "אפשר שיוך הזמנות אוטומטי לשליחים."
 
-#: admin/class-lddfw-admin.php:2048
+#: admin/class-lddfw-admin.php:2071
 #, fuzzy
 #| msgid "Enable drivers tracking."
 msgid "Enable driver tracking."
 msgstr "אפשר מעקב אחר נהגים."
 
-#: admin/class-lddfw-admin.php:2009
+#: admin/class-lddfw-admin.php:2032
 msgid "Enable drivers to claim orders"
 msgstr "אפשר לשליחים לשייך הזמנות"
 
-#: admin/class-lddfw-admin.php:2357
+#: admin/class-lddfw-admin.php:2418
 msgid "Enable new drivers application form."
 msgstr "אפשר טופס בקשה לנהגים חדשים."
 
-#: admin/class-lddfw-admin.php:1984
+#: admin/class-lddfw-admin.php:2007
 msgid "Enable orders that pickup city is the same as driver city"
 msgstr "אפשר הזמנות שעיר האיסוף זהה לעיר הנהג"
 
-#: admin/class-lddfw-admin.php:1985
+#: admin/class-lddfw-admin.php:2008
 msgid ""
 "Enable orders that pickup city or shipping city is the same as driver city"
 msgstr "אפשר הזמנות שעיר האיסוף או עיר המשלוח זהה לעיר הנהג"
 
-#: admin/class-lddfw-admin.php:1983
+#: admin/class-lddfw-admin.php:2006
 msgid "Enable orders that shipping city is the same as driver city"
 msgstr "אפשר הזמנות שעיר המשלוח זהה לעיר הנהג"
 
-#: includes/class-lddfw-driver.php:724
+#: includes/class-lddfw-driver.php:734
 msgid "Enter email"
 msgstr "הזן דוא\"ל"
 
-#: includes/class-lddfw-driver.php:735
+#: includes/class-lddfw-driver.php:745
 msgid "Enter password"
 msgstr "הזן סיסמה"
 
@@ -945,11 +959,11 @@ msgstr "הזן סיסמה"
 msgid "Enter your details below to continue."
 msgstr "הזן את הפרטים שלך להלן כדי להמשיך."
 
-#: includes/class-lddfw-password.php:152
+#: includes/class-lddfw-password.php:150
 msgid "Enter your email, and we'll email you a link to change your password."
 msgstr "הזן את המייל שלך ואנחנו נשלח לך קישור לשינוי הסיסמה שלך."
 
-#: includes/functions.php:643
+#: includes/functions.php:677
 msgid "Estimated time of arrival"
 msgstr "זמן הגעה משוער"
 
@@ -959,16 +973,16 @@ msgstr "זמן הגעה משוער"
 msgid "Estimated time of arrival: %s"
 msgstr "זמן הגעה משוער: %s"
 
-#: admin/class-lddfw-admin.php:1923 admin/class-lddfw-admin.php:2676
+#: admin/class-lddfw-admin.php:1946 admin/class-lddfw-admin.php:2738
 msgid "ETA"
 msgstr "זמן הגעה משוער"
 
-#: admin/class-lddfw-admin.php:2082
+#: admin/class-lddfw-admin.php:2105
 #, php-format
 msgid "Every %s seconds"
-msgstr ""
+msgstr "כל %s שניות"
 
-#: includes/lddfw-metaboxes.php:92
+#: includes/lddfw-metaboxes.php:91
 msgid "Failed Attempt Date"
 msgstr "תאריך כישלון משלוח"
 
@@ -976,11 +990,11 @@ msgstr "תאריך כישלון משלוח"
 msgid "Failed Date"
 msgstr "תאריך כישלון משלוח"
 
-#: includes/class-lddfw-order.php:193
+#: includes/class-lddfw-order.php:196
 msgid "Failed date"
 msgstr "תאריך כישלון משלוח"
 
-#: index.php:89 admin/class-lddfw-admin.php:1357
+#: index.php:89 admin/class-lddfw-admin.php:1378
 #: includes/class-lddfw-reports.php:66 includes/class-lddfw-reports.php:119
 #: includes/class-lddfw-reports.php:145 includes/class-lddfw-reports.php:213
 msgid "Failed delivery"
@@ -1000,11 +1014,11 @@ msgstr[1] "משלוח נכשל <span class=\"count\">(%s)</span>"
 msgstr[2] "משלוח נכשל <span class=\"count\">(%s)</span>"
 msgstr[3] "משלוח נכשל <span class=\"count\">(%s)</span>"
 
-#: admin/class-lddfw-admin.php:1269
+#: admin/class-lddfw-admin.php:1275
 msgid "Failed delivery attempt status"
 msgstr "סטטוס משלוח נכשל"
 
-#: includes/class-lddfw-activator.php:94
+#: includes/class-lddfw-activator.php:93
 msgid "Failed delivery attempt."
 msgstr "ניסיון משלוח כושל."
 
@@ -1041,9 +1055,10 @@ msgstr "שליחת ה- SMS נכשלה, ספק ה- SMS אינו נתמך."
 msgid "Failed to send SMS, the SMS text is missing."
 msgstr "שליחת ה- SMS נכשלה, טקסט ה- SMS חסר."
 
-#: includes/class-lddfw-whatsapp.php:176
-#, php-format
-msgid "Failed to send WhatsApp to %s, status %s"
+#: includes/class-lddfw-whatsapp.php:175
+#, fuzzy, php-format
+#| msgid "Failed to send WhatsApp to %s, status %s"
+msgid "Failed to send WhatsApp to %1$s, status %2$s"
 msgstr "שליחת WhatsApp אל %s נכשלה, סטטוס %s"
 
 #: includes/class-lddfw-whatsapp.php:47
@@ -1074,7 +1089,7 @@ msgstr "שליחת WhatsApp נכשלה, ספק WhatsApp אינו נתמך."
 msgid "Failed to send WhatsApp, the WhatsApp text is missing."
 msgstr "שליחת WhatsApp נכשלה, הטקסט של WhatsApp חסר."
 
-#: admin/class-lddfw-admin.php:3860
+#: admin/class-lddfw-admin.php:3982
 msgid "Filter By"
 msgstr "סינון ע\"י"
 
@@ -1082,84 +1097,85 @@ msgstr "סינון ע\"י"
 msgid "Finish planning route"
 msgstr "סיים לתכנן מסלול"
 
-#: includes/class-lddfw-driver.php:636 includes/class-lddfw-driver.php:638
+#: includes/class-lddfw-driver.php:646 includes/class-lddfw-driver.php:648
 msgid "First name"
 msgstr "שם פרטי"
 
-#: includes/class-lddfw-driver.php:829
+#: includes/class-lddfw-driver.php:840
 msgid "First name is empty."
 msgstr "שדה שם פרטי ריק"
 
-#: admin/class-lddfw-admin.php:2152
+#: admin/class-lddfw-admin.php:2176
 msgid "Fixed Price"
 msgstr "מחיר"
 
-#: admin/class-lddfw-admin.php:2619
+#: admin/class-lddfw-admin.php:2681
 #, php-format
 msgid ""
 "For more information about how to create a WhatsApp account %1$sclick "
 "here%2$s."
 msgstr "למידע נוסף על אופן יצירת חשבון WhatsApp %1$sלחץ כאן%2$s."
 
-#: admin/class-lddfw-admin.php:2516
+#: admin/class-lddfw-admin.php:2578
 #, php-format
 msgid ""
 "For more information about how to create an SMS account %1$sclick here%2$s."
 msgstr "למידע נוסף על אופן יצירת חשבון SMS %1$sלחץ כאן%2$s."
 
-#: admin/class-lddfw-admin.php:2062
+#: admin/class-lddfw-admin.php:2085
 #, fuzzy, php-format
 #| msgid "For more information about the tracking %1$sclick here%2$s."
 msgid ""
 "For more information about the tracking page, please %1$sclick here%2$s."
 msgstr "למידע נוסף על המעקב %1$sלחץ כאן%2$s."
 
-#: admin/class-lddfw-admin.php:3826
+#: admin/class-lddfw-admin.php:3948
 msgid ""
 "For the tracking map, please enable Geocoding API on both google API keys."
 msgstr ""
+"עבור מפת המעקב, אנא הפעל את ה-Geocoding API בשני מפתחות ה-API של Google."
 
 #: includes/class-lddfw-login.php:78
 msgid "Forgot password?"
 msgstr "שכחת סיסמא?"
 
-#: includes/class-lddfw-password.php:151
+#: includes/class-lddfw-password.php:149
 msgid "Forgot your password?"
 msgstr "שכחת סיסמא?"
 
-#: includes/class-lddfw-reports.php:347
+#: includes/class-lddfw-reports.php:414 includes/class-lddfw-reports.php:419
 msgid "From"
 msgstr "מ"
 
-#: includes/class-lddfw-driver.php:1000
+#: includes/class-lddfw-driver.php:1003
 msgid "from pickup address."
 msgstr "מכתובת האיסוף."
 
-#: includes/class-lddfw-application.php:149
+#: includes/class-lddfw-application.php:147
 msgid "Full name"
 msgstr "שם מלא"
 
-#: admin/class-lddfw-admin.php:2959
+#: admin/class-lddfw-admin.php:3072
 msgid "General Settings"
 msgstr "הגדרות כלליות"
 
-#: admin/class-lddfw-admin.php:2968 admin/class-lddfw-admin.php:2969
+#: admin/class-lddfw-admin.php:3081 admin/class-lddfw-admin.php:3082
 msgid "General settings"
 msgstr "הגדרות כלליות"
 
-#: includes/class-lddfw-order.php:833 includes/class-lddfw-order.php:883
+#: includes/class-lddfw-order.php:836 includes/class-lddfw-order.php:886
 msgid "Get proof of delivery."
 msgstr "קבל הוכחת משלוח."
 
-#: includes/class-lddfw-screens.php:227
+#: includes/class-lddfw-screens.php:228
 msgid "Get started"
 msgstr "התחל"
 
-#: admin/class-lddfw-admin.php:3423
+#: admin/class-lddfw-admin.php:3545
 msgid "Give the driver permission to claim orders."
 msgstr "תן לשליח אישור לשייך הזמנות."
 
-#: admin/class-lddfw-admin.php:1230
+#: admin/class-lddfw-admin.php:1236
 msgid "Google API key"
 msgstr "Google API key"
 
@@ -1167,14 +1183,18 @@ msgstr "Google API key"
 msgid "Google API key not exists."
 msgstr "מפתח ה- API של גוגל לא קיים."
 
-#: admin/class-lddfw-admin.php:1635 admin/class-lddfw-admin.php:2202
-#: includes/class-lddfw-driver.php:571
+#: admin/class-lddfw-admin.php:1664 admin/class-lddfw-admin.php:2241
+#: includes/class-lddfw-driver.php:581
 msgid "Google Maps"
 msgstr "Google Maps"
 
-#: includes/class-lddfw-route.php:1004
+#: includes/class-lddfw-route.php:1006
 msgid "Google maps not showing – missing key."
 msgstr "מפות גוגל לא מוצגות - חסר מפתח."
+
+#: includes/class-lddfw-order.php:1064
+msgid "Got it"
+msgstr "הבנתי"
 
 #: woocommerce/emails/driver-assigned-order-admin.php:27
 #: woocommerce/emails/driver-assigned-order-vendor.php:37
@@ -1199,15 +1219,15 @@ msgstr "שלום %s,"
 msgid "Home"
 msgstr "בית"
 
-#: index.php:240 includes/class-lddfw-route.php:1017 includes/functions.php:865
+#: index.php:240 includes/class-lddfw-route.php:1019 includes/functions.php:906
 msgid "hour"
 msgstr "שעה"
 
-#: index.php:241 includes/class-lddfw-route.php:1018 includes/functions.php:862
+#: index.php:241 includes/class-lddfw-route.php:1020 includes/functions.php:903
 msgid "hours"
 msgstr "שעות"
 
-#: includes/class-lddfw-driver.php:479 includes/class-lddfw-screens.php:326
+#: includes/class-lddfw-driver.php:489 includes/class-lddfw-screens.php:327
 msgid "I am"
 msgstr "אני"
 
@@ -1215,7 +1235,7 @@ msgstr "אני"
 msgid "If this was a mistake, just ignore this email and nothing will happen."
 msgstr "אם זו הייתה טעות, פשוט התעלם מדוא\"ל זה ושום דבר לא יקרה."
 
-#: admin/class-lddfw-admin.php:2795
+#: admin/class-lddfw-admin.php:2908
 #, php-format
 msgid ""
 "In order to use the Google Maps API, we need to create two keys for "
@@ -1226,27 +1246,27 @@ msgstr ""
 "הגבלת יישומים.%1$s למידע נוסף על אופן יצירת מפתח ה- API של גוגל%2$s לחץ "
 "כאן%3$s"
 
-#: includes/class-lddfw-activator.php:93
+#: includes/class-lddfw-activator.php:92
 msgid "Incorrect address."
 msgstr "כתובת לא נכונה."
 
-#: includes/class-lddfw-order.php:182
+#: includes/class-lddfw-order.php:185
 msgid "Info"
 msgstr "מידע"
 
-#: includes/class-lddfw-screens.php:140 includes/class-lddfw-screens.php:813
+#: includes/class-lddfw-screens.php:141 includes/class-lddfw-screens.php:825
 msgid "Information"
 msgstr "מידע"
 
-#: includes/class-lddfw-order.php:1230
+#: includes/class-lddfw-order.php:1269
 msgid "Item"
 msgstr "פריט"
 
-#: includes/class-lddfw-activator.php:96
+#: includes/class-lddfw-activator.php:95
 msgid "Item damaged."
 msgstr "פריט ניזוק."
 
-#: includes/class-lddfw-activator.php:95
+#: includes/class-lddfw-activator.php:94
 msgid "Item Lost."
 msgstr "פריט אבד."
 
@@ -1285,7 +1305,7 @@ msgstr "לידיעתך & mdash; הזמנתך #%s שוייכה על ידי שלי
 msgid "Just to let you know &mdash; your order #%s is out for delivery."
 msgstr "אנו שמחים להודיעך &mdash; שהזמנתך #%s יצאה למשלוח."
 
-#: admin/class-lddfw-admin.php:2802
+#: admin/class-lddfw-admin.php:2915
 #, fuzzy
 #| msgid ""
 #| "Key for Maps Directions API and Distance Matrix API. ( Application "
@@ -1297,7 +1317,7 @@ msgstr ""
 "מפתח לממשק Maps Directions API and Distance Matrix API. (הגבלות יישום: "
 "כתובות IP)"
 
-#: admin/class-lddfw-admin.php:2798
+#: admin/class-lddfw-admin.php:2911
 #, fuzzy
 #| msgid ""
 #| "Key for Maps Embed API and Maps JavaScript API, Directions API. ( "
@@ -1309,19 +1329,23 @@ msgstr ""
 "מפתח ל- Maps Embed API and Maps JavaScript API, Directions API. (הגבלות "
 "יישום: HTTP referrers)"
 
-#: includes/class-lddfw-reports.php:341 includes/class-lddfw-screens.php:626
+#: includes/class-lddfw-reports.php:408 includes/class-lddfw-screens.php:638
 msgid "Last month"
 msgstr "חודש שעבר"
 
-#: includes/class-lddfw-driver.php:642 includes/class-lddfw-driver.php:644
+#: includes/class-lddfw-driver.php:652 includes/class-lddfw-driver.php:654
 msgid "Last name"
 msgstr "שם משפחה"
 
-#: includes/class-lddfw-driver.php:832
+#: includes/class-lddfw-driver.php:843
 msgid "Last name is empty."
 msgstr "שדה שם משפחה ריק"
 
-#: admin/class-lddfw-admin.php:1292 admin/class-lddfw-admin.php:3522
+#: includes/class-lddfw-reports.php:406 includes/class-lddfw-screens.php:636
+msgid "Last week"
+msgstr "חודש שעבר"
+
+#: admin/class-lddfw-admin.php:1298 admin/class-lddfw-admin.php:3644
 msgid "Latitude"
 msgstr "Latitude"
 
@@ -1353,39 +1377,39 @@ msgstr "LDDFW - המשלוח של הזמנתך החל"
 msgid "LDDFW - The Driver has been Claimed an Order"
 msgstr "LDDFW - השליח שייך הזמנה אליו"
 
-#: admin/class-lddfw-admin.php:3516
+#: admin/class-lddfw-admin.php:3638
 msgid "Leave blank for auto-filling."
 msgstr "השאר ריק למילוי אוטומטי."
 
-#: includes/class-lddfw-activator.php:98
+#: includes/class-lddfw-activator.php:97
 msgid "Left at the front door."
 msgstr "הושאר ליד הדלת."
 
-#: includes/class-lddfw-activator.php:99
+#: includes/class-lddfw-activator.php:98
 msgid "Left with the neighbor."
 msgstr "הושאר אצל שכן."
 
-#: admin/class-lddfw-admin.php:3472 admin/class-lddfw-admin.php:3479
-#: includes/class-lddfw-driver.php:590 includes/class-lddfw-driver.php:592
+#: admin/class-lddfw-admin.php:3594 admin/class-lddfw-admin.php:3601
+#: includes/class-lddfw-driver.php:600 includes/class-lddfw-driver.php:602
 msgid "License Plate"
 msgstr "לוחית רכב"
 
-#: admin/class-lddfw-admin.php:2181 admin/class-lddfw-admin.php:3382
-#: includes/class-lddfw-driver.php:538
+#: admin/class-lddfw-admin.php:2217 admin/class-lddfw-admin.php:3500
+#: includes/class-lddfw-driver.php:548
 msgid "Light Mode"
-msgstr ""
+msgstr "מימשק בהיר"
 
-#: includes/class-lddfw-application.php:158 includes/class-lddfw-driver.php:759
-#: includes/class-lddfw-login.php:76 includes/class-lddfw-password.php:161
-#: includes/class-lddfw-screens.php:535 includes/class-lddfw-screens.php:591
+#: includes/class-lddfw-application.php:156 includes/class-lddfw-driver.php:769
+#: includes/class-lddfw-login.php:76 includes/class-lddfw-password.php:159
+#: includes/class-lddfw-screens.php:536 includes/class-lddfw-screens.php:592
 msgid "Loading"
 msgstr "טוען"
 
-#: includes/class-lddfw-order.php:808
+#: includes/class-lddfw-order.php:811
 msgid "Loading next delivery"
 msgstr "טוען את המשלוח הבא"
 
-#: index.php:8 admin/class-lddfw-admin.php:3845
+#: index.php:8 admin/class-lddfw-admin.php:3967
 msgid ""
 "Local delivery drivers for WooCommerce is a WooCommerce add-on, you must "
 "activate a WooCommerce on your site."
@@ -1393,72 +1417,80 @@ msgstr ""
 "Local delivery drivers for WooCommerce זהו תוסף עבור  WooCommerce  עליך "
 "לאקטב  WooCommerce באתר שלך."
 
-#: includes/class-lddfw-order.php:1388
+#: includes/class-lddfw-order.php:1427
 msgid "Local pickup"
 msgstr "איסוף עצמי"
 
-#: includes/class-lddfw-screens.php:162 includes/class-lddfw-screens.php:163
+#: includes/class-lddfw-screens.php:163 includes/class-lddfw-screens.php:164
 msgid "Log out"
 msgstr "התנתק"
 
 #: includes/class-lddfw-login.php:64 includes/class-lddfw-login.php:72
-#: includes/class-lddfw-password.php:199
+#: includes/class-lddfw-password.php:197
 msgid "Login"
 msgstr "התחבר"
 
-#: admin/class-lddfw-admin.php:1568
+#: admin/class-lddfw-admin.php:1597
 msgid "Logo"
 msgstr "לוגו"
 
-#: admin/class-lddfw-admin.php:1300 admin/class-lddfw-admin.php:3537
+#: admin/class-lddfw-admin.php:1306 admin/class-lddfw-admin.php:3659
 msgid "Longitude"
 msgstr "Longitude"
 
-#: includes/class-lddfw-order.php:306
+#: includes/class-lddfw-order.php:309
 msgid "Map"
 msgstr "מפה"
 
-#: includes/class-lddfw-screens.php:505
+#: includes/class-lddfw-screens.php:506
 msgid "Mark orders as out for delivery"
 msgstr "סמן הזמנות ליציאה למשלוח"
 
-#: includes/class-lddfw-application.php:152
+#: includes/class-lddfw-application.php:150
 msgid "Message"
 msgstr "הודעה"
 
-#: index.php:242 includes/class-lddfw-route.php:1019 includes/functions.php:868
+#: admin/class-lddfw-admin.php:2179 admin/class-lddfw-admin.php:2181
+msgid "mile / km"
+msgstr "מייל / ק\"מ"
+
+#: index.php:242 includes/class-lddfw-route.php:1021 includes/functions.php:909
 msgid "mins"
 msgstr "דקות"
+
+#: admin/class-lddfw-admin.php:2180 admin/class-lddfw-admin.php:2181
+msgid "minute"
+msgstr "דקה"
 
 #: includes/class-lddfw-order.php:124 includes/class-lddfw-tracking.php:207
 msgid "Minutes"
 msgstr "דקות"
 
-#: includes/class-lddfw-order.php:592 includes/class-lddfw-order.php:915
+#: includes/class-lddfw-order.php:595 includes/class-lddfw-order.php:918
 msgid "Name"
 msgstr "שם"
 
-#: includes/class-lddfw-order.php:326 includes/class-lddfw-order.php:333
-#: includes/class-lddfw-order.php:340 includes/class-lddfw-order.php:393
-#: includes/class-lddfw-order.php:396 includes/class-lddfw-order.php:399
-#: includes/class-lddfw-order.php:451 includes/class-lddfw-order.php:454
-#: includes/class-lddfw-order.php:457
+#: includes/class-lddfw-order.php:329 includes/class-lddfw-order.php:336
+#: includes/class-lddfw-order.php:343 includes/class-lddfw-order.php:396
+#: includes/class-lddfw-order.php:399 includes/class-lddfw-order.php:402
+#: includes/class-lddfw-order.php:454 includes/class-lddfw-order.php:457
+#: includes/class-lddfw-order.php:460
 msgid "Navigate"
 msgstr "נווט"
 
-#: includes/class-lddfw-screens.php:274
+#: includes/class-lddfw-screens.php:275
 msgid "Navigate with Waze, Apple Maps, or Google Maps."
 msgstr "נווט עם Waze, Apple Maps, או Google Maps."
 
-#: admin/class-lddfw-admin.php:1335 includes/class-lddfw-driver.php:566
+#: admin/class-lddfw-admin.php:1341 includes/class-lddfw-driver.php:576
 msgid "Navigation APP"
 msgstr "אפליקציית ניווט"
 
-#: includes/class-lddfw-order.php:1442
+#: includes/class-lddfw-order.php:1481
 msgid "Net Total"
 msgstr "סכום ביניים"
 
-#: includes/class-lddfw-application.php:77
+#: includes/class-lddfw-application.php:76
 msgid "New Delivery Driver Application"
 msgstr "טופס שליח חדש"
 
@@ -1466,44 +1498,48 @@ msgstr "טופס שליח חדש"
 msgid "New Driver? Apply for Delivery Driver."
 msgstr "שליח חדש? שלח בקשה להצטרף."
 
-#: admin/class-lddfw-admin.php:1411
+#: admin/class-lddfw-admin.php:1440
 msgid "New drivers application form"
 msgstr "טופס בקשה לנהגים חדשים"
 
-#: includes/class-lddfw-password.php:274
+#: includes/class-lddfw-password.php:272
 msgid "New password"
 msgstr "סיסמא חדשה"
 
-#: includes/class-lddfw-password.php:113
+#: includes/class-lddfw-password.php:112
 msgid "New password and confirm password do not match."
 msgstr "סיסמה חדשה ואישור סיסמה אינם תואמים."
 
-#: admin/class-lddfw-admin.php:3420
+#: admin/class-lddfw-admin.php:3542
 msgid "No"
 msgstr "לא"
 
-#: includes/class-lddfw-reports.php:492
+#: includes/class-lddfw-reports.php:598
 msgid "No drivers"
 msgstr "אין שליחים"
 
 #: includes/class-lddfw-reports.php:88 includes/class-lddfw-reports.php:167
-#: includes/class-lddfw-reports.php:381
+#: includes/class-lddfw-reports.php:461
 msgid "No orders"
 msgstr "אין הזמנות"
 
-#: includes/class-lddfw-route.php:638
+#: includes/class-lddfw-reports.php:392
+msgid "No payment"
+msgstr "אין תשלום"
+
+#: includes/class-lddfw-route.php:640
 msgid "no route could be found between the origin and address."
 msgstr "לא ניתן למצוא מסלול בין המקור לכתובת."
 
-#: admin/class-lddfw-admin.php:2112
+#: admin/class-lddfw-admin.php:2135
 msgid "None"
-msgstr ""
+msgstr "אף אחד"
 
-#: admin/class-lddfw-admin.php:3353
+#: admin/class-lddfw-admin.php:3468
 msgid "Not active"
 msgstr "לא פעיל"
 
-#: includes/class-lddfw-order.php:677
+#: includes/class-lddfw-order.php:680
 msgid "Not Delivered"
 msgstr "לא נשלח"
 
@@ -1517,8 +1553,8 @@ msgstr "לא נמצא"
 msgid "Not found in Trash"
 msgstr "לא נמצא בסל מחזור"
 
-#: includes/class-lddfw-order.php:976 includes/class-lddfw-order.php:1055
-#: includes/class-lddfw-order.php:1149
+#: includes/class-lddfw-order.php:537 includes/class-lddfw-order.php:979
+#: includes/class-lddfw-order.php:1085 includes/class-lddfw-order.php:1188
 msgid "Note"
 msgstr "הודעה"
 
@@ -1526,7 +1562,7 @@ msgstr "הודעה"
 msgid "Note to the driver"
 msgstr "הערה לשליח"
 
-#: admin/class-lddfw-admin.php:3770 includes/class-lddfw-reports.php:606
+#: admin/class-lddfw-admin.php:3892 includes/class-lddfw-reports.php:712
 #, php-format
 msgid ""
 "Notice: If you want to be logged in as an administrator and to check the "
@@ -1538,11 +1574,19 @@ msgstr ""
 "%1$s %2$sאתה חייב לעבוד עם שני דפדפנים שונים אחרת אתה תתנתק ממשק הניהול "
 "וממשק השליחים לא יתפקד כראוי.%3$s"
 
-#: includes/class-lddfw-order.php:1033
+#: admin/class-lddfw-admin.php:2177
+msgid "of delivery price"
+msgstr "של מחיר המשלוח"
+
+#: admin/class-lddfw-admin.php:2178
+msgid "of order total"
+msgstr "מסך ההזמנה"
+
+#: includes/class-lddfw-order.php:1036
 msgid "Ok"
 msgstr "אישור"
 
-#: admin/class-lddfw-admin.php:3357
+#: admin/class-lddfw-admin.php:3472
 msgid "Only drivers with active accounts can access the drivers' panel."
 msgstr "רק שליחים עם חשבונות פעילים יכולים לגשת לממשק שליחים."
 
@@ -1555,9 +1599,9 @@ msgid "Optimize route, please wait..."
 msgstr "מבצע אופטימיזציה למסלול, אנא המתן ..."
 
 #: includes/class-lddfw-orders.php:444 includes/class-lddfw-orders.php:650
-#: includes/class-lddfw-orders.php:729 includes/class-lddfw-orders.php:967
-#: includes/class-lddfw-orders.php:1100 includes/class-lddfw-route.php:638
-#: includes/class-lddfw-route.php:644 includes/class-lddfw-screens.php:763
+#: includes/class-lddfw-orders.php:729 includes/class-lddfw-orders.php:982
+#: includes/class-lddfw-orders.php:1115 includes/class-lddfw-route.php:640
+#: includes/class-lddfw-route.php:646 includes/class-lddfw-screens.php:775
 msgid "Order #"
 msgstr "הזמנה #"
 
@@ -1578,27 +1622,27 @@ msgstr "הזמנה #%s נמסרה:"
 msgid "Order #{order_number}"
 msgstr "הזמנה #{order_number}"
 
-#: admin/class-lddfw-admin.php:921 includes/class-lddfw-order.php:556
+#: admin/class-lddfw-admin.php:921 includes/class-lddfw-order.php:559
 msgid "Order - Billing Address"
 msgstr "הזמנה - פרטי המזמין"
 
-#: admin/class-lddfw-admin.php:920 includes/class-lddfw-order.php:503
+#: admin/class-lddfw-admin.php:920 includes/class-lddfw-order.php:506
 msgid "Order - Customer"
 msgstr "הזמנה - לקוח"
 
-#: admin/class-lddfw-admin.php:918 includes/class-lddfw-order.php:239
+#: admin/class-lddfw-admin.php:918 includes/class-lddfw-order.php:242
 msgid "Order - Info"
 msgstr "הזמנה - מידע"
 
-#: admin/class-lddfw-admin.php:922 includes/class-lddfw-order.php:437
+#: admin/class-lddfw-admin.php:922 includes/class-lddfw-order.php:440
 msgid "Order - Pickup"
 msgstr "הזמנה - איסוף"
 
-#: admin/class-lddfw-admin.php:919 includes/class-lddfw-order.php:289
+#: admin/class-lddfw-admin.php:919 includes/class-lddfw-order.php:292
 msgid "Order - Shipping Address"
 msgstr "הזמנה - כתובת למשלוח"
 
-#: admin/class-lddfw-admin.php:1844
+#: admin/class-lddfw-admin.php:1867
 msgid "Order Amount"
 msgstr "סכום הזמנה"
 
@@ -1606,11 +1650,11 @@ msgstr "סכום הזמנה"
 msgid "Order Assigned"
 msgstr "הזמנות ששויכו"
 
-#: admin/class-lddfw-admin.php:1842
+#: admin/class-lddfw-admin.php:1865
 msgid "Order Create Date"
 msgstr "תאריך יצירת הזמנה"
 
-#: admin/class-lddfw-admin.php:1845
+#: admin/class-lddfw-admin.php:1868
 msgid "Order Currency"
 msgstr "מטבע"
 
@@ -1619,37 +1663,37 @@ msgid "Order Delivered"
 msgstr "הזמנה סופקה"
 
 #: includes/class-lddfw-orders.php:443 includes/class-lddfw-orders.php:649
-#: includes/class-lddfw-orders.php:733 includes/class-lddfw-orders.php:966
-#: includes/class-lddfw-orders.php:1099
+#: includes/class-lddfw-orders.php:733 includes/class-lddfw-orders.php:981
+#: includes/class-lddfw-orders.php:1114
 msgid "Order details"
-msgstr ""
+msgstr "פרטי הזמנה"
 
-#: admin/class-lddfw-admin.php:1841
+#: admin/class-lddfw-admin.php:1864
 msgid "Order Id"
 msgstr "מספר השמנה"
 
-#: admin/class-lddfw-admin.php:1277
+#: admin/class-lddfw-admin.php:1283
 msgid "Order processing status"
 msgstr "סטטוס הזמנה בתהליך"
 
-#: admin/class-lddfw-admin.php:1843
+#: admin/class-lddfw-admin.php:1866
 msgid "Order Status"
 msgstr "סטטוס הזמנה"
 
-#: admin/class-lddfw-admin.php:2154
+#: admin/class-lddfw-admin.php:2178
 msgid "Order total percentage"
 msgstr "אחוז מסכום הזמנה"
 
-#: includes/class-lddfw-reports.php:359 includes/class-lddfw-reports.php:408
-#: includes/class-lddfw-reports.php:420 includes/class-lddfw-screens.php:677
+#: includes/class-lddfw-reports.php:428 includes/class-lddfw-reports.php:487
+#: includes/class-lddfw-reports.php:517 includes/class-lddfw-screens.php:689
 msgid "Orders"
 msgstr "הזמנות"
 
-#: admin/class-lddfw-admin.php:917 includes/class-lddfw-orders.php:939
+#: admin/class-lddfw-admin.php:917 includes/class-lddfw-orders.php:954
 msgid "Orders - Claim Orders"
 msgstr "הזמנות - שיוך הזמנות"
 
-#: admin/class-lddfw-admin.php:916 includes/class-lddfw-orders.php:1028
+#: admin/class-lddfw-admin.php:916 includes/class-lddfw-orders.php:1043
 msgid "Orders - Delivered"
 msgstr "הזמנות - סופק"
 
@@ -1665,7 +1709,7 @@ msgstr "הזמנות - משלוח נכשל"
 msgid "Orders - Out for Delivery"
 msgstr "הזמנות - יצא למשלוח"
 
-#: includes/class-lddfw-reports.php:409 includes/class-lddfw-reports.php:421
+#: includes/class-lddfw-reports.php:506 includes/class-lddfw-reports.php:527
 msgid "Orders Price"
 msgstr "מחיר הזמנות"
 
@@ -1677,7 +1721,7 @@ msgstr "הזמנות שויכו לך בהצלחה."
 msgid "Orders successfully marked as out for delivery."
 msgstr "ההזמנות עודכנו לייצאו למשלוח."
 
-#: includes/class-lddfw-reports.php:360 includes/class-lddfw-screens.php:688
+#: includes/class-lddfw-reports.php:439 includes/class-lddfw-screens.php:700
 msgid "Orders Total"
 msgstr "סכום הזמנות"
 
@@ -1685,15 +1729,15 @@ msgstr "סכום הזמנות"
 msgid "Orders without drivers"
 msgstr "הזמנות ללא שליחים"
 
-#: includes/class-lddfw-route.php:644
+#: includes/class-lddfw-route.php:646
 msgid "origin and/or address could not be geocoded."
 msgstr "לא ניתן היה לבצע קידוד גיאוגרפי של מקור ו / או כתובת."
 
-#: includes/class-lddfw-order.php:1007
+#: includes/class-lddfw-order.php:1010
 msgid "Other"
 msgstr "אחר"
 
-#: includes/class-lddfw-order.php:1194
+#: includes/class-lddfw-order.php:1233
 msgid "Other issues."
 msgstr "אחר."
 
@@ -1701,10 +1745,10 @@ msgstr "אחר."
 msgid "Out for Delivery"
 msgstr "יצא למשלוח"
 
-#: index.php:88 admin/class-lddfw-admin.php:3570
-#: includes/class-lddfw-order.php:699 includes/class-lddfw-reports.php:64
+#: index.php:88 admin/class-lddfw-admin.php:3692
+#: includes/class-lddfw-order.php:702 includes/class-lddfw-reports.php:64
 #: includes/class-lddfw-reports.php:117 includes/class-lddfw-reports.php:143
-#: includes/class-lddfw-reports.php:211 includes/class-lddfw-screens.php:533
+#: includes/class-lddfw-reports.php:211 includes/class-lddfw-screens.php:534
 msgid "Out for delivery"
 msgstr "יצא למשלוח"
 
@@ -1717,23 +1761,23 @@ msgstr[1] "יצא למשלוח <span class=\"count\">(%s)</span>"
 msgstr[2] "יצא למשלוח <span class=\"count\">(%s)</span>"
 msgstr[3] "יצא למשלוח <span class=\"count\">(%s)</span>"
 
-#: admin/class-lddfw-admin.php:1253
+#: admin/class-lddfw-admin.php:1259
 msgid "Out for delivery status"
 msgstr "סטטוס יצא למשלוח"
 
-#: admin/class-lddfw-admin.php:1591
+#: admin/class-lddfw-admin.php:1620
 msgid "Page background"
 msgstr "רקע הדף"
 
-#: includes/class-lddfw-driver.php:535
+#: includes/class-lddfw-driver.php:545
 msgid "Panel Theme"
-msgstr ""
+msgstr "תבנית מימשק"
 
 #: admin/class-lddfw-admin.php:825 admin/class-lddfw-admin.php:937
 msgid "Parent Rule"
 msgstr "כלל אב"
 
-#: includes/class-lddfw-driver.php:730 includes/class-lddfw-login.php:70
+#: includes/class-lddfw-driver.php:740 includes/class-lddfw-login.php:70
 msgid "Password"
 msgstr "סיסמא"
 
@@ -1741,30 +1785,30 @@ msgstr "סיסמא"
 msgid "Password reset"
 msgstr "איפוס סיסמא"
 
-#: admin/class-lddfw-admin.php:1847
+#: admin/class-lddfw-admin.php:1870
 msgid "Payment Method"
 msgstr "סוג התשלום"
 
-#: includes/class-lddfw-order.php:206
+#: includes/class-lddfw-order.php:209
 msgid "Payment method"
 msgstr "אמצעי תשלום"
 
-#: includes/class-lddfw-application.php:150 includes/class-lddfw-order.php:384
-#: includes/class-lddfw-order.php:417 includes/class-lddfw-order.php:478
+#: includes/class-lddfw-application.php:148 includes/class-lddfw-order.php:387
+#: includes/class-lddfw-order.php:420 includes/class-lddfw-order.php:481
 #: includes/class-lddfw-reports.php:141 includes/class-lddfw-reports.php:209
-#: includes/class-lddfw-reports.php:479 includes/class-lddfw-reports.php:565
+#: includes/class-lddfw-reports.php:585 includes/class-lddfw-reports.php:671
 msgid "Phone"
 msgstr "טלפון"
 
-#: includes/class-lddfw-driver.php:835
+#: includes/class-lddfw-driver.php:846
 msgid "Phone is empty."
 msgstr "שדה טלפון ריק."
 
-#: includes/class-lddfw-driver.php:709 includes/class-lddfw-driver.php:711
+#: includes/class-lddfw-driver.php:719 includes/class-lddfw-driver.php:721
 msgid "Phone number"
 msgstr "מספר טלפון"
 
-#: admin/class-lddfw-admin.php:2481
+#: admin/class-lddfw-admin.php:2543
 msgid ""
 "Phone number to send SMS should be in the following format (+)(country code)"
 "(area code)(phone number) e.g +15024658206"
@@ -1772,7 +1816,7 @@ msgstr ""
 "מספר הטלפון לשליחת SMS צריך להיות בפורמט הבא (+) (קוד מדינה) (קידומת) (מספר "
 "טלפון) למשל +15024658206"
 
-#: admin/class-lddfw-admin.php:2568
+#: admin/class-lddfw-admin.php:2630
 msgid ""
 "Phone number to send WhatsApp should be in the following format (+)(country "
 "code)(area code)(phone number) e.g +15024658206"
@@ -1780,10 +1824,10 @@ msgstr ""
 "מספר טלפון לשליחת WhatsApp צריך להיות בפורמט הבא (+)(קוד מדינה)(אזור חיוג)"
 "(מספר טלפון), למשל 15024658206+"
 
-#: admin/class-lddfw-admin.php:3927 admin/class-lddfw-admin.php:3949
-#: includes/class-lddfw-driver.php:606 includes/class-lddfw-order.php:630
-#: includes/class-lddfw-order.php:845 includes/class-lddfw-order.php:1069
-#: includes/lddfw-metaboxes.php:113 public/class-lddfw-public.php:163
+#: admin/class-lddfw-admin.php:4049 admin/class-lddfw-admin.php:4071
+#: includes/class-lddfw-driver.php:616 includes/class-lddfw-order.php:633
+#: includes/class-lddfw-order.php:848 includes/class-lddfw-order.php:1099
+#: includes/lddfw-metaboxes.php:112 public/class-lddfw-public.php:163
 #: woocommerce/emails/admin-delivered-order.php:59
 #: woocommerce/emails/customer-failed-delivery-order.php:63
 #: woocommerce/emails/plain/admin-delivered-order.php:54
@@ -1795,19 +1839,19 @@ msgstr "תמונה"
 msgid "Pickup"
 msgstr "איסוף"
 
-#: includes/class-lddfw-order.php:367
+#: includes/class-lddfw-order.php:370
 msgid "Pickup Address"
 msgstr "כתובת איסוף"
 
-#: admin/class-lddfw-admin.php:3504
+#: admin/class-lddfw-admin.php:3626
 msgid "Pickup address coordinates"
 msgstr "קואורדינטות של כתובת האיסוף"
 
-#: includes/class-lddfw-route.php:97 includes/class-lddfw-screens.php:271
+#: includes/class-lddfw-route.php:97 includes/class-lddfw-screens.php:272
 msgid "Plan your route"
 msgstr "תכנן מסלול"
 
-#: includes/class-lddfw-screens.php:272
+#: includes/class-lddfw-screens.php:273
 msgid "Plan your Route by Distance or Manually."
 msgstr "תכנן את המסלול שלך לפי מרחק או באופן ידני."
 
@@ -1819,19 +1863,33 @@ msgstr "נא לבחור הזמנה."
 msgid "Please choose the orders."
 msgstr "בחר הזמנות."
 
-#: includes/class-lddfw-password.php:197
+#: includes/class-lddfw-password.php:195
 msgid "Please click on the login button to login with your new password"
 msgstr "אנא לחץ על כפתור הכניסה כדי להתחבר באמצעות הסיסמה החדשה שלך"
 
-#: includes/class-lddfw-application.php:146
+#: includes/class-lddfw-application.php:144
 msgid "Please fill out the form below, and we will contact you shortly."
 msgstr "אנא מלא את הטופס למטה ואנו ניצור אתך קשר בהקדם."
 
-#: admin/class-lddfw-admin.php:2089
+#: admin/class-lddfw-admin.php:2112
 msgid ""
 "Please note that shorter tracking intervals will drain the driver battery "
 "far quicker and makes more requests to your server."
 msgstr ""
+"שים לב שמרווחי מעקב קצרים יותר ירוקנו את סוללת הנהג מהר יותר ויפנו יותר "
+"בקשות לשרת שלך."
+
+#: includes/class-lddfw-order.php:1150
+msgid "Please take a photo as proof of delivery."
+msgstr "נא לצלם תמונה כהוכחה למשלוח."
+
+#: includes/class-lddfw-order.php:1151
+msgid "Please take a photo or signature as proof of delivery."
+msgstr "נא לצלם תמונה או חתימה כהוכחה למשלוח."
+
+#: includes/class-lddfw-order.php:1149
+msgid "Please take the customer's signature as proof of delivery."
+msgstr "נא לקחת את חתימת הלקוח כהוכחה למשלוח."
 
 #: includes/class-lddfw-route.php:90
 msgid "Please wait..."
@@ -1857,53 +1915,57 @@ msgctxt "Post Type Singular Name"
 msgid "Driver Page"
 msgstr "דף נהג"
 
-#: includes/class-lddfw-driver.php:672 includes/class-lddfw-driver.php:674
+#: includes/class-lddfw-driver.php:682 includes/class-lddfw-driver.php:684
 msgid "Postcode / ZIP"
 msgstr "מיקוד"
 
-#: admin/class-lddfw-admin.php:3089
+#: admin/class-lddfw-admin.php:3202
 msgid "Premium"
 msgstr "פרימיום"
 
-#: local-delivery-drivers-for-wooCommerce.php:240
-#: local-delivery-drivers-for-wooCommerce.php:280 includes/functions.php:521
-#: includes/functions.php:525
+#: local-delivery-drivers-for-wooCommerce.php:189
+#: local-delivery-drivers-for-wooCommerce.php:229 includes/functions.php:555
+#: includes/functions.php:559
 msgid "Premium Feature"
 msgstr "תכונת פרימיום"
 
-#: includes/class-lddfw-order.php:1226
+#: includes/class-lddfw-order.php:1265
 msgid "Products"
 msgstr "מוצרים"
+
+#: admin/class-lddfw-admin.php:1356
+msgid "Proof of delivery"
+msgstr "הוכחת מסירה"
 
 #: includes/class-lddfw-reports.php:62 includes/class-lddfw-reports.php:112
 msgid "Ready for claim"
 msgstr "מוכן לשיוך"
 
-#: admin/class-lddfw-admin.php:1350
+#: admin/class-lddfw-admin.php:1371
 msgid "Ready notes for the drivers"
 msgstr "הודעות מוכנות לשליחים"
 
-#: includes/class-lddfw-order.php:1441
+#: includes/class-lddfw-order.php:1480
 msgid "Refund"
 msgstr "החזר כספי"
 
-#: includes/class-lddfw-activator.php:92
+#: includes/class-lddfw-activator.php:91
 msgid "Refused by the recipient."
 msgstr "סורב ע\"י המקבל."
 
-#: admin/class-lddfw-admin.php:3072 includes/class-lddfw-reports.php:453
+#: admin/class-lddfw-admin.php:3185 includes/class-lddfw-reports.php:559
 msgid "Reports"
 msgstr "דוחות"
 
-#: includes/class-lddfw-password.php:231
+#: includes/class-lddfw-password.php:229
 msgid "Resend email"
 msgstr "שלח מייל שוב"
 
-#: includes/class-lddfw-password.php:228
+#: includes/class-lddfw-password.php:226
 msgid "Reset password"
 msgstr "אפס סיסמא"
 
-#: includes/class-lddfw-route.php:838
+#: includes/class-lddfw-route.php:840
 msgid "Route"
 msgstr "מסלול"
 
@@ -1911,7 +1973,7 @@ msgstr "מסלול"
 msgid "Route Destination"
 msgstr "סיום המסלול"
 
-#: includes/class-lddfw-route.php:1077
+#: includes/class-lddfw-route.php:1079
 msgid "Route on map"
 msgstr "מסלול במפה"
 
@@ -1919,7 +1981,7 @@ msgstr "מסלול במפה"
 msgid "Route Origin"
 msgstr "תחילת המסלול"
 
-#: admin/class-lddfw-admin.php:3071
+#: admin/class-lddfw-admin.php:3184
 msgid "Routes"
 msgstr "מסלולים"
 
@@ -1950,96 +2012,96 @@ msgstr ""
 "באותו הדפדפן ובאותו המכשיר. אם אתה רוצה לעבוד על שני הממשקים אנא נסה לעבוד "
 "עם שני דפדפנים שונים."
 
-#: admin/class-lddfw-admin.php:2151
+#: admin/class-lddfw-admin.php:2175
 msgid "Select"
 msgstr "בחר"
 
-#: admin/class-lddfw-admin.php:1741 admin/class-lddfw-admin.php:3448
+#: admin/class-lddfw-admin.php:1764 admin/class-lddfw-admin.php:3570
 msgid "Select a image"
 msgstr "בחר תמונה"
 
-#: includes/class-lddfw-driver.php:690
+#: includes/class-lddfw-driver.php:700
 msgid "Select Country / Region"
 msgstr "בחר מדינה / אזור"
 
-#: includes/class-lddfw-driver.php:700
+#: includes/class-lddfw-driver.php:710
 msgid "Select State / County"
 msgstr "בחר מדינה / מחוז"
 
-#: includes/class-lddfw-application.php:154
-#: includes/class-lddfw-password.php:157 includes/class-lddfw-password.php:279
-#: includes/class-lddfw-password.php:283 includes/class-lddfw-reports.php:350
+#: includes/class-lddfw-application.php:152
+#: includes/class-lddfw-password.php:155 includes/class-lddfw-password.php:277
+#: includes/class-lddfw-password.php:281 includes/class-lddfw-reports.php:417
 msgid "Send"
 msgstr "שלח"
 
-#: includes/class-lddfw-driver.php:732
+#: includes/class-lddfw-driver.php:742
 msgid "Set New Password"
 msgstr "הגדר סיסמה חדשה"
 
-#: admin/class-lddfw-admin.php:3073 includes/class-lddfw-screens.php:119
-#: includes/class-lddfw-screens.php:120 includes/class-lddfw-screens.php:794
+#: admin/class-lddfw-admin.php:3186 includes/class-lddfw-screens.php:120
+#: includes/class-lddfw-screens.php:121 includes/class-lddfw-screens.php:806
 msgid "Settings"
 msgstr "הגדרות"
 
-#: includes/class-lddfw-order.php:1408
+#: includes/class-lddfw-order.php:1447
 msgid "Shipping"
 msgstr "משלוח"
 
-#: includes/class-lddfw-order.php:268
+#: includes/class-lddfw-order.php:271
 msgid "Shipping Address"
 msgstr "כתובת למשלוח"
 
-#: admin/class-lddfw-admin.php:1863
+#: admin/class-lddfw-admin.php:1886
 msgid "Shipping Address 1"
 msgstr "כתובת 1"
 
-#: admin/class-lddfw-admin.php:1864
+#: admin/class-lddfw-admin.php:1887
 msgid "Shipping Address 2"
 msgstr "כתובת 2"
 
-#: admin/class-lddfw-admin.php:1865
+#: admin/class-lddfw-admin.php:1888
 msgid "Shipping City"
 msgstr "עיר"
 
-#: admin/class-lddfw-admin.php:1862
+#: admin/class-lddfw-admin.php:1885
 msgid "Shipping Company"
 msgstr "חברה"
 
-#: admin/class-lddfw-admin.php:1868
+#: admin/class-lddfw-admin.php:1891
 msgid "Shipping Country"
 msgstr "ארץ"
 
-#: admin/class-lddfw-admin.php:1860
+#: admin/class-lddfw-admin.php:1883
 msgid "Shipping First Name"
 msgstr "שם פרטי"
 
-#: admin/class-lddfw-admin.php:1861
+#: admin/class-lddfw-admin.php:1884
 msgid "Shipping Last Name"
 msgstr "שם משפחה"
 
-#: admin/class-lddfw-admin.php:1846
+#: admin/class-lddfw-admin.php:1869
 msgid "Shipping Method"
 msgstr "סוג המשלוח"
 
-#: admin/class-lddfw-admin.php:1867
+#: admin/class-lddfw-admin.php:1890
 msgid "Shipping Postcode"
 msgstr "מיקוד"
 
-#: includes/class-lddfw-reports.php:410 includes/class-lddfw-reports.php:422
+#: includes/class-lddfw-reports.php:507 includes/class-lddfw-reports.php:528
 msgid "Shipping Price"
 msgstr "מחיר משלוח"
 
-#: admin/class-lddfw-admin.php:1866
+#: admin/class-lddfw-admin.php:1889
 msgid "Shipping State"
 msgstr "מדינה"
 
-#: includes/class-lddfw-reports.php:361 includes/class-lddfw-screens.php:696
+#: includes/class-lddfw-reports.php:440 includes/class-lddfw-screens.php:708
 msgid "Shipping Total"
 msgstr "סכום משלוח"
 
-#: admin/class-lddfw-admin.php:3918 admin/class-lddfw-admin.php:3942
-#: includes/class-lddfw-order.php:619 includes/class-lddfw-order.php:896
-#: includes/class-lddfw-order.php:1062 includes/lddfw-metaboxes.php:103
+#: admin/class-lddfw-admin.php:4040 admin/class-lddfw-admin.php:4064
+#: includes/class-lddfw-order.php:622 includes/class-lddfw-order.php:899
+#: includes/class-lddfw-order.php:1092 includes/lddfw-metaboxes.php:102
 #: public/class-lddfw-public.php:154
 #: woocommerce/emails/admin-delivered-order.php:50
 #: woocommerce/emails/customer-failed-delivery-order.php:54
@@ -2048,7 +2110,11 @@ msgstr "סכום משלוח"
 msgid "Signature"
 msgstr "חתימה"
 
-#: includes/class-lddfw-order.php:1318
+#: admin/class-lddfw-admin.php:1363
+msgid "Signature & Photo"
+msgstr "חתימה ותמונה"
+
+#: includes/class-lddfw-order.php:1357
 msgid "SKU:"
 msgstr "מק\"ט:"
 
@@ -2057,48 +2123,48 @@ msgstr "מק\"ט:"
 msgid "SMS has been sent successfully to %s"
 msgstr "SMS נשלח בהצלחה ל %s"
 
-#: admin/class-lddfw-admin.php:1534
+#: admin/class-lddfw-admin.php:1563
 msgid "SMS phone number"
 msgstr "SMS מספר טלפון"
 
-#: admin/class-lddfw-admin.php:1510
+#: admin/class-lddfw-admin.php:1539
 msgid "SMS provider"
 msgstr "ספק SMS"
 
-#: admin/class-lddfw-admin.php:1503
+#: admin/class-lddfw-admin.php:1532
 msgid "SMS Settings"
 msgstr "הגדרות SMS"
 
-#: admin/class-lddfw-admin.php:2983 admin/class-lddfw-admin.php:2984
+#: admin/class-lddfw-admin.php:3096 admin/class-lddfw-admin.php:3097
 msgid "SMS settings"
 msgstr "הגדרות SMS"
 
-#: admin/class-lddfw-admin.php:1890 admin/class-lddfw-admin.php:1916
-#: admin/class-lddfw-admin.php:1953 admin/class-lddfw-admin.php:2454
+#: admin/class-lddfw-admin.php:1913 admin/class-lddfw-admin.php:1939
+#: admin/class-lddfw-admin.php:1976 admin/class-lddfw-admin.php:2516
 msgid "SMS template"
 msgstr "תבנית SMS"
 
-#: admin/class-lddfw-admin.php:1950
+#: admin/class-lddfw-admin.php:1973
 msgid "SMS to customer when delivery has been started."
 msgstr "SMS ללקוח עם תחילת המסירה."
 
-#: admin/class-lddfw-admin.php:1887
+#: admin/class-lddfw-admin.php:1910
 msgid "SMS to customer when order is out for delivery."
 msgstr "הודעת SMS ללקוח כאשר ההזמנה יוצאת למשלוח."
 
-#: admin/class-lddfw-admin.php:1913
+#: admin/class-lddfw-admin.php:1936
 msgid "SMS to customer when the driver started the delivery."
 msgstr "הודעת SMS ללקוח כשהנהג מתחיל במסירה."
 
-#: admin/class-lddfw-admin.php:1550
+#: admin/class-lddfw-admin.php:1579
 msgid "SMS to the customer"
 msgstr "SMS ללקוח"
 
-#: admin/class-lddfw-admin.php:2451
+#: admin/class-lddfw-admin.php:2513
 msgid "SMS to the delivery driver when a new order is assigned."
 msgstr "SMS לשליח כאשר משויכת הזמנה חדשה."
 
-#: admin/class-lddfw-admin.php:1542
+#: admin/class-lddfw-admin.php:1571
 msgid "SMS to the driver"
 msgstr "SMS לנהג"
 
@@ -2106,43 +2172,55 @@ msgstr "SMS לנהג"
 msgid "Someone requested that the password be reset for the following account:"
 msgstr "מישהו ביקש לאפס את הסיסמה עבור החשבון הבא:"
 
-#: includes/class-lddfw-order.php:661
+#: includes/class-lddfw-order.php:664
 msgid "Start Delivery"
 msgstr "התחל משלוח"
 
-#: includes/class-lddfw-driver.php:698 includes/class-lddfw-driver.php:705
+#: includes/class-lddfw-driver.php:708 includes/class-lddfw-driver.php:715
 msgid "State / County"
 msgstr "מדינה / מחוז"
 
-#: includes/class-lddfw-order.php:188
+#: includes/class-lddfw-order.php:191
 msgid "Status"
 msgstr "סטטוס"
 
-#: admin/class-lddfw-admin.php:1285
+#: admin/class-lddfw-admin.php:1291
 msgid "Store address coordinates"
 msgstr "קואורדינטות של כתובת החנות"
 
-#: admin/class-lddfw-admin.php:1839
+#: admin/class-lddfw-admin.php:1862
 msgid "Store Name"
 msgstr "שם החנות"
 
-#: includes/class-lddfw-order.php:171
+#: includes/class-lddfw-order.php:174
 msgid "Store note:"
 msgstr "הערת חנות:"
 
-#: admin/class-lddfw-admin.php:1583
+#: admin/class-lddfw-admin.php:1612
 msgid "Subtitle"
 msgstr "כותרת משנית"
 
-#: admin/class-lddfw-admin.php:1365
+#: admin/class-lddfw-admin.php:1386
 msgid "Successful delivery"
 msgstr "נשלח בהצלחה"
 
-#: includes/class-lddfw-driver.php:929
+#: includes/class-lddfw-driver.php:939
 msgid "Successfully updated."
 msgstr "עודכן בהצלחה."
 
-#: admin/class-lddfw-admin.php:1599
+#: admin/class-lddfw-admin.php:2816
+msgid "Taking a customer's signature for proof of delivery is mandatory."
+msgstr "לקיחת חתימת לקוח להוכחת מסירה היא חובה."
+
+#: admin/class-lddfw-admin.php:2827
+msgid "Taking a photo for proof of delivery is mandatory."
+msgstr "צילום להוכחת מסירה הוא חובה."
+
+#: admin/class-lddfw-admin.php:2838
+msgid "Taking a photo or signature for proof of delivery is mandatory."
+msgstr "צילום או חתימה להוכחת מסירה היא חובה."
+
+#: admin/class-lddfw-admin.php:1628
 msgid "Text color"
 msgstr "צבע הכתב"
 
@@ -2152,7 +2230,7 @@ msgstr "צבע הכתב"
 msgid "Thank you for your order."
 msgstr "תודה על הזמנתך."
 
-#: includes/class-lddfw-order.php:802
+#: includes/class-lddfw-order.php:805
 msgid "Thank you!"
 msgstr "תודה!"
 
@@ -2164,16 +2242,16 @@ msgstr "תודה!"
 msgid "Thanks for using {site_address}!"
 msgstr "תודה שקנית ב {site_address}!"
 
-#: admin/class-lddfw-admin.php:2386
+#: admin/class-lddfw-admin.php:2448
 msgid ""
 "The auto-assign by address compares the address with the driver address."
 msgstr "שיוך שליח לפי כתובת משווה את הכתובת לכתובת הנהג."
 
-#: includes/class-lddfw-password.php:109
+#: includes/class-lddfw-password.php:108
 msgid "The confirm password field is empty."
 msgstr "שדה הסיסמה לאישור ריק."
 
-#: admin/class-lddfw-admin.php:3824
+#: admin/class-lddfw-admin.php:3946
 #, fuzzy
 #| msgid ""
 #| "The customers order tracking page is only active when the order status is "
@@ -2190,11 +2268,11 @@ msgstr ""
 msgid "The delivery driver application is not enabled."
 msgstr "טופס שליח לא זמין."
 
-#: admin/class-lddfw-admin.php:2857
+#: admin/class-lddfw-admin.php:2970
 msgid "The delivery driver attempted to deliver but failed."
 msgstr "השליח ניסה למסור אך נכשל."
 
-#: admin/class-lddfw-admin.php:3368
+#: admin/class-lddfw-admin.php:3483
 msgid "The delivery driver availability for work today."
 msgstr "זמינות שליח לעבודה היום."
 
@@ -2202,11 +2280,11 @@ msgstr "זמינות שליח לעבודה היום."
 msgid "The delivery driver changed the order status."
 msgstr "השליח שינה את סטטוס ההזמנה."
 
-#: admin/class-lddfw-admin.php:2938
+#: admin/class-lddfw-admin.php:3051
 msgid "The delivery driver is about to deliver the shipment."
 msgstr "השליח עומד למסור את המשלוח."
 
-#: admin/class-lddfw-admin.php:2912
+#: admin/class-lddfw-admin.php:3025
 msgid "The delivery driver was assigned to order."
 msgstr "השליח שויך להזמנה."
 
@@ -2219,18 +2297,18 @@ msgstr "שיוך ההשליח הוסר מההזמנה."
 msgid "The driver %1$s started delivery on %2$s"
 msgstr "השליח %1$s החל את המסירה ב %2$s"
 
-#: admin/class-lddfw-admin.php:2052
+#: admin/class-lddfw-admin.php:2075
 #, fuzzy
 #| msgid "When the driver enables tracking on his driver panel."
 msgid "The driver must enable tracking on his driver panel."
 msgstr "כאשר הנהג מאפשר מעקב בלוח הנהג שלו."
 
-#: includes/class-lddfw-application.php:66 includes/class-lddfw-driver.php:816
+#: includes/class-lddfw-application.php:65 includes/class-lddfw-driver.php:827
 #: includes/class-lddfw-login.php:142
 msgid "The email field is empty."
 msgstr "כתובת האימייל ריק."
 
-#: includes/class-lddfw-driver.php:820 includes/class-lddfw-login.php:150
+#: includes/class-lddfw-driver.php:831 includes/class-lddfw-login.php:150
 msgid "The email is invalid."
 msgstr "כתובת המייל אינה תקינה."
 
@@ -2242,11 +2320,11 @@ msgstr "כתובת המייל אינה תקינה."
 msgid "The email you entered was not found."
 msgstr "האימייל שהזנת לא נמצא."
 
-#: includes/class-lddfw-application.php:62
+#: includes/class-lddfw-application.php:61
 msgid "The full name field is empty."
 msgstr "חסר שדה שם מלא."
 
-#: admin/class-lddfw-admin.php:3769 includes/class-lddfw-reports.php:605
+#: admin/class-lddfw-admin.php:3891 includes/class-lddfw-reports.php:711
 #, php-format
 msgid ""
 "The link above is the delivery driver's Mobile-Friendly panel URL. %1$s The "
@@ -2255,15 +2333,15 @@ msgstr ""
 "הקישור שלמעלה הוא כתובת ממשק השליחים. %1$s שליחים יכולים לגשת אליו מהטלפונים "
 "הניידים שלהם. %2$s"
 
-#: includes/class-lddfw-password.php:105
+#: includes/class-lddfw-password.php:104
 msgid "The new password field is empty."
 msgstr "שדה הסיסמה החדשה ריק."
 
-#: includes/class-lddfw-order.php:766
+#: includes/class-lddfw-order.php:769
 msgid "The Order has been assigned to you."
 msgstr "ההזמנה שוייכה לך."
 
-#: includes/class-lddfw-order.php:712
+#: includes/class-lddfw-order.php:715
 msgid "The order was successfully marked as out for delivery."
 msgstr "ההזמנה סומנה בהצלחה שיצאה למשלוח."
 
@@ -2271,7 +2349,7 @@ msgstr "ההזמנה סומנה בהצלחה שיצאה למשלוח."
 msgid "The order was successfully unassigned."
 msgstr "שיוך ההזמנה בוטל בהצלחה."
 
-#: admin/class-lddfw-admin.php:2830
+#: admin/class-lddfw-admin.php:2943
 msgid "The orders are ready for delivery and drivers are able to claim."
 msgstr "ההזמנות מוכנות למסירה ושליחים יכולים לשייך."
 
@@ -2279,7 +2357,7 @@ msgstr "ההזמנות מוכנות למסירה ושליחים יכולים ל�
 msgid "The password field is empty."
 msgstr "שדה סיסמא ריק."
 
-#: includes/class-lddfw-application.php:70
+#: includes/class-lddfw-application.php:69
 msgid "The phone field is empty."
 msgstr "חסר טלפון."
 
@@ -2299,11 +2377,11 @@ msgstr ""
 "המסלול מוכן לאופטימיזציה, באפשרותך לבצע שינויים באמצעות גרור ושחרר הזמנות "
 "באופן ידני."
 
-#: admin/class-lddfw-admin.php:2884
+#: admin/class-lddfw-admin.php:2997
 msgid "The shipment was delivered successfully."
 msgstr "המשלוח סופק בהצלחה."
 
-#: admin/class-lddfw-admin.php:2053
+#: admin/class-lddfw-admin.php:2076
 #, fuzzy
 #| msgid ""
 #| "Enabled only in secure contexts (HTTPS), in some or all supporting "
@@ -2313,29 +2391,32 @@ msgid ""
 "supporting browsers."
 msgstr "מופעל רק בדפדפנים מאובטחים (HTTPS), בחלק מהדפדפנים התומכים או בכולם."
 
-#: admin/class-lddfw-admin.php:2054
+#: admin/class-lddfw-admin.php:2077
 msgid ""
 "The tracking works only when the driver uses the driver panel. When using "
 "other apps, the tracking doesn't work in the device's background. However, "
 "the driver can use pop-up view or split-screen on his mobile to keep "
 "tracking."
 msgstr ""
+"מעקב אחר נהג פועל רק כאשר הנהג משתמש במימשק הנהגים. בעת שימוש באפליקציות "
+"אחרות, המעקב לא פועל ברקע המכשיר. עם זאת, הנהג יכול להשתמש בתצוגה קופצת או "
+"במסך מפוצל בנייד שלו בכדי להמשיך את המעקב."
 
-#: admin/class-lddfw-admin.php:1327
+#: admin/class-lddfw-admin.php:1333
 msgid "Theme"
-msgstr ""
+msgstr "תבנית"
 
 #: includes/class-lddfw-orders.php:579 includes/class-lddfw-orders.php:675
-#: includes/class-lddfw-orders.php:763 includes/class-lddfw-orders.php:994
-#: includes/class-lddfw-orders.php:1137
+#: includes/class-lddfw-orders.php:763 includes/class-lddfw-orders.php:1009
+#: includes/class-lddfw-orders.php:1152
 msgid "There are no orders."
 msgstr "אין הזמנות."
 
-#: includes/class-lddfw-route.php:992
+#: includes/class-lddfw-route.php:994
 msgid "There are no routes for drivers."
 msgstr "אין מסלולים לנהגים."
 
-#: admin/class-lddfw-admin.php:2733
+#: admin/class-lddfw-admin.php:2795
 msgid ""
 "These are the driver ready notes for the delivery, to delete an option "
 "please leave blank."
@@ -2391,7 +2472,7 @@ msgstr ""
 "זוהי הודעת הזמנה שנשלחת למוכר המכילה את פרטי הזמנה והשליח כאשר שליח חדש "
 "משוייך להזמנה."
 
-#: includes/class-lddfw-password.php:123
+#: includes/class-lddfw-password.php:122
 msgid ""
 "This key is invalid or has already been used. Please reset your password "
 "again if needed."
@@ -2399,27 +2480,35 @@ msgstr ""
 "מפתח זה אינו חוקי או שכבר נעשה בו שימוש. אנא אפס את הסיסמה שלך שוב במידת "
 "הצורך."
 
-#: includes/class-lddfw-reports.php:340 includes/class-lddfw-screens.php:625
+#: includes/class-lddfw-reports.php:407 includes/class-lddfw-screens.php:637
 msgid "This month"
 msgstr "החודש"
 
-#: admin/class-lddfw-admin.php:2948
+#: admin/class-lddfw-admin.php:3061
 msgid "This Section Description"
 msgstr "תיאור אזור"
 
-#: admin/class-lddfw-admin.php:1575
+#: includes/class-lddfw-reports.php:405 includes/class-lddfw-screens.php:635
+msgid "This week"
+msgstr "השבוע"
+
+#: admin/class-lddfw-admin.php:2180
+msgid "Time"
+msgstr "זמן"
+
+#: admin/class-lddfw-admin.php:1604
 msgid "Title"
 msgstr "כותרת"
 
-#: includes/class-lddfw-reports.php:348
+#: includes/class-lddfw-reports.php:415 includes/class-lddfw-reports.php:419
 msgid "To"
 msgstr "ל-"
 
-#: admin/class-lddfw-admin.php:1714 includes/class-lddfw-screens.php:192
+#: admin/class-lddfw-admin.php:1737 includes/class-lddfw-screens.php:193
 msgid "To delivery drivers manager"
 msgstr "למנהל המשלוחים"
 
-#: admin/class-lddfw-admin.php:1640
+#: admin/class-lddfw-admin.php:1669
 #, php-format
 msgid ""
 "To get the coordinates of a place, open %s, right-click the place on the map "
@@ -2432,26 +2521,26 @@ msgstr ""
 msgid "To reset your password, visit the following address:"
 msgstr "כדי לאפס את הסיסמה שלך, בקר בכתובת הבאה:"
 
-#: includes/class-lddfw-reports.php:338 includes/class-lddfw-screens.php:623
+#: includes/class-lddfw-reports.php:403 includes/class-lddfw-screens.php:633
 msgid "Today"
 msgstr "היום"
 
-#: includes/class-lddfw-screens.php:401
+#: includes/class-lddfw-screens.php:402
 msgid "Today Earnings"
 msgstr "רווחים של היום"
 
-#: includes/class-lddfw-order.php:220 includes/class-lddfw-order.php:1234
-#: includes/class-lddfw-order.php:1433 includes/class-lddfw-reports.php:67
+#: includes/class-lddfw-order.php:223 includes/class-lddfw-order.php:1273
+#: includes/class-lddfw-order.php:1472 includes/class-lddfw-reports.php:67
 #: includes/class-lddfw-reports.php:120 includes/class-lddfw-reports.php:146
 #: includes/class-lddfw-reports.php:214
 msgid "Total"
 msgstr "סה\"כ"
 
-#: includes/class-lddfw-route.php:1060
+#: includes/class-lddfw-route.php:1062
 msgid "Track drivers"
 msgstr "עקוב אחר שליחים"
 
-#: includes/class-lddfw-driver.php:508 includes/class-lddfw-screens.php:361
+#: includes/class-lddfw-driver.php:518 includes/class-lddfw-screens.php:362
 msgid "Track Me"
 msgstr "הפעל מיקום"
 
@@ -2461,54 +2550,54 @@ msgstr "הפעל מיקום"
 msgid "Track your order"
 msgstr "עקוב אחר הזמנתך"
 
-#: tracking.php:32 admin/class-lddfw-admin.php:3001
-#: admin/class-lddfw-admin.php:3002
+#: tracking.php:32 admin/class-lddfw-admin.php:3114
+#: admin/class-lddfw-admin.php:3115
 msgid "Tracking"
 msgstr "מעקב"
 
-#: includes/class-lddfw-route.php:1356
+#: includes/class-lddfw-route.php:1359
 msgid "Tracking is off"
 msgstr "המעקב מושבת"
 
-#: includes/class-lddfw-route.php:1352
+#: includes/class-lddfw-route.php:1355
 msgid "Tracking is on"
 msgstr "המעקב פועל"
 
-#: admin/class-lddfw-admin.php:1170
+#: admin/class-lddfw-admin.php:1176
 msgid "Tracking page"
 msgstr "דף מעקב"
 
-#: includes/class-lddfw-driver.php:512 includes/class-lddfw-screens.php:365
+#: includes/class-lddfw-driver.php:522 includes/class-lddfw-screens.php:366
 msgid "Tracking status"
 msgstr "סטטוס מעקב"
 
-#: admin/class-lddfw-admin.php:1924 admin/class-lddfw-admin.php:2677
+#: admin/class-lddfw-admin.php:1947 admin/class-lddfw-admin.php:2739
 msgid "Tracking URL"
 msgstr "כתובת דף למעקב"
 
-#: admin/class-lddfw-admin.php:3402 includes/class-lddfw-driver.php:554
+#: admin/class-lddfw-admin.php:3524 includes/class-lddfw-driver.php:564
 msgid "Transit"
 msgstr "תחבורה ציבורית"
 
-#: admin/class-lddfw-admin.php:3389 includes/class-lddfw-driver.php:548
+#: admin/class-lddfw-admin.php:3511 includes/class-lddfw-driver.php:558
 msgid "Transportation Mode"
 msgstr "מצב תחבורה"
 
-#: includes/class-lddfw-order.php:695
+#: includes/class-lddfw-order.php:698
 msgid "Unassign"
 msgstr "בטל שיוך"
 
-#: admin/class-lddfw-admin.php:3364 includes/class-lddfw-driver.php:483
-#: includes/class-lddfw-driver.php:492 includes/class-lddfw-screens.php:330
-#: includes/class-lddfw-screens.php:339 includes/lddfw-metaboxes.php:145
+#: admin/class-lddfw-admin.php:3479 includes/class-lddfw-driver.php:493
+#: includes/class-lddfw-driver.php:502 includes/class-lddfw-screens.php:331
+#: includes/class-lddfw-screens.php:340 includes/lddfw-metaboxes.php:144
 msgid "Unavailable"
 msgstr "לא פנוי"
 
-#: includes/class-lddfw-reports.php:586
+#: includes/class-lddfw-reports.php:692
 msgid "Unavailables"
 msgstr "לא זמין"
 
-#: admin/class-lddfw-admin.php:3125 includes/functions.php:528
+#: admin/class-lddfw-admin.php:3238 includes/functions.php:562
 msgid "UNLOCK PREMIUM"
 msgstr "UNLOCK PREMIUM"
 
@@ -2516,7 +2605,7 @@ msgstr "UNLOCK PREMIUM"
 msgid "until delivered"
 msgstr "למסירה"
 
-#: admin/class-lddfw-admin.php:943 includes/class-lddfw-driver.php:755
+#: admin/class-lddfw-admin.php:943 includes/class-lddfw-driver.php:765
 msgid "Update"
 msgstr "עדכן"
 
@@ -2528,7 +2617,7 @@ msgstr "עדכן שדה מיוחד"
 msgid "Update section"
 msgstr "עדכן אזור"
 
-#: admin/class-lddfw-admin.php:3124 includes/functions.php:527
+#: admin/class-lddfw-admin.php:3237 includes/functions.php:561
 msgid "Upgrading to Premium will unlock it."
 msgstr "שדרוג ל-Premium יבטל את הנעילה."
 
@@ -2540,16 +2629,16 @@ msgstr "המשתמש אינו שליח"
 msgid "User is not a driver"
 msgstr "המשתמש אינו שליח"
 
-#: includes/class-lddfw-driver.php:1038 includes/class-lddfw-driver.php:1042
+#: includes/class-lddfw-driver.php:1079 includes/class-lddfw-driver.php:1083
 msgid "Vehicle"
 msgstr "רכב"
 
-#: admin/class-lddfw-admin.php:3457 includes/class-lddfw-driver.php:580
-#: includes/class-lddfw-driver.php:582
+#: admin/class-lddfw-admin.php:3579 includes/class-lddfw-driver.php:590
+#: includes/class-lddfw-driver.php:592
 msgid "Vehicle type"
 msgstr "סוג רכב"
 
-#: includes/class-lddfw-order.php:1408
+#: includes/class-lddfw-order.php:1447
 msgid "via"
 msgstr "עם"
 
@@ -2557,7 +2646,7 @@ msgstr "עם"
 msgid "View assigned orders"
 msgstr "צפה בהזמנות ששויכו"
 
-#: admin/class-lddfw-admin.php:2294
+#: admin/class-lddfw-admin.php:2333
 msgid "View commission."
 msgstr "צפייה בעמלות שליח."
 
@@ -2565,43 +2654,43 @@ msgstr "צפייה בעמלות שליח."
 msgid "View Custom Fields"
 msgstr "צפה בשדות מיוחדים"
 
-#: admin/class-lddfw-admin.php:2328
+#: admin/class-lddfw-admin.php:2367
 msgid "View customer billing address."
-msgstr ""
+msgstr "הצג את כתובת הלקוח לחיוב."
 
-#: admin/class-lddfw-admin.php:2306
+#: admin/class-lddfw-admin.php:2345
 msgid "View customer details."
-msgstr ""
+msgstr "צפה בפרטי הלקוח."
 
-#: admin/class-lddfw-admin.php:2317
+#: admin/class-lddfw-admin.php:2356
 msgid "View customer WhatsApp button."
-msgstr ""
+msgstr "הצג כפתור WhatsApp ללקוח."
 
-#: includes/class-lddfw-order.php:813
+#: includes/class-lddfw-order.php:816
 msgid "View deliveries"
 msgstr "הצג משלוחים"
 
-#: admin/class-lddfw-admin.php:2236
+#: admin/class-lddfw-admin.php:2275
 msgid "View driver name."
 msgstr "הצגת שם השליח."
 
-#: admin/class-lddfw-admin.php:2247
+#: admin/class-lddfw-admin.php:2286
 msgid "View driver phone number."
 msgstr "הצגת מספר הטלפון של השליח"
 
-#: admin/class-lddfw-admin.php:2226
+#: admin/class-lddfw-admin.php:2265
 msgid "View driver photo."
 msgstr "הצגת תמונת השליח."
 
-#: admin/class-lddfw-admin.php:3121
+#: admin/class-lddfw-admin.php:3234
 msgid "View drivers' routes on a map."
 msgstr "הצג את מסלולי הנהג במפה."
 
-#: includes/class-lddfw-screens.php:403
+#: includes/class-lddfw-screens.php:404
 msgid "View how much money did you make today."
 msgstr "צפה כמה כסף הרווחת היום."
 
-#: includes/class-lddfw-screens.php:670
+#: includes/class-lddfw-screens.php:682
 msgid "View how much money did you make, orders total, and shipping total."
 msgstr "ראה כמה כסף עשית, סכום הזמנות וסכום משלוח."
 
@@ -2609,15 +2698,15 @@ msgstr "ראה כמה כסף עשית, סכום הזמנות וסכום משלו
 msgid "View Items"
 msgstr "הצג פריט"
 
-#: includes/class-lddfw-order.php:714 includes/class-lddfw-order.php:768
+#: includes/class-lddfw-order.php:717 includes/class-lddfw-order.php:771
 msgid "View order"
 msgstr "צפה בהזמנה"
 
-#: admin/class-lddfw-admin.php:2284
+#: admin/class-lddfw-admin.php:2323
 msgid "View order products."
 msgstr "צפייה במוצרי ההזמנה."
 
-#: includes/class-lddfw-screens.php:509
+#: includes/class-lddfw-screens.php:510
 msgid "View orders details on this screen."
 msgstr "הצג פרטי הזמנות במסך זה."
 
@@ -2625,15 +2714,15 @@ msgstr "הצג פרטי הזמנות במסך זה."
 msgid "View out for delivery orders"
 msgstr "צפה בהזמנות שיצאו למשלוח"
 
-#: admin/class-lddfw-admin.php:2274
+#: admin/class-lddfw-admin.php:2313
 msgid "View pricing."
 msgstr "צפייה במחירים."
 
-#: includes/class-lddfw-route.php:813
+#: includes/class-lddfw-route.php:815
 msgid "View Route"
 msgstr "צפה במסלול"
 
-#: admin/class-lddfw-admin.php:3122
+#: admin/class-lddfw-admin.php:3235
 msgid "View routes' duration and distance."
 msgstr "צפו במשך ובמרחק של המסלולים."
 
@@ -2641,103 +2730,103 @@ msgstr "צפו במשך ובמרחק של המסלולים."
 msgid "View section"
 msgstr "צפה באזור"
 
-#: includes/class-lddfw-screens.php:273
+#: includes/class-lddfw-screens.php:274
 msgid "View your Route on Google Maps."
 msgstr "צפה במסלול שלך במפות Google."
 
-#: admin/class-lddfw-admin.php:1419
+#: admin/class-lddfw-admin.php:1448
 msgid "Virtual items"
 msgstr "מוצרים וירטואלים"
 
-#: admin/class-lddfw-admin.php:3400 includes/class-lddfw-driver.php:552
+#: admin/class-lddfw-admin.php:3522 includes/class-lddfw-driver.php:562
 msgid "Walking"
 msgstr "הליכה"
 
-#: admin/class-lddfw-admin.php:2200 includes/class-lddfw-driver.php:569
+#: admin/class-lddfw-admin.php:2239 includes/class-lddfw-driver.php:579
 msgid "Waze"
 msgstr "Waze"
 
-#: includes/class-lddfw-application.php:113
+#: includes/class-lddfw-application.php:111
 msgid "We will contact you shortly."
 msgstr "אנו ניצור עמך קשר בהקדם."
 
-#: includes/class-lddfw-order.php:1372
+#: includes/class-lddfw-order.php:1411
 msgid "Weight"
 msgstr "משקל"
 
-#: admin/class-lddfw-admin.php:1698 includes/class-lddfw-screens.php:191
+#: admin/class-lddfw-admin.php:1721 includes/class-lddfw-screens.php:192
 msgid "WELCOME"
 msgstr "ברוך הבא"
 
-#: includes/class-lddfw-order.php:522
+#: includes/class-lddfw-order.php:525
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: includes/class-lddfw-whatsapp.php:173
+#: includes/class-lddfw-whatsapp.php:172
 #, php-format
 msgid "WhatsApp has been sent successfully to %s"
 msgstr "WhatsApp נשלח בהצלחה אל %s"
 
-#: admin/class-lddfw-admin.php:1476
+#: admin/class-lddfw-admin.php:1505
 msgid "WhatsApp phone number"
 msgstr "WhatsApp מספר טלפון"
 
-#: admin/class-lddfw-admin.php:1452
+#: admin/class-lddfw-admin.php:1481
 msgid "WhatsApp provider"
 msgstr "WhatsApp ספק"
 
-#: admin/class-lddfw-admin.php:1445
+#: admin/class-lddfw-admin.php:1474
 msgid "WhatsApp Settings"
 msgstr "WhatsApp הגדרות"
 
-#: admin/class-lddfw-admin.php:2989 admin/class-lddfw-admin.php:2990
+#: admin/class-lddfw-admin.php:3102 admin/class-lddfw-admin.php:3103
 msgid "WhatsApp settings"
 msgstr "WhatsApp הגדרות"
 
-#: admin/class-lddfw-admin.php:2541 admin/class-lddfw-admin.php:2643
-#: admin/class-lddfw-admin.php:2669 admin/class-lddfw-admin.php:2706
+#: admin/class-lddfw-admin.php:2603 admin/class-lddfw-admin.php:2705
+#: admin/class-lddfw-admin.php:2731 admin/class-lddfw-admin.php:2768
 msgid "WhatsApp template"
 msgstr "WhatsApp תבנית"
 
-#: admin/class-lddfw-admin.php:1492
+#: admin/class-lddfw-admin.php:1521
 msgid "WhatsApp to the customer"
 msgstr "WhatsApp ללקוח"
 
-#: admin/class-lddfw-admin.php:2703
+#: admin/class-lddfw-admin.php:2765
 msgid "WhatsApp to the customer when delivery has been started."
 msgstr "WhatsApp ללקוח עם תחילת המשלוח."
 
-#: admin/class-lddfw-admin.php:2666
+#: admin/class-lddfw-admin.php:2728
 msgid "WhatsApp to the customer when the driver started the delivery."
 msgstr "WhatsApp ללקוח כשהשליח התחיל את המשלוח."
 
-#: admin/class-lddfw-admin.php:2640
+#: admin/class-lddfw-admin.php:2702
 msgid "WhatsApp to the customer when the order is out for delivery."
 msgstr "WhatsApp ללקוח כשההזמנה יוצאת למשלוח."
 
-#: admin/class-lddfw-admin.php:2538
+#: admin/class-lddfw-admin.php:2600
 msgid "WhatsApp to the delivery driver when a new order is assigned."
 msgstr "WhatsApp לשליח כאשר משוייכת אליו הזמנה חדשה."
 
-#: admin/class-lddfw-admin.php:1484
+#: admin/class-lddfw-admin.php:1513
 msgid "WhatsApp to the driver"
 msgstr "WhatsApp לשליח"
 
-#: admin/class-lddfw-admin.php:3404 includes/class-lddfw-driver.php:556
+#: admin/class-lddfw-admin.php:3526 includes/class-lddfw-driver.php:566
 msgid ""
 "When you calculate directions, you may specify the transportation mode to "
 "use."
 msgstr "כאשר אתה מתכנן מסלולים, אתה יכול לציין את מצב התחבורה הרצוי."
 
-#: admin/class-lddfw-admin.php:3863
+#: admin/class-lddfw-admin.php:3985
 msgid "With drivers"
 msgstr "עם שליחים"
 
-#: local-delivery-drivers-for-wooCommerce.php:243
+#: local-delivery-drivers-for-wooCommerce.php:192
 msgid "With premium version you will be able to:"
 msgstr "עם גרסת הפרימיום תוכל:"
 
-#: admin/class-lddfw-admin.php:3866
+#: admin/class-lddfw-admin.php:3988
 msgid "Without drivers"
 msgstr "ללא שליחים"
 
@@ -2746,27 +2835,27 @@ msgstr "ללא שליחים"
 msgid "woocommerce"
 msgstr "woocommerce"
 
-#: admin/class-lddfw-admin.php:3464 includes/class-lddfw-driver.php:583
+#: admin/class-lddfw-admin.php:3586 includes/class-lddfw-driver.php:593
 msgid "Write the driver vehicle type / model."
 msgstr "הכנס סוג רכב, לוחית רישוי של השליח."
 
-#: includes/class-lddfw-order.php:911
+#: includes/class-lddfw-order.php:914
 msgid "Write the signer's name and add a signature."
 msgstr "כתוב את שם החותם והוסף חתימה."
 
-#: includes/class-lddfw-order.php:1010 includes/class-lddfw-order.php:1197
+#: includes/class-lddfw-order.php:1013 includes/class-lddfw-order.php:1236
 msgid "Write your note"
 msgstr "כתוב הערה"
 
-#: includes/class-lddfw-order.php:982 includes/class-lddfw-order.php:1155
+#: includes/class-lddfw-order.php:985 includes/class-lddfw-order.php:1194
 msgid "Write your note for the customer."
 msgstr "כתוב הערה ללקוח."
 
-#: admin/class-lddfw-admin.php:3421
+#: admin/class-lddfw-admin.php:3543
 msgid "Yes"
 msgstr "כן"
 
-#: includes/class-lddfw-reports.php:339 includes/class-lddfw-screens.php:624
+#: includes/class-lddfw-reports.php:404 includes/class-lddfw-screens.php:634
 msgid "Yesterday"
 msgstr "אתמול"
 
@@ -2774,7 +2863,7 @@ msgstr "אתמול"
 msgid "You are not a registered delivery driver."
 msgstr "אינך שליח רשום."
 
-#: local-delivery-drivers-for-wooCommerce.php:241 includes/functions.php:526
+#: local-delivery-drivers-for-wooCommerce.php:190 includes/functions.php:560
 msgid "You Discovered a Premium Feature!"
 msgstr "גילית תכונת פרימיום!"
 
@@ -2782,7 +2871,7 @@ msgstr "גילית תכונת פרימיום!"
 msgid "Your account is not active, please contact the dispatch center."
 msgstr "חשבונך אינו פעיל, אנא פנה לחנות."
 
-#: includes/class-lddfw-application.php:112
+#: includes/class-lddfw-application.php:110
 msgid "Your application has been sent successfully."
 msgstr "בקשתך נשלחה בהצלחה."
 
@@ -2794,19 +2883,19 @@ msgstr "המסלול שלך הסתיים"
 msgid "Your next delivery"
 msgstr "המשלוח הבא"
 
-#: includes/class-lddfw-tracking.php:472
+#: includes/class-lddfw-tracking.php:453
 msgid "Your order has been delivered"
 msgstr "ההזמנה שלך נשלחה"
 
-#: includes/class-lddfw-tracking.php:468
+#: includes/class-lddfw-tracking.php:449
 msgid "Your order is failed to deliver"
 msgstr "משלוח ההזמנה שלך נכשל"
 
-#: includes/class-lddfw-tracking.php:476
+#: includes/class-lddfw-tracking.php:457
 msgid "Your order is now ready and being delivered"
 msgstr "ההזמנה שלך מוכנה כעת ויצאה למשלוח"
 
-#: includes/class-lddfw-tracking.php:122 includes/class-lddfw-tracking.php:448
+#: includes/class-lddfw-tracking.php:122 includes/class-lddfw-tracking.php:429
 msgid "Your order is on its way"
 msgstr "ההזמנה שלך בדרך"
 
@@ -2814,7 +2903,7 @@ msgstr "ההזמנה שלך בדרך"
 msgid "Your order is out for delivery"
 msgstr "ההזמנה שלך יצאה למשלוח"
 
-#: includes/class-lddfw-password.php:196
+#: includes/class-lddfw-password.php:194
 msgid "Your password has been changed successfully."
 msgstr "הסיסמה שלך שונתה בהצלחה."
 
