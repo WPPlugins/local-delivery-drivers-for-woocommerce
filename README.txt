@@ -1,218 +1,346 @@
 === Local Delivery Drivers for WooCommerce ===
 Contributors: powerfulwp
 Donate link: https://powerfulwp.com
-Tags: delivery, courier, drivers, woocommerce, shipping
+Tags: delivery, courier, drivers, WooCommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 6.0
-Stable tag: 1.8.7
+Tested up to: 6.1.1
+Stable tag: 1.8.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Improve the way you deliver, manage drivers, assign drivers to orders, send WhatsApp, SMS, and email notifications, routes planning, navigation & more!
+Improve the way you deliver, manage drivers, assign drivers to orders, send WhatsApp, SMS, and email notifications, route planning, navigation & more!
 
 == Description ==
 Developed by [PowerfulWP](https://powerfulwp.com/) | [Premium](https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/) | [Documents](https://powerfulwp.com/docs/local-delivery-drivers-for-woocommerce-premium/)
 
 [youtube https://www.youtube.com/watch?v=lvMRSKTU0Ro]
-* The video and images include premium features.
+* Several premium features are demonstrated in the video and images.
 
-## Improve the way you deliver, manage drivers, assign drivers to orders, send WhatsApp, SMS, and email notifications, routes planning, navigation & more!
+## Improve the way you deliver, manage drivers, assign drivers to orders, send WhatsApp, SMS, email notifications, route planning, navigation & more!
 
 ## LOCAL DELIVERY DRIVERS FOR WOOCOMMERCE
-The Local Delivery Drivers for WooCommerce plugin lets store owners assign delivery drivers to orders. And lets delivery drivers manage their deliveries with a mobile-friendly panel.
+The Local Delivery Drivers for WooCommerce plugin is a powerful tool that streamlines the delivery process for store owners and drivers. 
 
-## NEW USER – DELIVERY DRIVER
-This plugin adds a new delivery driver user role.
-The store owner can update the delivery driver details, work availability, assign him to orders, and more.
+With this plugin, store owners can easily assign orders to drivers, and drivers can manage their deliveries with a mobile-friendly panel. 
 
-## ASSIGN DELIVERY DRIVERS TO ORDERS
-Store owners can assign delivery drivers to orders on the admin panel order page.
-When delivery drivers assign to orders, the orders status changes to "Driver assigned."
-
-## 3 NEW DELIVERY STATUSES FOR YOUR WOOCOMMERCE ORDERS
-This plugin creates three new order statuses to manage the delivery process.
-
-* Driver assigned status – The delivery driver was assigned to order.
-* Failed Delivery attempt status – The delivery driver attempted to deliver but failed.
-* Out for delivery status – The delivery driver is about to deliver the shipment.
-
-## ORDERS NOTES
-All the delivery driver's actions are saved on the order notes.
-
-## DELIVERY DRIVERS MOBILE-FRIENDLY PANEL
-This plugin has an app-like experience for delivery drivers to manage all their deliveries from their mobile phones.
-The delivery drivers can add it to their mobile homepage for easy access.
-
-* The delivery drivers panel has a screen for each order status with easy navigation to all screens.
-* The delivery panel comes with the following screens: homepage, login, forgot password, dashboard, Assign to the driver, Out for delivery, Order, Failed delivery, Delivered, and more.
-* On the "Dashboard" screen, the delivery drivers can update their availability for work and view each order statuses' total.
-* On the "Driver Assigned" screen, the delivery drivers can view all their assigned orders and update their status to "out for delivery."
-* On the "Out for Delivery" screen, the delivery drivers can view all the deliveries on their route.
-* On the "Failed Delivery" screen, the delivery drivers can view all their failed delivery orders.
-* On the "Delivered" screen, the delivery driver can view all their delivered orders from today, yesterday, this month, and last month.
-
-## ORDER PAGE SCREEN
-* The delivery driver can see all the order details, including billing address, shipping address, items, comments, and more.
-* The delivery drivers can easily update the orders' status to delivered or to failed attempts and leave comments on orders.
-* The delivery driver can quickly call the customer or the dispatch center.
+The plugin also allows store owners to send notifications to drivers and customers via WhatsApp, SMS, and email, and includes a feature for planning routes with navigation. 
 
 ## WHO CAN USE THIS PLUGIN? =
-Any delivery service can use the "Local Delivery Drivers for WooCommerce" plugin.
-For example:
+The "Local Delivery Drivers for WooCommerce" plugin is suitable for any delivery service that uses WooCommerce and WordPress. 
 
-* Flowers
-* Restaurants / Food-delivery services
-* Printer Ink
-* Clothing delivery services
+Some examples of businesses that may benefit from using this plugin include:
+
+* Grocery stores and supermarkets
+* Restaurants and food delivery services
+* Florists and flower shops
 * Alcohol delivery services
-* Grocery Stores
-* Cannabis / Medical Marijuana
-* Cleaning Services
-* Laundry and Dry Cleaning Services
-* Anything else
+* Pharmacies and medical supply stores
+* Pet stores and animal supply stores
+* Home and garden supply stores
+* Furniture stores and home decor retailers
+* Electronics stores and appliance retailers
+* Toy stores and children's retailers
+* Sporting goods stores and outdoor retailers
+* Clothing and fashion retailers
+* Book stores 
+* Art supply stores and hobby stores
+* Baby supply stores and children's retailers
+* Party supply stores
+* Office supply stores and business supply retailers
+* Cannabis and medical marijuana dispensaries
+* Cleaning companies and home services providers
+* Laundry and dry cleaning services
+* Carpet cleaning services and home services providers
+* Bakery or pastry shops
+* Health food stores and natural or organic food retailers
+* Gift shops and specialty retailers
+* Printer ink and toner suppliers
+* Clothing delivery companies and online fashion retailers
+* Home delivery meal kit services
+* Handmade or unique home decor items and furniture
+* Natural or organic beauty and personal care products
+* Online art galleries
+* Vintage or secondhand clothing and accessories retailers
+* Outdoor gear or adventure equipment retailers
+* Musical instrument stores and record stores
+* Health supplement and wellness product retailers
+* Handmade jewelry and accessory stores
+* Luxury or high-end fashion retailers
+* Subscription box services for a specific niche (e.g., coffee, tea, snacks, crafts)
+* Online plant nurseries or garden centers
+* Any other business that involves local delivery of physical goods.
+
+## Features
+
+## New Delivery Drivers User Role
+This plugin adds a new user role called 'Delivery Drivers' to your WooCommerce store. 
+
+The store owner can use this role to manage delivery driver details, work availability, and order assignments. 
+
+With this feature, you can easily keep track of your delivery team and streamline your order fulfillment process.
+
+## New Delivery Statuses for your WooCommerce store
+This plugin enhances your WooCommerce store by introducing three order statuses to track better and manage the delivery process. 
+
+These statuses are: 'Driver Assigned,' 'Failed Delivery Attempt,' and 'Out for Delivery.' 
+These updates will keep your customers informed and help your business run smoothly.
+
+* "Driver Assigned" - This status shows that a delivery driver has been assigned to the order. It helps you track which driver is handling which deliveries.
+
+* "Failed Delivery Attempt" - If a delivery driver tries to deliver an order but is unable to (e.g. the customer is not home or the delivery address is incorrect), this status records the failed attempt. It helps you track any issues that may have occurred during the delivery process and communicate with customers about when to expect a second attempt.
+
+* "Out for Delivery" - This status shows that the delivery driver is in the process of delivering the order. In addition, it indicates that the shipment is on its way to the customer and is expected to arrive soon.
+
+## ASSIGNING DELIVERY DRIVERS TO ORDERS
+The store owner has the ability to assign delivery drivers to orders on the admin panel's order page. 
+
+Once a delivery driver is assigned to an order, the order's status will be updated to 'Driver assigned.
+
+
+## ORDERS NOTES
+The "Local Delivery Drivers for WooCommerce" plugin saves all actions the delivery driver takes on the order notes. 
+
+This allows you to track the progress of each delivery and see any comments or updates made by the driver. 
+
+By keeping a record of all delivery-related activities on the order notes, you can improve communication and transparency within your team, ultimately leading to more efficient and successful deliveries.
+
+## DELIVERY DRIVERS MOBILE-FRIENDLY PANEL
+The "Local Delivery Drivers for WooCommerce" plugin includes a mobile-friendly panel that allows delivery drivers to manage their deliveries from their smartphones. 
+
+The panel has a convenient, app-like interface and can be added to the mobile homepage for easy access.
+
+The delivery drivers panel includes screens for each order status, including a dashboard, driver assigned orders, out for delivery, failed delivery, and delivered orders. 
+
+On the dashboard, drivers can update their availability and view the total number of orders in each status. 
+
+The "driver assigned" screen shows all orders assigned to the driver, while the "out for delivery" screen displays all orders on the current delivery route. 
+
+The "failed delivery" and "delivered" screens allow drivers to view their completed orders from today, yesterday, this month, and last month. 
+
+Overall, the delivery drivers panel provides an easy-to-use interface for managing deliveries on the go.
+
+
+## ORDER PAGE SCREEN
+On the order page, delivery drivers can view all the relevant details for an order, such as the billing and shipping addresses, items included in the order, and any comments left by the customer or dispatch center. 
+
+They can also easily update the order's status to "delivered" or "failed attempt" and leave comments for other team members to see. 
+
+Additionally, the delivery driver can quickly call the customer or dispatch center directly from the order page if needed.
+
+
 
 ##Supported languages
-English, Spanish, French, Hebrew, Portuguese, Russian, German, Italian, Arabic.
+English, Spanish, French, Hebrew, Portuguese, Russian, German, Italian, and Arabic.
 
 ## * PREMIUM FEATURES
 Check out the [Local Delivery Drivers for WooCommerce Premium](https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/) plugin.
 The premium plugin includes the following additional features:
 
 ## DELIVERY TRACKING.
-Let your customers track their deliveries.
+Provide your customers with the ability to track their deliveries by giving them access to a map showing their home address, store address, and the delivery driver's location. 
 
-* Map - The customers can see their home address, store address, and the driver’s location on a map.
-* Estimate time of arrival - The customers can see when the delivery will arrive.
-* Driver details - The customers can see the driver’s image, name, and vehicle details.
-* Call the Driver - The customers can call the driver.
+Additionally, let them know the estimated time of arrival and give them the option to view the driver's image, name, and vehicle details. 
+
+They can even call the driver directly if needed.
 
 ## FULLY ADMIN DRIVERS DASHBOARD.
-The dashboard lets you better view all your drivers and orders.
-Dashboard includes:
+The dashboard provides a comprehensive overview of your drivers and orders, including the number of orders each driver has in different statuses, the number of orders without an assigned driver, and the number of orders ready to be claimed. 
 
-* How many orders each driver has in each status.
-* How many orders don't have a driver.
-* How many orders are ready to claim.
-* Statuses list of all the active drivers, their availability, claim permissions, and more.
-* On the dashboard, the store owners can update all drivers' statuses in one click.
+The statuses list displays all active drivers, their availability, and claim permissions. 
+
+From the dashboard, store owners can easily update the statuses of all drivers with just one click.
 
 ## ADMIN ORDERS FILTERS.
 The store owners can filter orders with or without drivers, specific driver orders, and more.
 
 ## MANAGE DRIVERS.
-The store owners can view all the driver's info, account status, work availability, or claim permission on the admin panel "users" page.
-The store owners can update each driver's status easily with one click.
+The store owners can view and manage driver information, account status, work availability, and claim permission on the 'users' page of the admin panel. 
+
+It is easy to update each driver's status with a single click.
 
 ## ASSIGN DELIVERY DRIVERS TO ORDERS.
-* Bulk assign delivery drivers to orders on the admin panel.
-* Auto-assign available delivery drivers to orders.
-* Delivery drivers can claim orders that are in process status.
+The following options are available for assigning delivery drivers to orders:
+
+* Bulk assigns multiple delivery drivers to orders from the admin panel.
+
+* Automatically assign available delivery drivers to orders.
+
+* Allow delivery drivers to claim orders that are in the process status.
 
 ## ROUTE PLANNING AND NAVIGATION.
-The delivery driver can plan his route and navigate to his destination.
+The delivery driver can use the route planning and navigation features to plan their route and get directions to their destination.
 
-* Optimize route by distance – Delivery Drivers can optimize their routes by distance and get a short path to the destination.
-* Plan route manually – Delivery drivers can plan their route manually to get the best way they want.
-* Navigation with Waze, Apple Maps, and Google Maps.
-* Travel Modes in Directions - Driving, Walking, Bicycling, Transit.
-* Next delivery – Once Delivery drivers complete their delivery, they can easily navigate to the next destination in their route.
+* Optimize route by distance: This feature allows delivery drivers to find the shortest path to their destination.
+
+* Plan route manually: This feature allows delivery drivers to customize their route according to their preferences.
+
+* Navigation with Waze, Apple Maps, and Google Maps: The delivery driver can use any of these popular navigation apps to get directions to their destination.
+
+* Travel modes in directions: Delivery drivers can choose the mode of transportation they will use, such as driving, walking, biking, or using public transit.
+
+* Next delivery: After completing a delivery, the delivery driver can easily navigate to their next destination on their route.
 
 ## DRIVERS READY DELIVERY NOTES.
-With this feature, delivery drivers can easily add notes to orders.
+The ready delivery notes feature allows delivery drivers to add notes or information about an order easily. 
+
+This can help communicate essential details or provide updates about the delivery process.
 
 ## PROOF OF DELIVERY.
-* Signature - The driver can sign the customer as proof of delivery.
-* Photo - The driver can take a photo as proof of delivery.
+The proof of delivery feature includes the following options:
+
+* Signature: The driver can have the customer sign to confirm receipt of the delivery.
+
+* Photo: The driver can take a photo as evidence that the delivery was completed.
+
+These options provide a way for the driver to confirm that the delivery was successfully completed and can serve as documentation in case of any issues or disputes.
 
 ## DELIVERY DETAILS.
-The customer can see the driver's details and the proof of delivery in his emails and on the order page in his account.
+The customer can access important information about the delivery of their order in both their emails and on the order page in their account. 
 
-* Estimated time of arrival.
-* Driver details - The customer gets the driver's name and photo.
-* Call the driver - The customer can quickly call the driver.
-* Driver vehicle details - The customer gets the vehicle type and license number.
-* Signature - The customer can see his signature.
-* Proof of delivery - The customer can see the driver's proof photo.
+This information includes:
+
+* Estimated time of arrival: This is the expected time that the delivery will arrive at the customer's location.
+
+* Driver details: The customer is provided with the driver's name and photo.
+
+* Call the driver: The customer can quickly call the driver if they need to communicate with them.
+
+* Driver vehicle details: The customer is provided with the type of vehicle being used for the delivery and the license plate number.
+
+* Signature: The customer can view their signature as confirmation of delivery receipt.
+
+* Proof of delivery: The customer can view a photo taken by the driver as evidence that the delivery was completed.
 
 ## DRIVERS COMMISSIONS.
-Delivery drivers can see their deliveries commissions, and the admin has a full drivers’ commission report sorting by dates.
+The drivers commissions feature allows delivery drivers to view their commission earnings for each delivery. 
+
+The admin also has access to a full report of drivers' commissions, which can be sorted by dates. 
+
+This feature helps ensure that drivers are accurately compensated for their deliveries and provides transparency in the payment process.
 
 ## BRANDING - ADD YOUR BRAND.
-The branding feature lets you add your logo, text, and colors to the driver’s panel.
+The branding feature allows you to customize the driver's panel with your logo, text, and colors to represent your brand. 
+
+This can help to create a consistent and professional appearance for your business.
 
 ## THIRD-PARTY PLUGINS SUPPORT - CUSTOM FIELDS.
-This great feature lets you add order text custom fields to the driver's panel from third-party plugins delivery slots, etc.
+The third-party plugins support - custom fields feature allows you to add custom text fields for orders to the driver's panel from third-party plugins such as delivery slots, etc. 
+
+This feature provides flexibility and customization options for your business, allowing you to include additional information as needed.
 
 ## MULTIVENDOR MARKETPLACE PLUGINS SUPPORT.
-The plugin supports multivendor plugins like dokan, wcfm, and wcmp.
-The drivers can see the vendor's pickup addresses, call and navigate to their locations.
+The multivendor marketplace plugins support feature allows the plugin to work with multivendor plugins such as Dokan, WCfM, and WCMP. 
+
+With this feature, drivers can view the vendor's pickup addresses and use the call and navigation functions to reach their location.
 
 ## WHATSAPP, SMS & EMAILS NOTIFICATIONS.
-WhatsApp, SMS, and emails notify delivery drivers and customers,
-WhatsApp and SMS notifications are sent with the Twilio SMS provider.
+The WhatsApp, SMS and email notifications feature sends updates to delivery drivers and customers through WhatsApp, SMS, and email. 
+
+The WhatsApp and SMS notifications are powered by the Twilio SMS provider. 
+
+This feature helps to keep everyone informed and up-to-date on the delivery process.
 
 ## WhatsApp / SMS / EMAIL to the Driver
-When a delivery driver is assigned to order, WhatsApp / SMS / EMAIL notifications are sent to the delivery driver.
+The WhatsApp, SMS and email notifications feature sends updates to delivery drivers through WhatsApp, SMS, and email when they are assigned to an order. 
+
+This helps ensure that drivers know their delivery assignments and can plan their routes accordingly.
 
 ## WhatsApp / SMS / EMAIL to the Customer
-WhatsApp / SMS / EMAIL notifications are sent to the customer when the order is out for delivery.
-WhatsApp / SMS / EMAIL notifications are sent to the customer when the driver starts the delivery.
+The WhatsApp, SMS and email notifications feature sends updates to the customer through WhatsApp, SMS, and email at different stages of the delivery process. 
+
+When the order is out for delivery, the customer will receive a notification. 
+
+The customer will also receive a notification when the driver begins the delivery. 
+
+This helps to keep the customer informed and aware of the status of their order.
 
 ## EMAIL to the Vendor
-An email notification is sent to the vendor when the delivery driver is assigned to order.
+The email notifications feature sends updates to the vendor through email when a delivery driver is assigned to an order. 
+
+This helps to ensure that the vendor is aware of the delivery arrangements and can prepare the order for pickup.
 
 ## EMAIL to the Admin
-An email notification is sent to the admin when the delivery driver claims a new order.
-An email notification is sent to the admin when the order is delivered.
+The email notifications feature sends updates to the admin through email at different stages of the delivery process. 
+
+When a delivery driver claims a new order, the admin will receive a notification. 
+
+The admin will also receive a notification when the order is successfully delivered. 
+
+This helps to keep the admin informed and aware of the status of orders and the progress of deliveries.
 
 ## DELIVERY DRIVER’S APPLICATION
-Delivery drivers can apply to become store drivers.
+The delivery driver's application feature allows drivers to apply to become store drivers. 
+
+This process helps to ensure that only qualified and reliable drivers are selected to represent the store and complete deliveries.
 
 ## ORDERS NOTES
-Delivery drivers can apply to become store delivery drivers.
+The orders notes feature allows users to add specific notes to orders, including the names of individuals and other relevant details. 
+
+This can help to provide more context and information about the order and assist with the delivery process.
 
 ## NOTES FOR THE DRIVERS
-On each order, the store owners can write a note for the driver, and the driver will show the message on the driver's panel.
+The notes for drivers feature allows store owners to write a message or note for the driver on each order. 
+
+The driver can view this message on the driver's panel, which can help provide important information or instructions related to the delivery. 
+
+This feature helps to improve communication and coordination between the store and the driver.
 
 ## SUPPORTED ADD-ONS AND PLUGINS
+The supported add-ons and plugins for this plugin include:
+
 * [Delivery Drivers Manager](https://powerfulwp.com/delivery-drivers-manager/)
 * [Delivery Drivers for Vendors](https://powerfulwp.com/delivery-drivers-for-woocommerce-multi-vendor-marketplace/)
 * [Pickup Locations for Delivery Drivers](https://powerfulwp.com/pickup-locations-for-delivery-drivers/)
 * [Pickup & Delivery from Customer Locations for WooCommerce](https://powerfulwp.com/pickup-and-delivery-from-customer-locations-for-woocommerce/)
 * [Autocomplete Address and Location Picker for WooCommerce](https://powerfulwp.com/autocomplete-address-and-location-picker-for-woocommerce-premium/)
+* [Distance Rate Shipping for WooCommerce](https://powerfulwp.com/distance-rate-shipping-for-woocommerce/)
+* [Payments for Delivery Drivers](https://powerfulwp.com/payments-for-delivery-drivers/)
+* [Order Picking for WooCommerce](https://powerfulwp.com/order-picking-for-woocommerce/)
+
+These add-ons and plugins provide additional functionality and customization options for the delivery process.
 
 ## CREDIT
 [SVG created by fontawesome - www.fontawesome.com](https://fontawesome.com/license)
 [Design vector created by Freepik - Freepik.com](https://www.freepik.com)
 
 == Installation ==
-1. Make a backup of your website and database
-1. Download the plugin
-1. Upload the plugin to the wp-content/plugins directory,
-1. Go to "plugins" in your WordPress admin, then click activate.
-1. You will now see the Delivery Driver option on your left navigation bar.
+To install this plugin, you will need to follow these steps:
+
+1.Create a backup of your website and database to ensure that you have a copy of your data in case anything goes wrong during the installation process.
+1.Download the plugin from the specified source.
+1.Upload the plugin to the wp-content/plugins directory on your WordPress website.
+1.Go to the "plugins" page in your WordPress admin dashboard, and click on the "activate" button for the plugin.
+1.After activation, you should see the "Delivery Driver" option in the left navigation bar of your WordPress admin dashboard.
 
 Store address
-Before you get started, make sure that your store address is setting up correctly.
-1. Click on the WooCommerce link at the left menu.
-2. Click on settings.
-3. Set up your Store Address.
+It is important to ensure that your store address is correctly set up before using the Delivery Driver plugin. Here is how you can do this:
+
+1. Click on the "WooCommerce" link in the left menu of your WordPress admin dashboard.
+1. Click on the "settings" option.
+1. On the settings page, you will see a section for "Store Address." Ensure this is correctly set up with your store's address information.
+1. Save your changes once you are finished. This will ensure that your store address is correctly displayed and used by the plugin
 
 == Frequently Asked Questions ==
 
-= How to Create a New Driver? =
-1. Go to "users" in your WordPress admin.
-1. Click on add new user.
-1. Set first name, last name, email, password.
-1. Choose the Delivery Driver Role.
-1. Click on the Add New User button.
-1. On the user page, set Driver Phone Number and Country.
-1. Click on the Update User button.
+= Is this plugin easy to use? =
+Yes, the plugin is designed to be user-friendly and intuitive. Store owners and delivery drivers should be able to easily navigate and use the features of the plugin.
 
-= Do I need any technical knowledge to use this plugin =
+= How to Add a New Delivery Driver to WooCommerce? =
+1. Go to the 'Users' section in your WordPress admin panel.
+1. Click 'Add New User'.
+1. Enter the driver's first name, last name, email, and password.
+1. Select the 'Delivery Driver' role.
+1. Click 'Add New User'.
+1. On the user page, input the driver's phone number and country.
+1. Click 'Update User'.
 
-Not at all. This plugin is straightforward to use.
+= How do I assign a delivery driver to a WooCommerce order?
+To assign a delivery driver to a WooCommerce order, go to the order page in the WordPress admin dashboard. 
+On the order page, you will see a selection of available drivers. 
+Simply select the driver you want to assign to the order and click the "Update" button. 
+This will assign the selected driver to the order.
+
 
 == Screenshots ==
 
@@ -473,7 +601,6 @@ Not at all. This plugin is straightforward to use.
 * Add: Protected custom fields that start with Underscore can be written with brackets.
 * Fix: translation.
 
-
 = 1.8.7 =
 * Tweak: Premium - New settings options - Taking a signature or photo is mandatory.
 * Tweak: Premium - New settings options - Enable auto assign drivers to suborders if exist.
@@ -483,20 +610,7 @@ Not at all. This plugin is straightforward to use.
 * Fix: App mode on the admin user edit page.
 * Fix: Style.
 
-
-
-
-
-
-
-
+= 1.8.8 =
+* Tweak: Test Your Google Keys on settings.
 
 == Upgrade Notice ==
-
-
-
-
-
-
-
-

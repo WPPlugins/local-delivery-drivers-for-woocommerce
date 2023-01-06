@@ -325,6 +325,28 @@ div#driver-panel {
     color: #fff !important;
 }
 
+#lddfw_check_google_keys_wrap {
+    background: #fff;
+    padding: 10px;
+}
+
+#lddfw_check_google_keys_wrap,
+#lddfw_check_google_keys_wrap iframe,
+#lddfw_check_google_keys_wrap #map {
+    margin-top: 10px;
+}
+
+#lddfw_check_google_keys_wrap .title {
+    background: #dcdcde;
+    color: #50575e;
+    padding: 10px;
+}
+
+#lddfw_check_google_keys_wrap p {
+    background: #fff;
+    margin-top: 10px;
+}
+
 @media (min-width: 1200px) {
     #lddfw_map123 {
         width: 70%;

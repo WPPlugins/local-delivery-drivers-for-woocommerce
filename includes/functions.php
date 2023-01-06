@@ -604,3 +604,73 @@ function lddfw_allow_protected_order_custom_fields()
 {
     return array( '_delivery_date', '_delivery_time_frame', '_shipping_date' );
 }
+
+/**
+ * Check Google server key function
+ *
+ * @param string $lddfw_google_api_key_server Google key.
+ * @return void
+ */
+function lddfw_check_server_google_keys( $lddfw_google_api_key_server )
+{
+    // Check Directions API.
+    $url = 'https://maps.googleapis.com/maps/api/directions/json?origin=Disneyland&destination=Universal+Studios+Hollywood&key=' . $lddfw_google_api_key_server;
+    $response = wp_remote_get( $url );
+    $result = __( 'An unexpected error has occurred.', 'lddfw' );
+    
+    if ( !is_wp_error( $response ) ) {
+        $body = wp_remote_retrieve_body( $response );
+        $obj = json_decode( $body );
+        $result = '';
+        if ( !empty($obj->status) ) {
+            $result .= $obj->status;
+        }
+        if ( !empty($obj->error_message) ) {
+            $result .= ', ' . $obj->error_message;
+        }
+    }
+    
+    echo  '<p>Directions API: ' . esc_html( $result ) . '</p>' ;
+    // Check Distance Matrix API.
+    $url = 'https://maps.googleapis.com/maps/api/distancematrix/json?origins=Washington%2C%20DC&destinations=New%20York%20City%2C%20NY&units=imperial&key=' . $lddfw_google_api_key_server;
+    $response = wp_remote_get( $url );
+    $result = __( 'An unexpected error has occurred.', 'lddfw' );
+    
+    if ( !is_wp_error( $response ) ) {
+        $body = wp_remote_retrieve_body( $response );
+        $obj = json_decode( $body );
+        $result = '';
+        if ( !empty($obj->status) ) {
+            $result .= $obj->status;
+        }
+        if ( !empty($obj->error_message) ) {
+            $result .= ', ' . $obj->error_message;
+        }
+    }
+    
+    echo  '<p>Distance Matrix API: ' . esc_html( $result ) . '</p>' ;
+    // Check Geocoding API.
+    $url = 'https://maps.google.com/maps/api/geocode/json?sensor=false&language=en&key=' . $lddfw_google_api_key_server . '&address=Universal+Studios+Hollywood';
+    $ch = curl_init();
+    curl_setopt( $ch, CURLOPT_URL, $url );
+    curl_setopt( $ch, CURLOPT_RETURNTRANSFER, 1 );
+    curl_setopt( $ch, CURLOPT_PROXYPORT, 3128 );
+    curl_setopt( $ch, CURLOPT_SSL_VERIFYHOST, 0 );
+    curl_setopt( $ch, CURLOPT_SSL_VERIFYPEER, 0 );
+    $response = curl_exec( $ch );
+    curl_close( $ch );
+    $obj = json_decode( $response );
+    $result = __( 'An unexpected error has occurred.', 'lddfw' );
+    
+    if ( json_last_error() === 0 ) {
+        $result = '';
+        if ( !empty($obj->status) ) {
+            $result .= $obj->status;
+        }
+        if ( !empty($obj->error_message) ) {
+            $result .= ', ' . $obj->error_message;
+        }
+    }
+    
+    echo  '<p>Geocoding API: ' . esc_html( $result ) . '</p>' ;
+}

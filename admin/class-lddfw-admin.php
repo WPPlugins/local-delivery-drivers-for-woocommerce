@@ -253,6 +253,18 @@ class LDDFW_Admin
             LDDFW_Login::lddfw_logout();
         }
         /*
+        	Check google keys service.
+        */
+        
+        if ( 'lddfw_check_google_keys' === $lddfw_service ) {
+            $user = wp_get_current_user();
+            // Check if user is admin.
+            if ( in_array( 'administrator', (array) $user->roles, true ) ) {
+                echo  lddfw_check_server_google_keys( $lddfw_obj_id ) ;
+            }
+        }
+        
+        /*
         Set driver account status.
         */
         
@@ -1547,22 +1559,34 @@ class LDDFW_Admin
             '</a>'
         ) ;
         ?></p>
-		<p>
-			<input type='text' class='regular-text' name='lddfw_google_api_key' value='<?php 
+		<p style="margin-top:20px">
+			<input type='text' class='regular-text' name='lddfw_google_api_key' id='lddfw_google_api_key' value='<?php 
         echo  esc_attr( get_option( 'lddfw_google_api_key', '' ) ) ;
         ?>'><br>
 			<span class="description" id="lddfw-gooogle-api-key-description"><?php 
         echo  esc_html( __( 'Key for Maps Embed API, Maps JavaScript API, Directions API and Geocoding API. ( Application restrictions: HTTP referrers )', 'lddfw' ) ) ;
         ?></span>
 		</p>
-		<p>
-			<input type='text' class='regular-text' name='lddfw_google_api_key_server' value='<?php 
+		<p style="margin-top:20px">
+			<input type='text' class='regular-text' name='lddfw_google_api_key_server' id='lddfw_google_api_key_server' value='<?php 
         echo  esc_attr( get_option( 'lddfw_google_api_key_server', '' ) ) ;
         ?>'><br>
 			<span class="description" id="lddfw-gooogle-api-key-description"><?php 
         echo  esc_html( __( 'Key for Maps Directions API, Distance Matrix API and Geocoding API. ( Application restrictions: IP addresses )', 'lddfw' ) ) ;
         ?></span>
 		</p>
+		<p style="margin-top:20px">
+			<a href="#" class="button button-secondary" data-loading="<?php 
+        echo  esc_attr( __( 'Loading...', 'lddfw' ) ) ;
+        ?>" data-title="<?php 
+        echo  esc_attr( __( 'Test results for Key', 'lddfw' ) ) ;
+        ?>" data-alert="<?php 
+        echo  esc_attr( __( 'Please enter both Google keys.', 'lddfw' ) ) ;
+        ?>" id="lddfw_check_google_keys"><?php 
+        echo  esc_html( __( 'Test Your Google Keys', 'lddfw' ) ) ;
+        ?></a>
+		</p>
+		<div id="lddfw_check_google_keys_wrap" style="display:none;"></div>
 		<?php 
     }
     
