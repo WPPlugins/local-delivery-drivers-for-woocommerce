@@ -629,6 +629,7 @@ class LDDFW_Order
         $discount_total = $order->get_discount_total();
         $product_html = '';
         $weight = 0;
+        $hidden_order_itemmeta = array();
         
         if ( !empty($items) ) {
             
@@ -664,6 +665,7 @@ class LDDFW_Order
                     'method_slug',
                     'vendor_id'
                 ) );
+                $hidden_order_itemmeta = ( is_array( $hidden_order_itemmeta ) ? $hidden_order_itemmeta : array() );
                 foreach ( $items as $item_id => $item_data ) {
                     $product_id = $item_data['product_id'];
                     $variation_id = $item_data['variation_id'];
