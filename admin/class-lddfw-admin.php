@@ -401,7 +401,7 @@ class LDDFW_Admin
         $order
     )
     {
-        // Insert order_id to sync table if not exist
+        // Insert order_id to sync table if not exist.
         if ( !lddfw_is_order_already_exists( $order_id ) ) {
             lddfw_insert_orderid_to_sync_order( $order_id );
         }
@@ -1939,7 +1939,7 @@ class LDDFW_Admin
      * @since 1.1.0
      * @return html
      */
-    static function lddfw_admin_plugin_bar()
+    public static function lddfw_admin_plugin_bar()
     {
         return '<div class="lddfw_admin_bar">' . esc_html( __( 'Developed by', 'lddfw' ) ) . ' <a href="https://powerfulwp.com/" target="_blank">PowerfulWP</a> | <a href="https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/" target="_blank" >' . esc_html( __( 'Premium', 'lddfw' ) ) . '</a> | <a href="https://powerfulwp.com/docs/local-delivery-drivers-for-woocommerce-premium/" target="_blank" >' . esc_html( __( 'Documents', 'lddfw' ) ) . '</a></div>';
     }

@@ -5,7 +5,7 @@ Tags: delivery, courier, drivers, WooCommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
 Tested up to: 6.2
-Stable tag: 1.8.9
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -616,11 +616,18 @@ This will assign the selected driver to the order.
 = 1.8.9 =
 * Add: Premium - Option to change the admin recipient email.
 * Fix: Order item meta.
-* Tweak: New freemius sdk.
+* Tweak: Latest freemium SDK.
 * Dev: Default option for the shipping settings.
 * Add: Tested up to: 6.2
 * Fix: javascript on the driver panel.
 * Fix: Css.
 * Fix: Bugs.
+
+= 1.9.0 =
+* Fix: bug on order refund.
+* Fix: Twilio API.
+* Fix: Improve the route queries.
+* Tweak: Latest freemium SDK.
+
 
 == Upgrade Notice ==

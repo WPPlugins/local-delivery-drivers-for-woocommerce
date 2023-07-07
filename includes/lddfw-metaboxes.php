@@ -158,7 +158,9 @@ function lddfw_driver_save_order_details( $post_id, $post )
             return;
         }
         $value = implode( ',', (array) $value );
-        $driver->assign_delivery_driver( $post->ID, $value, 'store' );
+        if ( 'shop_order' === get_post_type( $post ) ) {
+            $driver->assign_delivery_driver( $post->ID, $value, 'store' );
+        }
         if ( !$value ) {
             /**
              * Delete if blank
