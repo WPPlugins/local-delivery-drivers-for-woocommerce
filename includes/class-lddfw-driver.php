@@ -311,7 +311,6 @@ class LDDFW_Driver
         // Security check.
         
         if ( isset( $_POST['lddfw_wpnonce'] ) ) {
-            $driver_id = ( isset( $_POST['lddfw_driverid'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driverid'] ) ) : '' );
             $email = ( isset( $_POST['lddfw_email'] ) ? sanitize_email( wp_unslash( $_POST['lddfw_email'] ) ) : '' );
             $first_name = ( isset( $_POST['lddfw_first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_first_name'] ) ) : '' );
             $last_name = ( isset( $_POST['lddfw_last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_last_name'] ) ) : '' );
@@ -324,10 +323,11 @@ class LDDFW_Driver
             $postcode = ( isset( $_POST['lddfw_postcode'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_postcode'] ) ) : '' );
             $password = ( isset( $_POST['lddfw_password'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_password'] ) ) : '' );
             $state = ( isset( $_POST['billing_state'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_state'] ) ) : '' );
+            // Get the current logged-in user's ID
+            $driver_id = get_current_user_id();
             
-            if ( '' === $driver_id ) {
-                // No driver.
-                $error = __( 'Driver number is empty.', 'lddfw' );
+            if ( empty($driver_id) || !user_can( $driver_id, 'driver' ) ) {
+                $error = __( 'User is not a driver.', 'lddfw' );
             } else {
                 // Check for empty fields.
                 
@@ -344,7 +344,7 @@ class LDDFW_Driver
                         $user = get_user_by( 'email', $email );
                         $user_id = $user->data->ID;
                         
-                        if ( $user && $user_id !== $driver_id ) {
+                        if ( $user && (string) $user_id !== (string) $driver_id ) {
                             $error = __( 'Email exist for another user.', 'lddfw' );
                         } else {
                             

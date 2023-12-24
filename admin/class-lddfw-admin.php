@@ -356,6 +356,7 @@ class LDDFW_Admin
                     $order_driverid = $order->get_meta( 'lddfw_driverid' );
                     $out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
                     $failed_attempt_status = get_option( 'lddfw_failed_attempt_status', '' );
+                    $delivered_status = get_option( 'lddfw_delivered_status', '' );
                     $current_order_status = 'wc-' . $order->get_status();
                     /* Check if order belongs to driver and status is out for delivery */
                     
@@ -902,9 +903,9 @@ class LDDFW_Admin
                 'lddfw_sms_settings'
             );
             add_settings_field(
-                'lddfw_sms_out_for_delivery',
+                'lddfw_customer_sms',
                 __( 'SMS to the customer', 'lddfw' ),
-                array( $this, 'lddfw_sms_out_for_delivery' ),
+                array( $this, 'lddfw_customer_sms' ),
                 'lddfw-sms-settings',
                 'lddfw_sms_settings'
             );
@@ -1209,17 +1210,7 @@ class LDDFW_Admin
      *
      * @since 1.0.0
      */
-    public function lddfw_sms_out_for_delivery()
-    {
-        echo  lddfw_admin_premium_feature( '' ) ;
-    }
-    
-    /**
-     * Plugin SMS settings.
-     *
-     * @since 1.0.0
-     */
-    public function lddfw_sms_start_delivery()
+    public function lddfw_customer_sms()
     {
         echo  lddfw_admin_premium_feature( '' ) ;
     }
