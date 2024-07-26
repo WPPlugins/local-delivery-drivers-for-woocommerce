@@ -4,8 +4,8 @@ Donate link: https://powerfulwp.com
 Tags: delivery, courier, drivers, WooCommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
-Tested up to: 6.4.1
-Stable tag: 1.9.1
+Tested up to: 6.6
+Stable tag: 1.9.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -634,5 +634,14 @@ This will assign the selected driver to the order.
 * Tweak: Premium - New sms and whatsapp notifications.
 * Tweak: Portuguese (Brazil) language
 * Tweak: Freemius SDK version 2.6.1.
+
+= 1.9.3 =
+* Tweak: Woocommerce HPOS feature support.
+* Tweak: Freemius SDK version 2.6.2.
+
+= 1.9.4 =
+* Fix: Order type error.
+* Tweak: Freemius SDK version 2.7.2.
+ 
 
 == Upgrade Notice ==

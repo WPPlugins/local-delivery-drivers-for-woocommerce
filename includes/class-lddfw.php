@@ -115,11 +115,6 @@ if ( !class_exists( 'LDDFW' ) ) {
              */
             include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-lddfw-loader.php';
             /**
-             * The class responsible for defining internationalization functionality
-             * of the plugin.
-             */
-            include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-lddfw-i18n.php';
-            /**
              * The class responsible for defining all actions that occur in the admin area.
              */
             include_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-lddfw-admin.php';
@@ -178,8 +173,8 @@ if ( !class_exists( 'LDDFW' ) ) {
          */
         private function set_locale()
         {
-            $plugin_i18n = new LDDFW_I18n();
-            $this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
+            // $plugin_i18n = new LDDFW_I18n();
+            // $this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain', 20 );
         }
         
         /**
@@ -211,24 +206,39 @@ if ( !class_exists( 'LDDFW' ) ) {
                 3
             );
             /**
-             * Order custom columns
-             */
-            $this->loader->add_action(
-                'manage_shop_order_posts_custom_column',
-                $plugin_admin,
-                'lddfw_orders_list_columns',
-                20,
-                2
-            );
-            /**
              * Order columns
              */
-            $this->loader->add_filter(
-                'manage_edit-shop_order_columns',
-                $plugin_admin,
-                'lddfw_orders_list_columns_order',
-                20
-            );
+            
+            if ( lddfw_is_hpos_enabled() ) {
+                $this->loader->add_action(
+                    'woocommerce_shop_order_list_table_custom_column',
+                    $plugin_admin,
+                    'lddfw_orders_list_columns',
+                    20,
+                    2
+                );
+                $this->loader->add_filter(
+                    'woocommerce_shop_order_list_table_columns',
+                    $plugin_admin,
+                    'lddfw_orders_list_columns_order',
+                    20
+                );
+            } else {
+                $this->loader->add_action(
+                    'manage_shop_order_posts_custom_column',
+                    $plugin_admin,
+                    'lddfw_orders_list_columns',
+                    20,
+                    2
+                );
+                $this->loader->add_filter(
+                    'manage_edit-shop_order_columns',
+                    $plugin_admin,
+                    'lddfw_orders_list_columns_order',
+                    20
+                );
+            }
+            
             /**
              * Order custom fields
              */
@@ -242,7 +252,13 @@ if ( !class_exists( 'LDDFW' ) ) {
             /**
              * Sortable columns
              */
-            $this->loader->add_filter( 'manage_edit-shop_order_sortable_columns', $plugin_admin, 'lddfw_orders_list_sortable_columns' );
+            
+            if ( lddfw_is_hpos_enabled() ) {
+                $this->loader->add_filter( 'manage_woocommerce_page_wc-orders_sortable_columns', $plugin_admin, 'lddfw_orders_list_sortable_columns' );
+            } else {
+                $this->loader->add_filter( 'manage_edit-shop_order_sortable_columns', $plugin_admin, 'lddfw_orders_list_sortable_columns' );
+            }
+            
             /**
              * Ajax calls
              */
@@ -261,6 +277,15 @@ if ( !class_exists( 'LDDFW' ) ) {
              * Settings
              */
             $this->loader->add_action( 'admin_init', $plugin_admin, 'lddfw_settings_init' );
+            $lddfw_meta_boxes = new LDDFW_MetaBoxes();
+            $this->loader->add_action( 'add_meta_boxes', $lddfw_meta_boxes, 'add_metaboxes' );
+            $this->loader->add_action(
+                'woocommerce_process_shop_order_meta',
+                $lddfw_meta_boxes,
+                'save_metaboxes',
+                100,
+                2
+            );
             /**
              * Status
              */
@@ -281,7 +306,7 @@ if ( !class_exists( 'LDDFW' ) ) {
                 2
             );
             // Delete order from sync table when WooCommerce order has been deleted.
-            add_action( 'delete_post', 'lddfw_admin_on_delete_order' );
+            add_action( 'woocommerce_before_delete_order', 'lddfw_admin_on_delete_order' );
             // Insert into sync table when WooCommerce order has been created.
             add_action( 'woocommerce_checkout_update_order_meta', 'lddfw_insert_sync_order_by_id', 20 );
             // Insert into sync table when WooCommerce order has been created by dokan.

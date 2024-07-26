@@ -70,12 +70,12 @@ class LDDFW_Order
             $shipping_direction_address = $coordinates;
         }
         $store = new LDDFW_Store();
-        $failed_date = get_post_meta( $lddfw_order_id, 'lddfw_failed_attempt_date', true );
-        $delivered_date = get_post_meta( $lddfw_order_id, 'lddfw_delivered_date', true );
+        $failed_date = $order->get_meta( 'lddfw_failed_attempt_date' );
+        $delivered_date = $order->get_meta( 'lddfw_delivered_date' );
         $lddfw_google_api_key = get_option( 'lddfw_google_api_key', '' );
         $seller_id = $store->lddfw_order_seller( $order );
         $store_phone = $store->lddfw_store_phone( $order, $seller_id );
-        $origin = get_post_meta( $lddfw_order_id, 'lddfw_order_origin', true );
+        $origin = $order->get_meta( 'lddfw_order_origin' );
         if ( '' === $origin ) {
             $origin = $store->lddfw_pickup_address( 'map_address', $order, $seller_id );
         }
@@ -249,10 +249,10 @@ class LDDFW_Order
 			<svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="user" class="svg-inline--fa fa-user fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M313.6 304c-28.7 0-42.5 16-89.6 16-47.1 0-60.8-16-89.6-16C60.2 304 0 364.2 0 438.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-25.6c0-74.2-60.2-134.4-134.4-134.4zM400 464H48v-25.6c0-47.6 38.8-86.4 86.4-86.4 14.6 0 38.3 16 89.6 16 51.7 0 74.9-16 89.6-16 47.6 0 86.4 38.8 86.4 86.4V464zM224 288c79.5 0 144-64.5 144-144S303.5 0 224 0 80 64.5 80 144s64.5 144 144 144zm0-240c52.9 0 96 43.1 96 96s-43.1 96-96 96-96-43.1-96-96 43.1-96 96-96z"></path></svg>
 			 ' . esc_html( __( 'Driver', 'lddfw' ) ) . '</h3>
 			<div class="row">';
-        $lddfw_driverid = get_post_meta( $lddfw_order_id, 'lddfw_driverid', true );
+        $lddfw_driverid = $order->get_meta( 'lddfw_driverid' );
         $user = get_userdata( $lddfw_driverid );
         $lddfw_driver_name = ( !empty($user) ? $user->display_name : '' );
-        $lddfw_driver_note = get_post_meta( $lddfw_order_id, 'lddfw_driver_note', true );
+        $lddfw_driver_note = $order->get_meta( 'lddfw_driver_note' );
         // Driver name.
         if ( '' !== $lddfw_driver_name ) {
             $html .= '<div class="col-12">
@@ -878,14 +878,14 @@ class LDDFW_Order
             
             if ( 'shipping' === $type ) {
                 // Add shipping number to address.
-                $shipping_number = get_post_meta( $orderid, '_shipping_number', true );
+                $shipping_number = $order->get_meta( '_shipping_number' );
                 if ( '' !== $shipping_number && false !== $shipping_number ) {
                     $shipping_address_1 .= ' ' . $shipping_number;
                 }
             }
             
             // Add shipping number to address.
-            $billing_number = get_post_meta( $orderid, '_billing_number', true );
+            $billing_number = $order->get_meta( '_billing_number' );
             if ( '' !== $billing_number && false !== $billing_number ) {
                 $billing_address_1 .= ' ' . $billing_number;
             }

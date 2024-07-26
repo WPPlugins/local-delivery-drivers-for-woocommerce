@@ -35,7 +35,29 @@ class LDDFW_Orders
         $orders_count = get_transient( $transient_key );
         
         if ( false === $orders_count ) {
-            $orders_count = $wpdb->get_results( $wpdb->prepare( 'SELECT post_status , count(p.ID) as orders  FROM ' . $wpdb->prefix . 'posts p
+            
+            if ( lddfw_is_hpos_enabled() ) {
+                // HPOS-enabled environment query.
+                $orders_count = $wpdb->get_results( $wpdb->prepare( 'SELECT o.status AS post_status, COUNT(o.id) AS orders
+						FROM  ' . $wpdb->prefix . 'wc_orders o
+						INNER JOIN  ' . $wpdb->prefix . 'lddfw_orders ldo ON o.id = ldo.order_id
+						WHERE o.type = \'shop_order\' AND ldo.driver_id = %d AND
+						(
+							o.status IN (%s, %s, %s) OR
+							( o.status = %s AND CAST(ldo.delivered_date AS DATE) BETWEEN %s AND %s )
+						)
+						GROUP BY o.status', array(
+                    $driver_id,
+                    get_option( 'lddfw_driver_assigned_status', '' ),
+                    get_option( 'lddfw_out_for_delivery_status', '' ),
+                    get_option( 'lddfw_failed_attempt_status', '' ),
+                    get_option( 'lddfw_delivered_status', '' ),
+                    date_i18n( 'Y-m-d' ),
+                    date_i18n( 'Y-m-d' )
+                ) ) );
+            } else {
+                // Non-HPOS environment query
+                $orders_count = $wpdb->get_results( $wpdb->prepare( 'SELECT post_status , count(p.ID) as orders  FROM ' . $wpdb->prefix . 'posts p
 					INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON p.ID = o.order_id
 					WHERE
 					p.post_type = \'shop_order\' AND driver_id = %d AND
@@ -44,15 +66,17 @@ class LDDFW_Orders
 						( post_status = %s AND CAST(delivered_date AS DATE) BETWEEN %s AND %s )
 					)
 					group by post_status', array(
-                $driver_id,
-                get_option( 'lddfw_driver_assigned_status', '' ),
-                get_option( 'lddfw_out_for_delivery_status', '' ),
-                get_option( 'lddfw_failed_attempt_status', '' ),
-                get_option( 'lddfw_delivered_status', '' ),
-                date_i18n( 'Y-m-d' ),
-                date_i18n( 'Y-m-d' )
-            ) ) );
-            // db call ok.
+                    $driver_id,
+                    get_option( 'lddfw_driver_assigned_status', '' ),
+                    get_option( 'lddfw_out_for_delivery_status', '' ),
+                    get_option( 'lddfw_failed_attempt_status', '' ),
+                    get_option( 'lddfw_delivered_status', '' ),
+                    date_i18n( 'Y-m-d' ),
+                    date_i18n( 'Y-m-d' )
+                ) ) );
+                // db call ok.
+            }
+            
             // Set cache.
             Set_transient( $transient_key, $orders_count, 30 * MINUTE_IN_SECONDS );
         }
@@ -69,7 +93,30 @@ class LDDFW_Orders
     public function lddfw_drivers_orders_dashboard_report_query()
     {
         global  $wpdb ;
-        $query = $wpdb->get_results( $wpdb->prepare( 'SELECT
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Query adapted for HPOS-enabled environments.
+            $query = $wpdb->get_results( $wpdb->prepare( 'SELECT
+					ldo.driver_id, o.status AS post_status, u.display_name AS driver_name, COUNT(o.id) AS orders
+					FROM ' . $wpdb->prefix . 'wc_orders o
+					INNER JOIN ' . $wpdb->prefix . 'lddfw_orders ldo ON o.id = ldo.order_id
+					INNER JOIN ' . $wpdb->base_prefix . 'users u ON u.id = ldo.driver_id
+					WHERE o.type = \'shop_order\' AND (
+						o.status IN (%s, %s, %s) OR
+						( o.status = %s AND CAST(ldo.delivered_date AS DATE) BETWEEN %s AND %s )
+					)
+					GROUP BY ldo.driver_id, o.status
+					ORDER BY ldo.driver_id', array(
+                get_option( 'lddfw_driver_assigned_status', '' ),
+                get_option( 'lddfw_out_for_delivery_status', '' ),
+                get_option( 'lddfw_failed_attempt_status', '' ),
+                get_option( 'lddfw_delivered_status', '' ),
+                date_i18n( 'Y-m-d' ),
+                date_i18n( 'Y-m-d' )
+            ) ) );
+        } else {
+            // Original query for non-HPOS environments.
+            $query = $wpdb->get_results( $wpdb->prepare( 'SELECT
 				driver_id, post_status, u.display_name driver_name , count(p.ID) as orders
 				FROM ' . $wpdb->prefix . 'posts p
 				INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON p.ID = o.order_id
@@ -82,14 +129,16 @@ class LDDFW_Orders
 				)
 				group by driver_id, post_status
 				order by driver_id ', array(
-            get_option( 'lddfw_driver_assigned_status', '' ),
-            get_option( 'lddfw_out_for_delivery_status', '' ),
-            get_option( 'lddfw_failed_attempt_status', '' ),
-            get_option( 'lddfw_delivered_status', '' ),
-            date_i18n( 'Y-m-d' ),
-            date_i18n( 'Y-m-d' )
-        ) ) );
-        // db call ok; no-cache ok.
+                get_option( 'lddfw_driver_assigned_status', '' ),
+                get_option( 'lddfw_out_for_delivery_status', '' ),
+                get_option( 'lddfw_failed_attempt_status', '' ),
+                get_option( 'lddfw_delivered_status', '' ),
+                date_i18n( 'Y-m-d' ),
+                date_i18n( 'Y-m-d' )
+            ) ) );
+            // db call ok; no-cache ok.
+        }
+        
         return $query;
     }
     
@@ -102,7 +151,29 @@ class LDDFW_Orders
     public function lddfw_claim_orders_dashboard_report_query()
     {
         global  $wpdb ;
-        $query = $wpdb->get_results( $wpdb->prepare( 'select post_status, count(*) as orders from ' . $wpdb->prefix . 'posts p
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Query for HPOS-enabled environments
+            $query = $wpdb->get_results( $wpdb->prepare( 'SELECT o.status AS post_status, COUNT(*) AS orders
+					FROM ' . $wpdb->prefix . 'wc_orders o
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta om ON o.id = om.order_id AND om.meta_key = \'lddfw_driverid\'
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta om1 ON o.id = om1.order_id AND om1.meta_key = \'lddfw_delivered_date\'
+					WHERE o.type = \'shop_order\' AND ( om.meta_value IS NULL OR om.meta_value = \'-1\' OR om.meta_value = \'\' ) AND
+					(
+						o.status IN (%s, %s, %s) OR
+						( o.status = %s AND CAST( om1.meta_value AS DATE ) >= %s AND CAST( om1.meta_value AS DATE ) <= %s )
+					)
+					GROUP BY o.status', array(
+                get_option( 'lddfw_driver_assigned_status', '' ),
+                get_option( 'lddfw_out_for_delivery_status', '' ),
+                get_option( 'lddfw_failed_attempt_status', '' ),
+                get_option( 'lddfw_delivered_status', '' ),
+                date_i18n( 'Y-m-d' ),
+                date_i18n( 'Y-m-d' )
+            ) ) );
+        } else {
+            // Original query for non-HPOS environments
+            $query = $wpdb->get_results( $wpdb->prepare( 'select post_status, count(*) as orders from ' . $wpdb->prefix . 'posts p
 				left join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
 				left join ' . $wpdb->prefix . 'postmeta pm1 on p.id=pm1.post_id and pm1.meta_key = \'lddfw_delivered_date\'
 				where post_type=\'shop_order\' and ( pm.meta_value is null or pm.meta_value = \'-1\' or pm.meta_value = \'\' ) and
@@ -111,14 +182,16 @@ class LDDFW_Orders
 					( post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 				)
 				group by post_status', array(
-            get_option( 'lddfw_driver_assigned_status', '' ),
-            get_option( 'lddfw_out_for_delivery_status', '' ),
-            get_option( 'lddfw_failed_attempt_status', '' ),
-            get_option( 'lddfw_delivered_status', '' ),
-            date_i18n( 'Y-m-d' ),
-            date_i18n( 'Y-m-d' )
-        ) ) );
-        // db call ok; no-cache ok.
+                get_option( 'lddfw_driver_assigned_status', '' ),
+                get_option( 'lddfw_out_for_delivery_status', '' ),
+                get_option( 'lddfw_failed_attempt_status', '' ),
+                get_option( 'lddfw_delivered_status', '' ),
+                date_i18n( 'Y-m-d' ),
+                date_i18n( 'Y-m-d' )
+            ) ) );
+            // db call ok; no-cache ok.
+        }
+        
         return $query;
     }
     
@@ -133,11 +206,24 @@ class LDDFW_Orders
     public function lddfw_assign_to_driver_count_query( $driver_id )
     {
         global  $wpdb ;
-        return $wpdb->get_results( $wpdb->prepare( 'select count(*) as orders from ' . $wpdb->prefix . 'posts p
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Query for HPOS-enabled environments
+            $results = $wpdb->get_results( $wpdb->prepare( 'SELECT COUNT(*) AS orders
+					FROM ' . $wpdb->prefix . 'wc_orders o
+					INNER JOIN ' . $wpdb->prefix . 'wc_orders_meta om ON o.id = om.order_id AND om.meta_key = \'lddfw_driverid\'
+					WHERE o.type = \'shop_order\' AND o.status = %s
+					AND om.meta_value = %s GROUP BY o.status', array( get_option( 'lddfw_driver_assigned_status', '' ), $driver_id ) ) );
+        } else {
+            // Original query for non-HPOS environments
+            $results = $wpdb->get_results( $wpdb->prepare( 'select count(*) as orders from ' . $wpdb->prefix . 'posts p
 				inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
 				where post_type=\'shop_order\' and post_status in (%s)
 				and pm.meta_value = %s group by post_status', array( get_option( 'lddfw_driver_assigned_status', '' ), $driver_id ) ) );
-        // db call ok; no-cache ok.
+            // db call ok; no-cache ok.
+        }
+        
+        return $results;
     }
     
     /**
@@ -185,7 +271,28 @@ class LDDFW_Orders
             
             }
             
-            $orders = $wpdb->get_results( $wpdb->prepare( 'SELECT p.ID FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
+            
+            if ( lddfw_is_hpos_enabled() ) {
+                // Query for HPOS-enabled environments.
+                $orders = $wpdb->get_results( $wpdb->prepare( 'SELECT o.ID FROM ' . $wpdb->prefix . 'wc_orders o
+						INNER JOIN ' . $wpdb->prefix . 'lddfw_orders lo ON o.id = lo.order_id
+						WHERE o.type = \'shop_order\'
+						AND o.status = %s
+						AND lo.driver_id = %d
+						AND CAST(lo.delivered_date AS DATE) BETWEEN %s AND %s
+						GROUP BY o.id
+						ORDER BY lo.delivered_date DESC
+						LIMIT %d OFFSET %d', array(
+                    $status,
+                    $driver_id,
+                    $from_date,
+                    $to_date,
+                    $limit,
+                    $offset
+                ) ) );
+            } else {
+                // Original query for non-HPOS environments.
+                $orders = $wpdb->get_results( $wpdb->prepare( 'SELECT p.ID FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
 					ON p.ID = o.order_id
 					WHERE
 					p.post_type = \'shop_order\'
@@ -195,14 +302,32 @@ class LDDFW_Orders
 					GROUP BY p.ID
 					ORDER BY delivered_date desc
 					LIMIT %d OFFSET %d', array(
-                $status,
-                $driver_id,
-                $from_date,
-                $to_date,
-                $limit,
-                $offset
-            ) ) );
-            $orders_counter = $wpdb->get_results( $wpdb->prepare( 'SELECT COUNT(p.ID) as orders FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
+                    $status,
+                    $driver_id,
+                    $from_date,
+                    $to_date,
+                    $limit,
+                    $offset
+                ) ) );
+            }
+            
+            
+            if ( lddfw_is_hpos_enabled() ) {
+                // Query for HPOS-enabled environments.
+                $orders_counter = $wpdb->get_results( $wpdb->prepare( 'SELECT COUNT(o.id) as orders FROM ' . $wpdb->prefix . 'wc_orders o 
+						INNER JOIN ' . $wpdb->prefix . 'lddfw_orders lo ON o.id = lo.order_id
+						WHERE o.type = \'shop_order\'
+						AND o.status = %s
+						AND lo.driver_id = %d
+						AND CAST(lo.delivered_date AS DATE) BETWEEN %s AND %s', array(
+                    $status,
+                    $driver_id,
+                    $from_date,
+                    $to_date
+                ) ) );
+            } else {
+                // Original query for non-HPOS environments.
+                $orders_counter = $wpdb->get_results( $wpdb->prepare( 'SELECT COUNT(p.ID) as orders FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
 					ON p.ID = o.order_id
 					WHERE
 					p.post_type = \'shop_order\'
@@ -210,16 +335,30 @@ class LDDFW_Orders
 					AND driver_id = %d
 					AND CAST(delivered_date AS DATE) BETWEEN %s AND %s
 					', array(
-                $status,
-                $driver_id,
-                $from_date,
-                $to_date
-            ) ) );
+                    $status,
+                    $driver_id,
+                    $from_date,
+                    $to_date
+                ) ) );
+            }
+            
             if ( !empty($orders) ) {
                 $result = array( $orders, $orders_counter );
             }
         } else {
-            $result = $wpdb->get_results( $wpdb->prepare( 'SELECT p.ID FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
+            
+            if ( lddfw_is_hpos_enabled() ) {
+                // Query for HPOS-enabled environments.
+                $result = $wpdb->get_results( $wpdb->prepare( 'SELECT o.ID FROM ' . $wpdb->prefix . 'wc_orders o 
+						INNER JOIN ' . $wpdb->prefix . 'lddfw_orders lo ON o.id = lo.order_id
+						WHERE o.type = \'shop_order\'
+						AND o.status = %s
+						AND lo.driver_id = %d
+						GROUP BY o.id
+						ORDER BY lo.order_sort, lo.order_shipping_city', array( $status, $driver_id ) ) );
+            } else {
+                // Original query for non-HPOS environments.
+                $result = $wpdb->get_results( $wpdb->prepare( 'SELECT p.ID FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
 					ON p.ID = o.order_id
 					WHERE
 					p.post_type = \'shop_order\'
@@ -228,6 +367,8 @@ class LDDFW_Orders
 					GROUP BY p.ID
 					ORDER BY order_sort,order_shipping_city
 					', array( $status, $driver_id ) ) );
+            }
+        
         }
         
         return $result;
@@ -279,7 +420,7 @@ class LDDFW_Orders
                 $shipping_address = lddfw_format_address( 'address', $shipping_array );
                 // Distance from origin.
                 $distance = '';
-                $origin_distance = get_post_meta( $orderid, '_lddfw_origin_distance', true );
+                $origin_distance = $order->get_meta( '_lddfw_origin_distance' );
                 if ( !empty($origin_distance) ) {
                     if ( isset( $origin_distance['distance_text'] ) ) {
                         $distance = $origin_distance['distance_text'];
@@ -344,11 +485,11 @@ class LDDFW_Orders
                 // Get and fromat shipping address.
                 $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
                 $shipping_address = lddfw_format_address( 'address', $shipping_array );
-                $delivered_date = get_post_meta( $orderid, 'lddfw_delivered_date', true );
-                $failed_date = get_post_meta( $orderid, 'lddfw_failed_attempt_date', true );
+                $delivered_date = $order->get_meta( 'lddfw_delivered_date' );
+                $failed_date = $order->get_meta( 'lddfw_failed_attempt_date' );
                 // Distance from origin.
                 $distance = '';
-                $origin_distance = get_post_meta( $orderid, '_lddfw_origin_distance', true );
+                $origin_distance = $order->get_meta( '_lddfw_origin_distance' );
                 if ( !empty($origin_distance) ) {
                     if ( isset( $origin_distance['distance_text'] ) ) {
                         $distance = $origin_distance['distance_text'];
@@ -490,10 +631,10 @@ class LDDFW_Orders
                 // Get and fromat shipping address.
                 $shipping_array = $lddfw_order->lddfw_order_address( 'shipping', $order, $orderid );
                 $shipping_address = lddfw_format_address( 'address', $shipping_array );
-                $delivered_date = get_post_meta( $orderid, 'lddfw_delivered_date', true );
+                $delivered_date = $order->get_meta( 'lddfw_delivered_date' );
                 // Distance from origin.
                 $distance = '';
-                $origin_distance = get_post_meta( $orderid, '_lddfw_origin_distance', true );
+                $origin_distance = $order->get_meta( '_lddfw_origin_distance' );
                 if ( !empty($origin_distance) ) {
                     if ( isset( $origin_distance['distance_text'] ) ) {
                         $distance = $origin_distance['distance_text'];

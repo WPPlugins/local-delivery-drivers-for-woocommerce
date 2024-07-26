@@ -76,7 +76,7 @@ class LDDFW_Driver
         $order = wc_get_order( $order_id );
         
         if ( false !== $order ) {
-            $order_driverid = get_post_meta( $order_id, 'lddfw_driverid', true );
+            $order_driverid = $order->get_meta( 'lddfw_driverid' );
             // Delete driver cache.
             lddfw_delete_cache( 'driver', $order_driverid );
             // Delete orders cache.
@@ -90,7 +90,9 @@ class LDDFW_Driver
                 $note = __( 'Delivery driver has been assigned to order.', 'lddfw' );
                 $user_note = '';
                 // Update order driver.
-                lddfw_update_post_meta( $order_id, 'lddfw_driverid', $driver_id );
+                $order->update_meta_data( 'lddfw_driverid', $driver_id );
+                $order->save();
+                lddfw_update_sync_order( $order_id, 'lddfw_driverid', $driver_id );
                 // Update assigned date.
                 update_user_meta( $driver_id, 'lddfw_assigned_date', date_i18n( 'Y-m-d H:i:s' ) );
                 /**
@@ -102,7 +104,6 @@ class LDDFW_Driver
                 if ( '' !== $lddfw_driver_assigned_status && $current_order_status === $lddfw_processing_status ) {
                     $order->update_status( $lddfw_driver_assigned_status, '' );
                 }
-                $order->save();
                 $order->add_order_note( $note );
             }
         
@@ -455,6 +456,57 @@ class LDDFW_Driver
         }
         
         return "{\"result\":\"{$result}\",\"error\":\"{$error}\",\"nonce\":\"{$new_nonce}\"}";
+    }
+    
+    /**
+     * Drivers selectbox.
+     *
+     * @param object $drivers drivers object.
+     * @param int    $driver_id user id number.
+     * @param int    $order_id order number.
+     * @param string $type type.
+     * @return void
+     */
+    public static function lddfw_driver_drivers_selectbox(
+        $drivers,
+        $driver_id,
+        $order_id,
+        $type
+    )
+    {
+        
+        if ( 'bulk' === $type ) {
+            echo  "<select name='lddfw_driverid_" . esc_attr( $order_id ) . "' id='lddfw_driverid_" . esc_attr( $order_id ) . "'>" ;
+        } else {
+            echo  "<select name='lddfw_driverid' id='lddfw_driverid_" . esc_attr( $order_id ) . "' order='" . esc_attr( $order_id ) . "' class='widefat'>" ;
+        }
+        
+        echo  "<option value=''>" . esc_html( __( 'Assign a driver', 'lddfw' ) ) . '</option>
+    ' ;
+        $last_availability = '';
+        foreach ( $drivers as $driver ) {
+            $driver_name = $driver->display_name;
+            $availability = get_user_meta( $driver->ID, 'lddfw_driver_availability', true );
+            $driver_account = get_user_meta( $driver->ID, 'lddfw_driver_account', true );
+            $availability = ( '1' === $availability ? esc_attr( __( 'Available', 'lddfw' ) ) : esc_attr( __( 'Unavailable', 'lddfw' ) ) );
+            $selected = '';
+            if ( intval( $driver_id ) === $driver->ID ) {
+                $selected = 'selected';
+            }
+            
+            if ( $last_availability !== $availability ) {
+                if ( '' !== $last_availability ) {
+                    echo  '</optgroup>' ;
+                }
+                echo  '<optgroup label="' . esc_attr( $availability . ' ' . __( 'drivers', 'lddfw' ) ) . '">' ;
+                $last_availability = $availability;
+            }
+            
+            if ( '1' === $driver_account || '1' !== $driver_account && intval( $driver_id ) === $driver->ID ) {
+                echo  '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>' ;
+            }
+        }
+        echo  '</optgroup></select>' ;
     }
 
 }

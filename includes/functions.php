@@ -1,13 +1,29 @@
 <?php
 
+use  Automattic\WooCommerce\Utilities\OrderUtil ;
 /**
  * Update post meta.
  *
  * @return void
  */
-function lddfw_update_post_meta( $order_id, $key, $value )
+function lddfw_update_post_meta(
+    $order_id,
+    $key,
+    $value,
+    $save = false
+)
 {
-    update_post_meta( $order_id, $key, $value );
+    if ( empty($order) ) {
+        $order = wc_get_order( $order_id );
+    }
+    
+    if ( $order ) {
+        $order->update_meta_data( $key, $value );
+        if ( $save ) {
+            $order->save();
+        }
+    }
+    
     lddfw_update_sync_order( $order_id, $key, $value );
 }
 
@@ -16,9 +32,17 @@ function lddfw_update_post_meta( $order_id, $key, $value )
  *
  * @return void
  */
-function lddfw_delete_post_meta( $order_id, $key )
+function lddfw_delete_post_meta( $order_id, $key, $save = false )
 {
-    delete_post_meta( $order_id, $key );
+    $order = wc_get_order( $order_id );
+    
+    if ( $order ) {
+        $order->delete_meta_data( $key );
+        if ( $save ) {
+            $order->save();
+        }
+    }
+    
     lddfw_update_sync_order( $order_id, $key, '0' );
 }
 
@@ -111,17 +135,22 @@ function lddfw_update_all_sync_order( $order )
  */
 function lddfw_admin_on_delete_order( $post_id )
 {
-    $post = get_post( $post_id );
+    // Check if the post is a 'shop_order' type using a utility method.
+    // Make sure OrderUtil::get_order_type() is compatible with HPOS or adjust accordingly.
     
-    if ( 'shop_order' == $post->post_type ) {
+    if ( 'shop_order' === OrderUtil::get_order_type( $post_id ) ) {
+        // Delete the main order sync data.
         lddfw_delete_sync_order( $post_id );
-        $sub_orders = get_children( array(
-            'post_parent' => $post_id,
-            'post_type'   => 'shop_order',
+        // Retrieve sub-orders. Adjust 'type' as necessary to match your data structure.
+        $sub_orders = wc_get_orders( array(
+            'parent' => $post_id,
+            'return' => 'objects',
         ) );
-        if ( $sub_orders ) {
-            foreach ( $sub_orders as $order_post ) {
-                lddfw_delete_sync_order( $order_post->ID );
+        // Check if there are any sub-orders and iterate over them if there are.
+        if ( !empty($sub_orders) ) {
+            foreach ( $sub_orders as $order ) {
+                // Assuming lddfw_delete_sync_order accepts the order ID and works with HPOS.
+                lddfw_delete_sync_order( $order->get_id() );
             }
         }
     }
@@ -331,7 +360,31 @@ function lddfw_sync_table()
     
     if ( '' === get_option( 'lddfw_sync_table', '' ) ) {
         // Sync plugin data.
-        $wpdb->query( '
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Query adapted for HPOS-enabled environments.
+            $wpdb->query( '
+					INSERT INTO ' . $wpdb->prefix . 'lddfw_orders (
+						order_id,
+						driver_id,
+						delivered_date,
+						driver_commission,
+						order_sort
+					)
+					SELECT wo.id,
+						   wom.meta_value,
+						   wom2.meta_value,
+						   IFNULL(wom3.meta_value, 0),
+						   IFNULL(wom4.meta_value, 0)
+					FROM ' . $wpdb->prefix . 'wc_orders wo
+					INNER JOIN ' . $wpdb->prefix . 'wc_orders_meta wom ON wo.id = wom.order_id AND wom.meta_key = \'lddfw_driverid\' AND wom.meta_value <> \'\'
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta wom2 ON wo.id = wom2.order_id AND wom2.meta_key = \'lddfw_delivered_date\'
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta wom3 ON wo.id = wom3.order_id AND wom3.meta_key = \'lddfw_driver_commission\'
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta wom4 ON wo.id = wom4.order_id AND wom4.meta_key = \'lddfw_order_sort\'
+					GROUP BY wo.id' );
+        } else {
+            // Original query for non-HPOS environments.
+            $wpdb->query( '
 				insert into ' . $wpdb->prefix . 'lddfw_orders (
 					order_id,
 					driver_id,
@@ -350,6 +403,8 @@ function lddfw_sync_table()
 				left join ' . $wpdb->prefix . 'postmeta pm3 on p.ID = pm3.post_id and pm3.meta_key = \'lddfw_driver_commission\'
 				left join ' . $wpdb->prefix . 'postmeta pm4 on p.ID = pm4.post_id and pm4.meta_key = \'lddfw_order_sort\'
 				group by p.ID' );
+        }
+        
         // Remove duplicate orders.
         $wpdb->query( 'delete t1 from ' . $wpdb->prefix . 'lddfw_orders t1
 				INNER JOIN ' . $wpdb->prefix . 'lddfw_orders t2
@@ -357,7 +412,22 @@ function lddfw_sync_table()
     			t1.id < t2.id AND
     			t1.order_id = t2.order_id' );
         // Sync order data.
-        $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Query adapted for HPOS-enabled environments.
+            $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o 
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders om_total ON o.order_id = om_total.id AND om_total.type = \'shop_order\'
+					LEFT JOIN ' . $wpdb->prefix . 'wc_order_stats os ON o.order_id = os.order_id
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders wco ON o.order_id = wco.parent_order_id AND wco.type = \'shop_order_refund\'
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta om_refund ON wco.id = om_refund.order_id AND om_refund.meta_key = \'_refund_amount\'
+					SET
+					o.order_total = IFNULL(om_total.total_amount, 0),
+					o.order_shipping_amount = IFNULL(os.shipping_total, 0),
+					o.order_refund_amount = (SELECT SUM(IFNULL(om_refund.meta_value, 0)) FROM ' . $wpdb->prefix . 'wc_orders_meta om_refund INNER JOIN ' . $wpdb->prefix . 'wc_orders wcor ON om_refund.order_id = wcor.id WHERE wcor.parent_order_id = o.order_id AND om_refund.meta_key = \'_refund_amount\')
+				' );
+        } else {
+            // Original query for non-HPOS environments.
+            $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
 				left join ' . $wpdb->prefix . 'postmeta pm4 on o.order_id = pm4.post_id and pm4.meta_key = \'_order_total\'
 				left join ' . $wpdb->prefix . 'postmeta pm5 on o.order_id = pm5.post_id and pm5.meta_key = \'_order_shipping\'
 				left join ' . $wpdb->prefix . 'posts p2 on o.order_id=p2.post_parent and p2.post_type = \'shop_order_refund\'
@@ -367,34 +437,74 @@ function lddfw_sync_table()
 				o.order_shipping_amount = IFNULL ( pm5.meta_value , 0),
 				o.order_refund_amount   = IFNULL ( pm6.meta_value , 0)
 				' );
-        // Sync order shipping cities.
-        $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
-				left join ' . $wpdb->prefix . 'postmeta pm4 on o.order_id = pm4.post_id and pm4.meta_key = \'_shipping_city\'
-				left join ' . $wpdb->prefix . 'postmeta pm5 on o.order_id = pm5.post_id and pm5.meta_key = \'_billing_city\'
-				SET
-				o.order_shipping_city = CASE WHEN pm4.meta_value = \'\' Or pm4.meta_value IS NULL THEN pm5.meta_value else pm4.meta_value END
-				' );
-        // Sync seller.
-        switch ( LDDFW_MULTIVENDOR ) {
-            case 'dokan':
-                $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
-						INNER JOIN ' . $wpdb->prefix . 'postmeta pm ON pm.post_iD = o.order_id and pm.meta_key = \'_dokan_vendor_id\'
+        }
+        
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Sync order shipping cities.
+            $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+					left join ' . $wpdb->prefix . 'wc_order_addresses pm4 on o.order_id = pm4.order_id and pm4.address_type = \'shipping\'
+					left join ' . $wpdb->prefix . 'wc_order_addresses pm5 on o.order_id = pm5.order_id and pm5.address_type = \'billing\'
+					SET
+					o.order_shipping_city = CASE WHEN pm4.city = \'\' Or pm4.city IS NULL THEN pm5.city else pm4.city END
+					' );
+        } else {
+            // Sync order shipping cities.
+            $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+						left join ' . $wpdb->prefix . 'postmeta pm4 on o.order_id = pm4.post_id and pm4.meta_key = \'_shipping_city\'
+						left join ' . $wpdb->prefix . 'postmeta pm5 on o.order_id = pm5.post_id and pm5.meta_key = \'_billing_city\'
+						SET
+						o.order_shipping_city = CASE WHEN pm4.meta_value = \'\' Or pm4.meta_value IS NULL THEN pm5.meta_value else pm4.meta_value END
+						' );
+        }
+        
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Sync seller.
+            switch ( LDDFW_MULTIVENDOR ) {
+                case 'dokan':
+                    $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+						INNER JOIN ' . $wpdb->prefix . 'wc_orders_meta pm ON pm.order_id = o.order_id and pm.meta_key = \'_dokan_vendor_id\'
 						SET o.seller_id = IFNULL ( pm.meta_value , 0 )
 						' );
-                break;
-            case 'wcmp':
-                $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
-						INNER JOIN ' . $wpdb->prefix . 'postmeta pm ON pm.post_iD = o.order_id and pm.meta_key = \'_vendor_id\'
+                    break;
+                case 'wcmp':
+                    $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+						INNER JOIN ' . $wpdb->prefix . 'wc_orders_meta pm ON pm.order_id = o.order_id and pm.meta_key = \'_vendor_id\'
 						SET o.seller_id = IFNULL ( pm.meta_value , 0 )
 						' );
-                break;
-            case 'wcfm':
-                $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+                    break;
+                case 'wcfm':
+                    $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
 						INNER JOIN ' . $wpdb->prefix . 'wcfm_marketplace_orders pm ON pm.order_id = o.order_id
 						SET o.seller_id = IFNULL ( pm.vendor_id , 0 )
 						' );
-                break;
+                    break;
+            }
+        } else {
+            // Sync seller.
+            switch ( LDDFW_MULTIVENDOR ) {
+                case 'dokan':
+                    $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+						INNER JOIN ' . $wpdb->prefix . 'postmeta pm ON pm.post_iD = o.order_id and pm.meta_key = \'_dokan_vendor_id\'
+						SET o.seller_id = IFNULL ( pm.meta_value , 0 )
+						' );
+                    break;
+                case 'wcmp':
+                    $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+						INNER JOIN ' . $wpdb->prefix . 'postmeta pm ON pm.post_iD = o.order_id and pm.meta_key = \'_vendor_id\'
+						SET o.seller_id = IFNULL ( pm.meta_value , 0 )
+						' );
+                    break;
+                case 'wcfm':
+                    $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+						INNER JOIN ' . $wpdb->prefix . 'wcfm_marketplace_orders pm ON pm.order_id = o.order_id
+						SET o.seller_id = IFNULL ( pm.vendor_id , 0 )
+						' );
+                    break;
+            }
         }
+        
         // Add option that sync table has been synced.
         update_option( 'lddfw_sync_table', '2' );
     }
@@ -402,12 +512,23 @@ function lddfw_sync_table()
     // If lddfw_sync_table = 2 then sync payment method.
     
     if ( '2' === get_option( 'lddfw_sync_table', '' ) ) {
-        // Sync payment method.
-        $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Sync payment method.
+            $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+					left join ' . $wpdb->prefix . 'wc_orders pm4 on o.order_id = pm4.id  
+					SET
+					o.order_payment_method = pm4.payment_method
+					' );
+        } else {
+            // Sync payment method.
+            $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
 					left join ' . $wpdb->prefix . 'postmeta pm4 on o.order_id = pm4.post_id and pm4.meta_key = \'_payment_method\'
 					SET
 					o.order_payment_method = pm4.meta_value
 					' );
+        }
+        
         // Add option that sync table has been synced.
         update_option( 'lddfw_sync_table', '3' );
     }
@@ -673,4 +794,20 @@ function lddfw_check_server_google_keys( $lddfw_google_api_key_server )
     }
     
     echo  '<p>Geocoding API: ' . esc_html( $result ) . '</p>' ;
+}
+
+/**
+ * Determines whether HPOS is enabled.
+ *
+ * @return bool
+ */
+function lddfw_is_hpos_enabled() : bool
+{
+    if ( version_compare( get_option( 'woocommerce_version' ), '7.1.0' ) < 0 ) {
+        return false;
+    }
+    if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
+        return true;
+    }
+    return false;
 }

@@ -221,7 +221,22 @@ class LDDFW_Reports
         if ( '' !== $driver_id ) {
             $driver_query = $wpdb->prepare( 'pm.meta_value = %s and', array( $driver_id ) );
         }
-        $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value as driver_id,
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // For HPOS-enabled environments.
+            $query = $wpdb->get_results( $wpdb->prepare( 'SELECT om.meta_value as driver_id,
+					COALESCE(SUM(omr.meta_value),0) as refund
+					FROM ' . $wpdb->prefix . 'wc_orders as o
+					INNER JOIN ' . $wpdb->prefix . 'wc_orders_meta om ON o.id = om.order_id AND om.meta_key = \'lddfw_driverid\'
+					INNER JOIN ' . $wpdb->prefix . 'wc_orders_meta om1 ON o.id = om1.order_id AND om1.meta_key = \'lddfw_delivered_date\'
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders o2 ON o.id = o2.parent_order_id
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta omr ON o2.id = omr.order_id AND omr.meta_key = \'_refund_amount\'
+					WHERE ' . $driver_query . ' o.status = %s AND CAST(om1.meta_value AS DATE) >= %s AND CAST(om1.meta_value AS DATE) <= %s
+					GROUP BY om.meta_value
+					ORDER BY om.meta_value', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+        } else {
+            // For non-HPOS environments.
+            $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value as driver_id,
 				COALESCE(SUM( pm5.meta_value ),0) as refund  
 				from ' . $wpdb->prefix . 'posts p
 				inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
@@ -232,7 +247,9 @@ class LDDFW_Reports
 				( p.post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 				group by pm.meta_value
 				order by pm.meta_value ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
-        // db call ok; no-cache ok.
+            // db call ok; no-cache ok.
+        }
+        
         return $query;
     }
     
@@ -252,7 +269,25 @@ class LDDFW_Reports
         if ( '' !== $driver_id ) {
             $driver_query = $wpdb->prepare( ' AND driver_id = %d ', array( $driver_id ) );
         }
-        $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Query for HPOS-enabled environments.
+            $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
+						o.driver_id,
+						COALESCE(SUM(o.driver_commission),0) as commission,
+						COUNT(o.order_id) as orders,
+						COALESCE(SUM(o.order_total - o.order_refund_amount),0) as orders_total,
+						COALESCE(SUM(o.order_shipping_amount),0) as shipping_total
+					FROM ' . $wpdb->prefix . 'wc_orders wo
+					INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON wo.id = o.order_id
+					WHERE wo.status = %s
+					' . $driver_query . '
+					AND CAST(o.delivered_date AS DATE) BETWEEN %s AND %s
+					GROUP BY o.driver_id
+					ORDER BY o.driver_id', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+        } else {
+            // For non-HPOS environments.
+            $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
 				 driver_id,
 				COALESCE(SUM( driver_commission ),0) as commission ,
 				count(p.ID) as orders,
@@ -268,7 +303,9 @@ class LDDFW_Reports
 				GROUP BY driver_id
 				ORDER BY driver_id
 			    ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
-        // db call ok; no-cache ok.
+            // db call ok; no-cache ok.
+        }
+        
         return $query;
     }
     
@@ -288,7 +325,26 @@ class LDDFW_Reports
         if ( '' !== $driver_id ) {
             $driver_query = $wpdb->prepare( ' AND driver_id = %d ', array( $driver_id ) );
         }
-        $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
+        
+        if ( lddfw_is_hpos_enabled() ) {
+            // Adjusted query for HPOS-enabled environments.
+            $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
+						o.driver_id,
+						IFNULL(om2.meta_value, \'\') AS order_payment_method,
+						COALESCE(SUM(om1.meta_value - IFNULL(om3.meta_value, 0)),0) AS orders_total
+					FROM ' . $wpdb->prefix . 'wc_orders wo
+					INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o ON wo.id = o.order_id
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta om1 ON wo.id = om1.order_id AND om1.meta_key = \'order_total\'
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta om2 ON wo.id = om2.order_id AND om2.meta_key = \'_payment_method_title\'
+					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta om3 ON wo.id = om3.order_id AND om3.meta_key = \'order_refund_amount\'
+					WHERE wo.status = %s
+					' . $driver_query . '
+					AND CAST(o.delivered_date AS DATE) BETWEEN %s AND %s
+					GROUP BY o.driver_id, om2.meta_value
+					ORDER BY o.driver_id, om2.meta_value', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+        } else {
+            // Original query for non-HPOS environments.
+            $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
 				driver_id,
 				IFNULL( order_payment_method, \'\') as order_payment_method ,
 				COALESCE(SUM( order_total - order_refund_amount ),0)  as orders_total
@@ -302,7 +358,9 @@ class LDDFW_Reports
 				GROUP BY driver_id,order_payment_method
 				ORDER BY driver_id, order_payment_method
 			    ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
-        // db call ok; no-cache ok.
+            // db call ok; no-cache ok.
+        }
+        
         return $query;
     }
     

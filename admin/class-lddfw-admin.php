@@ -409,7 +409,7 @@ class LDDFW_Admin
         // Update sync table.
         lddfw_update_all_sync_order( $order );
         // Get order delivery driver.
-        $order_driverid = get_post_meta( $order_id, 'lddfw_driverid', true );
+        $order_driverid = $order->get_meta( 'lddfw_driverid' );
         // Delete driver cache.
         lddfw_delete_cache( 'driver', $order_driverid );
         // Delete orders cache.
@@ -421,23 +421,28 @@ class LDDFW_Admin
         
         if ( get_option( 'lddfw_delivered_status', '' ) === 'wc-' . $status_to ) {
             // Update delivered date.
-            lddfw_update_post_meta( $order_id, 'lddfw_delivered_date', date_i18n( 'Y-m-d H:i:s' ) );
+            $order->update_meta_data( 'lddfw_delivered_date', date_i18n( 'Y-m-d H:i:s' ) );
+            lddfw_update_sync_order( $order_id, 'lddfw_delivered_date', date_i18n( 'Y-m-d H:i:s' ) );
             
             if ( '' !== $order_driverid ) {
                 // Delete route meta.
-                delete_post_meta( $order_id, 'lddfw_order_origin' );
-                lddfw_delete_post_meta( $order_id, 'lddfw_order_sort' );
+                $order->delete_meta_data( 'lddfw_order_origin' );
+                $order->delete_meta_data( 'lddfw_order_sort' );
+                lddfw_update_sync_order( $order_id, 'lddfw_order_sort', '0' );
             }
-        
+            
+            $order->save();
         }
         
         
         if ( get_option( 'lddfw_failed_attempt_status', '' ) === 'wc-' . $status_to ) {
             // Update failed attempt date.
-            update_post_meta( $order_id, 'lddfw_failed_attempt_date', date_i18n( 'Y-m-d H:i:s' ) );
+            $order->update_meta_data( 'lddfw_failed_attempt_date', date_i18n( 'Y-m-d H:i:s' ) );
             // Delete route meta.
-            delete_post_meta( $order_id, 'lddfw_order_origin' );
-            lddfw_delete_post_meta( $order_id, 'lddfw_order_sort' );
+            $order->delete_meta_data( 'lddfw_order_origin' );
+            $order->delete_meta_data( 'lddfw_order_sort' );
+            lddfw_update_sync_order( $order_id, 'lddfw_order_sort', '0' );
+            $order->save();
         }
     
     }
@@ -534,8 +539,6 @@ class LDDFW_Admin
         if ( '' === $lddfw_driver_assigned_status ) {
             update_option( 'lddfw_driver_assigned_status', 'wc-driver-assigned' );
         }
-        // Admin notices.
-        add_action( 'admin_notices', array( $this, 'lddfw_admin_notices' ) );
         
         if ( 'lddfw-tracking' === $tab ) {
             // Tracking Settings.
@@ -2034,7 +2037,8 @@ class LDDFW_Admin
     {
         switch ( $column ) {
             case 'Driver':
-                $lddfw_driverid = get_post_meta( $post_id, 'lddfw_driverid', true );
+                $order = wc_get_order( $post_id );
+                $lddfw_driverid = $order->get_meta( 'lddfw_driverid' );
                 $user = get_user_by( 'id', $lddfw_driverid );
                 if ( !empty($user) ) {
                     echo  esc_html( $user->display_name ) ;
@@ -2324,20 +2328,6 @@ class LDDFW_Admin
     }
     
     /**
-     * Admin notices function.
-     *
-     * @since 1.0.0
-     */
-    public function lddfw_admin_notices()
-    {
-        if ( !class_exists( 'WooCommerce' ) ) {
-            echo  '<div class="notice notice-info is-dismissible">
-					<p>' . esc_html( __( 'Local delivery drivers for WooCommerce is a WooCommerce add-on, you must activate a WooCommerce on your site.', 'lddfw' ) ) . '</p>
-				  </div>' ;
-        }
-    }
-    
-    /**
      * Exclude custom fields.
      *
      * @param array  $protected fields array.
@@ -2347,25 +2337,21 @@ class LDDFW_Admin
      */
     public function lddfw_exclude_custom_fields( $protected, $meta_key )
     {
-        if ( 'lddfw_custom_fields' === get_post_type() ) {
-            if ( in_array( $meta_key, lddfw_allow_protected_order_custom_fields(), true ) ) {
-                return false;
-            }
+        if ( in_array( $meta_key, lddfw_allow_protected_order_custom_fields(), true ) ) {
+            return false;
         }
-        if ( 'shop_order' === get_post_type() ) {
-            if ( in_array( $meta_key, array(
-                'lddfw_driver_commission',
-                'lddfw_order_route',
-                'lddfw_order_last_delivery_image',
-                'lddfw_order_delivery_image',
-                'lddfw_order_last_signature',
-                'lddfw_order_signature',
-                'lddfw_failed_attempt_date',
-                'lddfw_delivered_date',
-                'lddfw_driverid'
-            ), true ) ) {
-                return true;
-            }
+        if ( in_array( $meta_key, array(
+            'lddfw_driver_commission',
+            'lddfw_order_route',
+            'lddfw_order_last_delivery_image',
+            'lddfw_order_delivery_image',
+            'lddfw_order_last_signature',
+            'lddfw_order_signature',
+            'lddfw_failed_attempt_date',
+            'lddfw_delivered_date',
+            'lddfw_driverid'
+        ), true ) ) {
+            return true;
         }
         return $protected;
     }

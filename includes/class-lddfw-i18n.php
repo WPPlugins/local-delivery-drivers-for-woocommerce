@@ -12,36 +12,38 @@
  * @subpackage LDDFW/includes
  */
 
-/**
- * Define the internationalization functionality.
- *
- * Loads and defines the internationalization files for this plugin
- * so that it is ready for translation.
- *
- * @since      1.0.0
- * @package    LDDFW
- * @subpackage LDDFW/includes
- * @author     powerfulwp <apowerfulwp@gmail.com>
- */
-class LDDFW_I18n {
-
-
-
+if ( ! class_exists( 'LDDFW_I18n' ) ) {
 	/**
-	 * Load the plugin text domain for translation.
+	 * Define the internationalization functionality.
 	 *
-	 * @since 1.0.0
+	 * Loads and defines the internationalization files for this plugin
+	 * so that it is ready for translation.
+	 *
+	 * @since      1.0.0
+	 * @package    LDDFW
+	 * @subpackage LDDFW/includes
+	 * @author     powerfulwp <apowerfulwp@gmail.com>
 	 */
-	public function load_plugin_textdomain() {
+	class LDDFW_I18n {
 
-		load_plugin_textdomain(
-			'lddfw',
-			false,
-			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
-		);
+
+
+		/**
+		 * Load the plugin text domain for translation.
+		 *
+		 * @since 1.0.0
+		 */
+		public function load_plugin_textdomain() {
+
+			load_plugin_textdomain(
+				'lddfw',
+				false,
+				dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
+			);
+
+		}
+
+
 
 	}
-
-
-
 }

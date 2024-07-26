@@ -18,6 +18,7 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
+use  Automattic\WooCommerce\Utilities\OrderUtil ;
 class LDDFW_Screens
 {
     /**
@@ -525,9 +526,9 @@ class LDDFW_Screens
         $order_driverid = '';
         // Check if valid order number.
         
-        if ( get_post_type( $lddfw_order_id ) === 'shop_order' ) {
+        if ( 'shop_order' === OrderUtil::get_order_type( $lddfw_order_id ) ) {
             $order = wc_get_order( $lddfw_order_id );
-            $order_driverid = get_post_meta( $lddfw_order_id, 'lddfw_driverid', true );
+            $order_driverid = $order->get_meta( 'lddfw_driverid' );
             $order_status = $order->get_status();
             // Set back url.
             switch ( 'wc-' . $order_status ) {

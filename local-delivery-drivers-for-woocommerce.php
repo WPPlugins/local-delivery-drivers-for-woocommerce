@@ -16,7 +16,7 @@
  * Plugin Name:       Local Delivery Drivers for WooCommerce
  * Plugin URI:        https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/
  * Description:       Improve the way you deliver, manage drivers, assign drivers to orders, and with premium version much more, send SMS and email notifications, routes planning, navigation & more!
- * Version:           1.9.1
+ * Version:           1.9.3
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -31,6 +31,12 @@
 if ( !defined( 'WPINC' ) ) {
     die;
 }
+// Declare extension compatible with HPOS.
+add_action( 'before_woocommerce_init', function () {
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+    }
+} );
 
 if ( !function_exists( 'lddfw_fs' ) ) {
     // Create a helper function for easy SDK access.
@@ -82,7 +88,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'LDDFW_VERSION', '1.9.1' );
+    define( 'LDDFW_VERSION', '1.9.3' );
     /**
      * Define delivery driver page id.
      */
@@ -121,6 +127,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      */
     function lddfw_activate( $network_wide )
     {
+        include_once plugin_dir_path( __FILE__ ) . 'includes/functions.php';
         include_once plugin_dir_path( __FILE__ ) . 'includes/class-lddfw-activator.php';
         $activator = new LDDFW_Activator();
         $activator->activate( $network_wide );
@@ -240,6 +247,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      */
     function lddfw_deactivate()
     {
+        include_once plugin_dir_path( __FILE__ ) . 'includes/functions.php';
         include_once plugin_dir_path( __FILE__ ) . 'includes/class-lddfw-deactivator.php';
         LDDFW_Deactivator::deactivate();
     }
@@ -476,15 +484,75 @@ if ( !function_exists( 'lddfw_activate' ) ) {
     function lddfw_fs_uninstall_cleanup()
     {
     }
+    
+    /**
+     * Admin notices function.
+     *
+     * @since 1.0.0
+     */
+    function lddfw_admin_notices()
+    {
+        if ( !class_exists( 'WooCommerce' ) ) {
+            echo  '<div class="notice notice-error is-dismissible">
+				<p>' . esc_html( __( 'Local delivery drivers for WooCommerce is a WooCommerce add-on, you must activate a WooCommerce on your site.', 'lddfw' ) ) . '</p>
+				</div>' ;
+        }
+    }
+    
+    /**
+     * Initializes the plugin.
+     * This function checks if WooCommerce is active before running the plugin.
+     * If WooCommerce is not active, it displays an admin notice.
+     */
+    function initialize_lddfw_run()
+    {
+        // Check if WooCommerce is active.
+        
+        if ( !class_exists( 'WooCommerce' ) ) {
+            // Adding action to admin_notices to display a notice if WooCommerce is not active.
+            add_action( 'admin_notices', 'lddfw_admin_notices' );
+            return;
+            // Stop the initialization as WooCommerce is not active.
+        }
+        
+        // WooCommerce is active, so initialize the plugin.
+        lddfw_run();
+    }
 
 }
 
+// Include the internationalization class to handle text domain loading.
+require_once plugin_dir_path( __FILE__ ) . 'includes/class-lddfw-i18n.php';
+/**
+ * Initializes internationalization (i18n) support for the plugin.
+ */
+if ( !function_exists( 'lddfw_initialize_i18n' ) ) {
+    function lddfw_initialize_i18n()
+    {
+        // Create an instance of the LDDFW_I18n class.
+        $plugin_i18n = new LDDFW_I18n();
+        // Hook the 'load_plugin_textdomain' method of the LDDFW_I18n class to the 'plugins_loaded' action.
+        // This ensures that the plugin's text domain is loaded as soon as all plugins are loaded by WordPress,
+        // making translations available.
+        add_action( 'plugins_loaded', array( $plugin_i18n, 'load_plugin_textdomain' ) );
+    }
+
+}
+// Call the function to initialize internationalization support.
+lddfw_initialize_i18n();
+// Include the main plugin class file.
+require plugin_dir_path( __FILE__ ) . 'includes/class-lddfw.php';
+// Register activation and deactivation hooks.
+// These hooks are called when the plugin is activated or deactivated, respectively.
 register_activation_hook( __FILE__, 'lddfw_activate' );
 register_deactivation_hook( __FILE__, 'lddfw_deactivate' );
 /**
- * The core plugin class that is used to define internationalization,
- * admin-specific hooks, and public-facing site hooks.
+ * Adds custom query vars to the list of recognized WordPress query variables.
+ *
+ * @param array $vars The array of existing query variables.
+ * @return array The modified array including the plugin's custom query variables.
  */
-require plugin_dir_path( __FILE__ ) . 'includes/class-lddfw.php';
 add_filter( 'query_vars', 'lddfw_register_query_vars' );
-lddfw_run();
+// Hook into 'plugins_loaded' with a priority of 20 to initialize the plugin after all plugins have loaded.
+// This is particularly useful for ensuring the plugin loads after WooCommerce, if WooCommerce is a dependency.
+add_action( 'plugins_loaded', 'initialize_lddfw_run', 20 );
