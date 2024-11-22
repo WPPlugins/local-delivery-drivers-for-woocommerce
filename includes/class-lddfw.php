@@ -34,8 +34,7 @@ if ( !class_exists( 'LDDFW' ) ) {
      * @subpackage LDDFW/includes
      * @author     powerfulwp <apowerfulwp@gmail.com>
      */
-    class LDDFW
-    {
+    class LDDFW {
         /**
          * The loader that's responsible for maintaining and registering all hooks that power
          * the plugin.
@@ -44,7 +43,8 @@ if ( !class_exists( 'LDDFW' ) ) {
          * @access protected
          * @var    LDDFW_Loader    $loader    Maintains and registers all hooks for the plugin.
          */
-        protected  $loader ;
+        protected $loader;
+
         /**
          * The unique identifier of this plugin.
          *
@@ -52,7 +52,8 @@ if ( !class_exists( 'LDDFW' ) ) {
          * @access protected
          * @var    string    $plugin_name    The string used to uniquely identify this plugin.
          */
-        protected  $plugin_name ;
+        protected $plugin_name;
+
         /**
          * The current version of the plugin.
          *
@@ -60,7 +61,8 @@ if ( !class_exists( 'LDDFW' ) ) {
          * @access protected
          * @var    string    $version    The current version of the plugin.
          */
-        protected  $version ;
+        protected $version;
+
         /**
          * Define the core functionality of the plugin.
          *
@@ -70,22 +72,20 @@ if ( !class_exists( 'LDDFW' ) ) {
          *
          * @since 1.0.0
          */
-        public function __construct()
-        {
-            
+        public function __construct() {
             if ( defined( 'LDDFW_VERSION' ) ) {
                 $this->version = LDDFW_VERSION;
             } else {
                 $this->version = '1.0.0';
             }
-            
             $this->plugin_name = 'lddfw';
             $this->load_dependencies();
             $this->set_locale();
             $this->define_admin_hooks();
             $this->define_public_hooks();
+            lddfw_update_db_check();
         }
-        
+
         /**
          * Load the required dependencies for this plugin.
          *
@@ -102,8 +102,7 @@ if ( !class_exists( 'LDDFW' ) ) {
          * @since  1.0.0
          * @access private
          */
-        private function load_dependencies()
-        {
+        private function load_dependencies() {
             /**
              * The function file.
              * core plugin.
@@ -161,7 +160,7 @@ if ( !class_exists( 'LDDFW' ) ) {
             include_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-lddfw-reports.php';
             $this->loader = new LDDFW_Loader();
         }
-        
+
         /**
          * Define the locale for this plugin for internationalization.
          *
@@ -171,12 +170,11 @@ if ( !class_exists( 'LDDFW' ) ) {
          * @since  1.0.0
          * @access private
          */
-        private function set_locale()
-        {
+        private function set_locale() {
             // $plugin_i18n = new LDDFW_I18n();
             // $this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain', 20 );
         }
-        
+
         /**
          * Register all of the hooks related to the admin area functionality
          * of the plugin.
@@ -184,11 +182,8 @@ if ( !class_exists( 'LDDFW' ) ) {
          * @since  1.0.0
          * @access private
          */
-        private function define_admin_hooks()
-        {
-            $plugin_admin = new LDDFW_Admin( $this->get_plugin_name(), $this->get_version() );
-            // Check if plugin data has been created
-            add_action( 'plugins_loaded', 'lddfw_update_db_check' );
+        private function define_admin_hooks() {
+            $plugin_admin = new LDDFW_Admin($this->get_plugin_name(), $this->get_version());
             /**
              * Scripts.
              */
@@ -208,7 +203,6 @@ if ( !class_exists( 'LDDFW' ) ) {
             /**
              * Order columns
              */
-            
             if ( lddfw_is_hpos_enabled() ) {
                 $this->loader->add_action(
                     'woocommerce_shop_order_list_table_custom_column',
@@ -238,7 +232,6 @@ if ( !class_exists( 'LDDFW' ) ) {
                     20
                 );
             }
-            
             /**
              * Order custom fields
              */
@@ -252,13 +245,11 @@ if ( !class_exists( 'LDDFW' ) ) {
             /**
              * Sortable columns
              */
-            
             if ( lddfw_is_hpos_enabled() ) {
                 $this->loader->add_filter( 'manage_woocommerce_page_wc-orders_sortable_columns', $plugin_admin, 'lddfw_orders_list_sortable_columns' );
             } else {
                 $this->loader->add_filter( 'manage_edit-shop_order_sortable_columns', $plugin_admin, 'lddfw_orders_list_sortable_columns' );
             }
-            
             /**
              * Ajax calls
              */
@@ -323,7 +314,7 @@ if ( !class_exists( 'LDDFW' ) ) {
             $this->loader->add_action( 'personal_options_update', $plugin_admin, 'lddfw_user_fields_save' );
             $this->loader->add_action( 'edit_user_profile_update', $plugin_admin, 'lddfw_user_fields_save' );
         }
-        
+
         /**
          * Register all of the hooks related to the public-facing functionality
          * of the plugin.
@@ -331,9 +322,8 @@ if ( !class_exists( 'LDDFW' ) ) {
          * @since  1.0.0
          * @access private
          */
-        private function define_public_hooks()
-        {
-            $plugin_public = new LDDFW_Public( $this->get_plugin_name(), $this->get_version() );
+        private function define_public_hooks() {
+            $plugin_public = new LDDFW_Public($this->get_plugin_name(), $this->get_version());
             // Drivers page.
             $this->loader->add_filter( 'page_template', $plugin_public, 'lddfw_page_template' );
             // Scripts.
@@ -348,17 +338,16 @@ if ( !class_exists( 'LDDFW' ) ) {
                 4
             );
         }
-        
+
         /**
          * Run the loader to execute all of the hooks with WordPress.
          *
          * @since 1.0.0
          */
-        public function run()
-        {
+        public function run() {
             $this->loader->run();
         }
-        
+
         /**
          * The name of the plugin used to uniquely identify it within the context of
          * WordPress and to define internationalization functionality.
@@ -366,32 +355,30 @@ if ( !class_exists( 'LDDFW' ) ) {
          * @since  1.0.0
          * @return string    The name of the plugin.
          */
-        public function get_plugin_name()
-        {
+        public function get_plugin_name() {
             return $this->plugin_name;
         }
-        
+
         /**
          * The reference to the class that orchestrates the hooks with the plugin.
          *
          * @since  1.0.0
          * @return LDDFW_Loader    Orchestrates the hooks of the plugin.
          */
-        public function get_loader()
-        {
+        public function get_loader() {
             return $this->loader;
         }
-        
+
         /**
          * Retrieve the version number of the plugin.
          *
          * @since  1.0.0
          * @return string    The version number of the plugin.
          */
-        public function get_version()
-        {
+        public function get_version() {
             return $this->version;
         }
-    
+
     }
+
 }

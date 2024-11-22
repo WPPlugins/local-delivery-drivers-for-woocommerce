@@ -18,20 +18,18 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-use  Automattic\WooCommerce\Utilities\OrderUtil ;
-class LDDFW_Screens
-{
+use Automattic\WooCommerce\Utilities\OrderUtil;
+class LDDFW_Screens {
     /**
      * Footer.
      *
      * @since 1.0.0
      * @return html
      */
-    public function lddfw_footer()
-    {
+    public function lddfw_footer() {
         return "<div id='footer'></div>";
     }
-    
+
     /**
      * Header.
      *
@@ -40,16 +38,13 @@ class LDDFW_Screens
      * @param string $back_url the url for back.
      * @return html
      */
-    public function lddfw_header( $title = null, $back_url = null )
-    {
-        global  $lddfw_user, $lddfw_driver_availability ;
-        
+    public function lddfw_header( $title = null, $back_url = null ) {
+        global $lddfw_user, $lddfw_driver_availability;
         if ( '1' === $lddfw_driver_availability ) {
             $availability_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class="lddfw_availability text-success svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
         } else {
             $availability_icon = '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle" class="lddfw_availability text-danger svg-inline--fa fa-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>';
         }
-        
         $html = '
             <div id="lddfw_header">
             <div class="container">
@@ -111,17 +106,16 @@ class LDDFW_Screens
 		</div>';
         return $html;
     }
-    
+
     /**
      * Homepage.
      *
      * @since 1.0.0
      * @return html
      */
-    public function lddfw_home()
-    {
+    public function lddfw_home() {
         // show delivery driver homepage.
-        global  $lddfw_screen, $lddfw_reset_key, $lddfw_reset_login ;
+        global $lddfw_screen, $lddfw_reset_key, $lddfw_reset_login;
         $style_home = '';
         if ( 'resetpassword' === $lddfw_screen ) {
             $style_home = 'style="display:none"';
@@ -150,7 +144,7 @@ class LDDFW_Screens
         $html .= $password->lddfw_new_password_created_screen();
         return $html;
     }
-    
+
     /**
      * Delivery page.
      *
@@ -158,9 +152,8 @@ class LDDFW_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_out_for_delivery_screen( $driver_id )
-    {
-        global  $lddfw_out_for_delivery_status_name, $lddfw_out_for_delivery_counter ;
+    public function lddfw_out_for_delivery_screen( $driver_id ) {
+        global $lddfw_out_for_delivery_status_name, $lddfw_out_for_delivery_counter;
         $orders = new LDDFW_Orders();
         $title = $lddfw_out_for_delivery_status_name;
         $back_url = lddfw_drivers_page_url( 'lddfw_screen=dashboard' );
@@ -168,7 +161,6 @@ class LDDFW_Screens
         $html .= '<div id="lddfw_content" class="container lddfw_page_content">
             <div class="row">';
         $html .= '<div class="col-12">';
-        
         if ( lddfw_is_free() ) {
             $button = esc_attr( __( 'Plan your route', 'lddfw' ) );
             $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'Plan your Route by Distance or Manually.', 'lddfw' ) ) . '
@@ -176,7 +168,6 @@ class LDDFW_Screens
 					<hr>' . lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'Navigate with Waze, Apple Maps, or Google Maps.', 'lddfw' ) );
             $html .= '<div style="margin-bottom:15px;">' . lddfw_premium_feature_notice( $button, $content, '' ) . '</div>';
         }
-        
         $html .= '<div id="lddfw_plain_route_container">';
         $html .= $orders->lddfw_out_for_delivery( $driver_id );
         $html .= '</div>
@@ -186,7 +177,7 @@ class LDDFW_Screens
         $html .= $this->lddfw_footer();
         return $html;
     }
-    
+
     /**
      * Dashboard screen.
      *
@@ -194,8 +185,7 @@ class LDDFW_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_dashboard_screen( $driver_id )
-    {
+    public function lddfw_dashboard_screen( $driver_id ) {
         global 
             $lddfw_driver_assigned_status_name,
             $lddfw_out_for_delivery_status_name,
@@ -215,7 +205,6 @@ class LDDFW_Screens
 				<div class="lddfw_box availability">
 				<div class="row">
 				<div class="col-9 availability-text">' . esc_html( __( 'I am', 'lddfw' ) );
-        
         if ( '1' === $lddfw_driver_availability ) {
             $html .= '
 						<span id="lddfw_availability_status" available="' . esc_attr( __( 'Available', 'lddfw' ) ) . '" unavailable="' . esc_attr( __( 'Unavailable', 'lddfw' ) ) . '">' . esc_html( __( 'Available', 'lddfw' ) ) . '</span>
@@ -234,7 +223,6 @@ class LDDFW_Screens
 							<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="toggle-off" class="svg-inline--fa fa-toggle-off fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M384 64H192C85.961 64 0 149.961 0 256s85.961 192 192 192h192c106.039 0 192-85.961 192-192S490.039 64 384 64zM64 256c0-70.741 57.249-128 128-128 70.741 0 128 57.249 128 128 0 70.741-57.249 128-128 128-70.741 0-128-57.249-128-128zm320 128h-48.905c65.217-72.858 65.236-183.12 0-256H384c70.741 0 128 57.249 128 128 0 70.74-57.249 128-128 128z"></path></svg></a>
 						</div>';
         }
-        
         $html .= '
 			</div>
 			</div>
@@ -243,24 +231,20 @@ class LDDFW_Screens
         $report = new LDDFW_Reports();
         $report_array = $report->lddfw_drivers_commission_query( date_i18n( 'Y-m-d' ), date_i18n( 'Y-m-d' ), $driver_id );
         $commission = 0;
-        if ( !empty($report_array) ) {
+        if ( !empty( $report_array ) ) {
         }
         $lddfw_driver_commission_permission = get_option( 'lddfw_driver_commission_permission', false );
         $lddfw_driver_commission_permission = ( false === $lddfw_driver_commission_permission || '1' === $lddfw_driver_commission_permission ? true : false );
-        
         if ( true === $lddfw_driver_commission_permission ) {
             $html .= '<div class = "col-12 "><div class="lddfw_box min">' . esc_html( __( 'Today Earnings', 'lddfw' ) ) . ': ';
-            
             if ( lddfw_is_free() ) {
                 $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'View how much money did you make today.', 'lddfw' ) );
                 $html .= lddfw_premium_feature_notice( '', $content, 'lddfw_inline' );
             } else {
                 $html .= '<b>' . lddfw_premium_feature( wc_price( $commission ) ) . '</b>';
             }
-            
             $html .= '</div></div>';
         }
-        
         $html .= '	<div class="col-6">
 				<div class="lddfw_box min text-center">
 				<a class="lddfw_loader" href="' . lddfw_drivers_page_url( 'lddfw_screen=assign_to_driver' ) . '">
@@ -294,7 +278,7 @@ class LDDFW_Screens
         $html .= $this->lddfw_footer();
         return $html;
     }
-    
+
     /**
      * Failed delivery screen.
      *
@@ -302,9 +286,8 @@ class LDDFW_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_failed_delivery_screen( $driver_id )
-    {
-        global  $lddfw_failed_attempt_status_name ;
+    public function lddfw_failed_delivery_screen( $driver_id ) {
+        global $lddfw_failed_attempt_status_name;
         $title = $lddfw_failed_attempt_status_name;
         $back_url = lddfw_drivers_page_url( 'lddfw_screen=dashboard' );
         $html = $this->lddfw_header( $title, $back_url );
@@ -319,7 +302,7 @@ class LDDFW_Screens
         $html .= $this->lddfw_footer();
         return $html;
     }
-    
+
     /**
      * Driver assigned screen.
      *
@@ -327,30 +310,26 @@ class LDDFW_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_assign_to_driver_screen( $driver_id )
-    {
-        global  $lddfw_driver_assigned_status_name, $lddfw_assign_to_driver_counter ;
+    public function lddfw_assign_to_driver_screen( $driver_id ) {
+        global $lddfw_driver_assigned_status_name, $lddfw_assign_to_driver_counter;
         $title = $lddfw_driver_assigned_status_name;
         $back_url = lddfw_drivers_page_url( 'lddfw_screen=dashboard' );
         $html = $this->lddfw_header( $title, $back_url );
         $orders = new LDDFW_Orders();
         $html .= '<div id="lddfw_content" class="container lddfw_page_content">
 		<div class="row">';
-        
         if ( 0 < $lddfw_assign_to_driver_counter ) {
             $html .= '
 			<div class="col-12">
 				<h1>' . esc_html( __( 'Mark orders as out for delivery', 'lddfw' ) ) . '</h1>
 				<div class="lddfw_subtitle" >' . esc_html( __( 'Choose orders and click on the Out For Delivery button', 'lddfw' ) );
-            
             if ( lddfw_is_free() ) {
                 $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'View orders details on this screen.', 'lddfw' ) );
                 $html .= ' ' . lddfw_premium_feature_notice( '', $content, 'lddfw_inline' );
             }
-            
-            $html .= '</div></div>';
+            $html .= '</div>';
+            $html .= '</div>';
         }
-        
         $html .= '<div class="col-12">
 					<div id="lddfw_alert" style="margin-top: 17px; display: none;"></div>
 			 	  </div>';
@@ -376,7 +355,7 @@ class LDDFW_Screens
         $html .= $this->lddfw_footer();
         return $html;
     }
-    
+
     /**
      * Delivered screen.
      *
@@ -384,8 +363,7 @@ class LDDFW_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_delivered_screen( $driver_id )
-    {
+    public function lddfw_delivered_screen( $driver_id ) {
         $driver_prices_permission = get_option( 'lddfw_driver_prices_permission', false );
         $lddfw_driver_commission_permission = get_option( 'lddfw_driver_commission_permission', false );
         $driver_prices_permission = ( false === $driver_prices_permission || '1' === $driver_prices_permission ? true : false );
@@ -397,7 +375,7 @@ class LDDFW_Screens
         // Last week dates.
         $previous_start_week = date( 'Y-m-d', strtotime( $current_start_week . ' -7 day' ) );
         $previous_end_week = date( 'Y-m-d', strtotime( $current_end_week . ' -7 day' ) );
-        global  $lddfw_dates ;
+        global $lddfw_dates;
         $title = __( 'Delivered', 'lddfw' );
         $back_url = lddfw_drivers_page_url( 'lddfw_screen=dashboard' );
         $html = $this->lddfw_header( $title, $back_url );
@@ -414,16 +392,13 @@ class LDDFW_Screens
 		</select>
 		<div class="lddfw_date_range">
 		';
-        
         if ( '' === $lddfw_dates ) {
             $html .= date_i18n( lddfw_date_format( 'date' ) );
             $from_date = date_i18n( 'Y-m-d' );
             $to_date = date_i18n( 'Y-m-d' );
         } else {
             $lddfw_dates_array = explode( ',', $lddfw_dates );
-            
             if ( 1 < count( $lddfw_dates_array ) ) {
-                
                 if ( $lddfw_dates_array[0] === $lddfw_dates_array[1] ) {
                     $html .= date_i18n( lddfw_date_format( 'date' ), strtotime( $lddfw_dates_array[0] ) );
                     $from_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
@@ -433,15 +408,12 @@ class LDDFW_Screens
                     $from_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
                     $to_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[1] ) );
                 }
-            
             } else {
                 $html .= date_i18n( lddfw_date_format( 'date' ), strtotime( $lddfw_dates_array[0] ) );
                 $from_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
                 $to_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
             }
-        
         }
-        
         $html .= '</div>';
         // Driver report.
         $report = new LDDFW_Reports();
@@ -449,8 +421,7 @@ class LDDFW_Screens
         $orders_price = 0;
         $shipping_price = 0;
         $commission = 0;
-        
-        if ( !empty($report_array) ) {
+        if ( !empty( $report_array ) ) {
             $orders_counter = $report_array[0]->orders;
             $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'View how much money did you make, orders total, and shipping total.', 'lddfw' ) );
             $html .= '
@@ -460,47 +431,36 @@ class LDDFW_Screens
 							<b class="lddfw_text">' . $orders_counter . '</b>
 							<div class="lddfw_break"></div>' . esc_html( __( 'Orders', 'lddfw' ) ) . '</div>
 					 </div>';
-            
             if ( true === $driver_prices_permission ) {
                 $html .= '<div class = "col-6 col-md-3"><div class="lddfw_box min text-center">';
-                
                 if ( lddfw_is_free() ) {
                     $html .= lddfw_premium_feature_notice( '', $content, 'lddfw_inline' );
                 } else {
                     $html .= '<b class="lddfw_text">' . lddfw_premium_feature( lddfw_price( $driver_prices_permission, wc_price( $orders_price ) ) ) . '</b>';
                 }
-                
                 $html .= '<div class="lddfw_break"></div> ' . esc_html( __( 'Orders Total', 'lddfw' ) ) . '</div>
 						</div>
 						<div class = "col-6 col-md-3"><div class="lddfw_box min text-center">';
-                
                 if ( lddfw_is_free() ) {
                     $html .= lddfw_premium_feature_notice( '', $content, 'lddfw_inline' );
                 } else {
                     $html .= '<b class="lddfw_text">' . lddfw_premium_feature( lddfw_price( $driver_prices_permission, wc_price( $shipping_price ) ) ) . '</b>';
                 }
-                
                 $html .= '<div class="lddfw_break"></div> ' . esc_html( __( 'Shipping Total', 'lddfw' ) ) . '</div>
 						</div>';
             }
-            
-            
             if ( true === $lddfw_driver_commission_permission ) {
                 $html .= '<div class = "col-6 col-md-3"><div class="lddfw_box min text-center">';
-                
                 if ( lddfw_is_free() ) {
                     $html .= lddfw_premium_feature_notice( '', $content, 'lddfw_inline' );
                 } else {
                     $html .= '<b class="lddfw_text">' . lddfw_premium_feature( wc_price( $commission ) ) . '</b>';
                 }
-                
                 $html .= '<div class="lddfw_break"></div> ' . esc_html( __( 'Commission', 'lddfw' ) ) . '</div>
 						</div>';
             }
-            
             $html .= '</div>';
         }
-        
         $orders = new LDDFW_Orders();
         $html .= $orders->lddfw_delivered( $driver_id );
         $html .= ' </div>
@@ -509,7 +469,7 @@ class LDDFW_Screens
         $html .= $this->lddfw_footer();
         return $html;
     }
-    
+
     /**
      * Order screen.
      *
@@ -517,55 +477,65 @@ class LDDFW_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_order_screen( $driver_id )
-    {
-        global  $lddfw_order_id ;
+    public function lddfw_order_screen( $driver_id ) {
+        global $lddfw_order_id;
         $order_class = new LDDFW_Order();
         $orders_class = new LDDFW_Orders();
         $back_url = lddfw_drivers_page_url( 'lddfw_screen=dashboard' );
         $order_driverid = '';
-        // Check if valid order number.
-        
-        if ( 'shop_order' === OrderUtil::get_order_type( $lddfw_order_id ) ) {
-            $order = wc_get_order( $lddfw_order_id );
-            $order_driverid = $order->get_meta( 'lddfw_driverid' );
-            $order_status = $order->get_status();
-            // Set back url.
-            switch ( 'wc-' . $order_status ) {
-                case get_option( 'lddfw_delivered_status' ):
-                    $back_url = lddfw_drivers_page_url( 'lddfw_screen=delivered' );
-                    break;
-                case get_option( 'lddfw_failed_attempt_status' ):
-                    $back_url = lddfw_drivers_page_url( 'lddfw_screen=failed_delivery' );
-                    break;
-                case get_option( 'lddfw_out_for_delivery_status' ):
-                    $back_url = lddfw_drivers_page_url( 'lddfw_screen=out_for_delivery' );
-                    break;
-                case get_option( 'lddfw_driver_assigned_status' ):
-                    $back_url = lddfw_drivers_page_url( 'lddfw_screen=assign_to_driver' );
-                    break;
-            }
+        $title = __( 'Order', 'lddfw' );
+        $driver_claim_permission = false;
+        $order = false;
+        // Check if the order type is 'shop_order'.
+        if ( 'shop_order' !== OrderUtil::get_order_type( $lddfw_order_id ) ) {
+            $html = $this->lddfw_header( $title, $back_url );
+            $html .= '<div style="margin-top:100px" class="alert alert-danger">' . esc_html( __( 'Invalid order type.', 'lddfw' ) ) . '</div>';
+            $html .= $this->lddfw_footer();
+            return $html;
         }
-        
-        // Set back url from parameter.
+        // Get the order.
+        $order = wc_get_order( $lddfw_order_id );
+        if ( !$order ) {
+            $html = $this->lddfw_header( $title, $back_url );
+            $html .= '<div style="margin-top:100px" class="alert alert-danger">' . esc_html( __( 'Order not found.', 'lddfw' ) ) . '</div>';
+            $html .= $this->lddfw_footer();
+            return $html;
+        }
+        // Get order metadata.
+        $order_driverid = $order->get_meta( 'lddfw_driverid' );
+        $order_status = $order->get_status();
+        // Set the back URL based on order status.
+        switch ( 'wc-' . $order_status ) {
+            case get_option( 'lddfw_delivered_status' ):
+                $back_url = lddfw_drivers_page_url( 'lddfw_screen=delivered' );
+                break;
+            case get_option( 'lddfw_failed_attempt_status' ):
+                $back_url = lddfw_drivers_page_url( 'lddfw_screen=failed_delivery' );
+                break;
+            case get_option( 'lddfw_out_for_delivery_status' ):
+                $back_url = lddfw_drivers_page_url( 'lddfw_screen=out_for_delivery' );
+                break;
+            case get_option( 'lddfw_driver_assigned_status' ):
+                $back_url = lddfw_drivers_page_url( 'lddfw_screen=assign_to_driver' );
+                break;
+        }
+        $title = __( 'Order #', 'lddfw' ) . ' ' . $order->get_order_number();
+        // Append additional parameters to the back URL if present.
         $back_url = ( isset( $_GET['lddfw_dates'] ) ? $back_url . '&lddfw_dates=' . sanitize_text_field( wp_unslash( $_GET['lddfw_dates'] ) ) : $back_url );
         $back_url = ( isset( $_GET['lddfw_page'] ) ? $back_url . '&lddfw_page=' . sanitize_text_field( wp_unslash( $_GET['lddfw_page'] ) ) : $back_url );
-        $title = __( 'Order #', 'lddfw' ) . ' ' . $order->get_order_number();
+        // Generate HTML header.
         $html = $this->lddfw_header( $title, $back_url );
-        // Check claim permission.
-        $driver_claim_permission = false;
-        // Show the order page.
-        
-        if ( intval( $order_driverid ) === intval( $driver_id ) || $driver_claim_permission ) {
+        // Show the order page if the driver has permission.
+        if ( $order_driverid !== '' && intval( $order_driverid ) === intval( $driver_id ) || $driver_claim_permission ) {
             $html .= $order_class->lddfw_order_page( $order, $driver_id );
         } else {
             $html .= '<div style="margin-top:100px" class="alert alert-danger">' . esc_html( __( 'Access Denied, You do not have permissions to access this order', 'lddfw' ) ) . '</div>';
         }
-        
+        // Generate HTML footer and return the complete HTML.
         $html .= $this->lddfw_footer();
         return $html;
     }
-    
+
     /**
      * Edit driver screen.
      *
@@ -573,8 +543,7 @@ class LDDFW_Screens
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_driver_settings_screen( $driver_id )
-    {
+    public function lddfw_driver_settings_screen( $driver_id ) {
         $back_url = lddfw_drivers_page_url( 'lddfw_screen=dashboard' );
         $title = esc_html( __( 'Settings', 'lddfw' ) );
         $html = $this->lddfw_header( $title, $back_url );

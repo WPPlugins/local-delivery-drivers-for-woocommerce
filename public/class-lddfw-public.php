@@ -19,8 +19,7 @@
  * @subpackage LDDFW/public
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-class LDDFW_Public
-{
+class LDDFW_Public {
     /**
      * The ID of this plugin.
      *
@@ -28,7 +27,8 @@ class LDDFW_Public
      * @access private
      * @var    string    $plugin_name    The ID of this plugin.
      */
-    private  $plugin_name ;
+    private $plugin_name;
+
     /**
      * The version of this plugin.
      *
@@ -36,7 +36,8 @@ class LDDFW_Public
      * @access private
      * @var    string    $version    The current version of this plugin.
      */
-    private  $version ;
+    private $version;
+
     /**
      * Initialize the class and set its properties.
      *
@@ -44,19 +45,17 @@ class LDDFW_Public
      * @param string $plugin_name The name of the plugin.
      * @param string $version     The version of this plugin.
      */
-    public function __construct( $plugin_name, $version )
-    {
+    public function __construct( $plugin_name, $version ) {
         $this->plugin_name = $plugin_name;
         $this->version = $version;
     }
-    
+
     /**
      * Register the stylesheets for the public-facing side of the site.
      *
      * @since 1.0.0
      */
-    public function enqueue_styles()
-    {
+    public function enqueue_styles() {
         /**
          * This function is provided for demonstration purposes only.
          *
@@ -69,14 +68,13 @@ class LDDFW_Public
          * class.
          */
     }
-    
+
     /**
      * Register the JavaScript for the public-facing side of the site.
      *
      * @since 1.0.0
      */
-    public function enqueue_scripts()
-    {
+    public function enqueue_scripts() {
         /**
          * This function is provided for demonstration purposes only.
          *
@@ -89,7 +87,7 @@ class LDDFW_Public
          * class.
          */
     }
-    
+
     /**
      * Show content in customer order
      *
@@ -100,38 +98,31 @@ class LDDFW_Public
         $sent_to_admin = '',
         $plain_text = '',
         $email = ''
-    )
-    {
+    ) {
         // Only on "My Account" > "Order View".
-        
         if ( is_wc_endpoint_url( 'view-order' ) ) {
             // Order Status.
             $order_status = $order->get_status();
             // Driver id.
             $lddfw_driver_id = $order->get_meta( 'lddfw_driverid' );
-            
             if ( '' !== $lddfw_driver_id ) {
                 /* driver note */
                 $lddfw_driver_note = $order->get_meta( 'lddfw_driver_note' );
                 if ( '' !== $lddfw_driver_note ) {
-                    echo  '<p><b>' . esc_html( __( 'Driver note', 'lddfw' ) ) . ':</b><br> ' . $lddfw_driver_note . '</p>' ;
+                    echo '<p><b>' . esc_html( __( 'Driver note', 'lddfw' ) ) . ':</b><br> ' . $lddfw_driver_note . '</p>';
                 }
             }
-        
         }
-    
     }
-    
+
     /**
      * Set the driver page.
      *
      * @since 1.0.0
      */
-    public function lddfw_page_template( $page_template )
-    {
-        global  $post ;
-        
-        if ( !empty($post) ) {
+    public function lddfw_page_template( $page_template ) {
+        global $post;
+        if ( !empty( $post ) ) {
             if ( $post->ID === intval( get_option( 'lddfw_delivery_drivers_page', '' ) ) ) {
                 $page_template = WP_PLUGIN_DIR . '/' . LDDFW_FOLDER . '/index.php';
             }
@@ -139,7 +130,6 @@ class LDDFW_Public
                 $page_template = WP_PLUGIN_DIR . '/' . LDDFW_FOLDER . '/tracking.php';
             }
         }
-        
         return $page_template;
     }
 

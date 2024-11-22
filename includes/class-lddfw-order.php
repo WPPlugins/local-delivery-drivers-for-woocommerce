@@ -18,8 +18,7 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-class LDDFW_Order
-{
+class LDDFW_Order {
     /**
      * Order page.
      *
@@ -28,9 +27,8 @@ class LDDFW_Order
      * @param int    $driver_id driver user id.
      * @return html
      */
-    public function lddfw_order_page( $order, $driver_id )
-    {
-        global  $lddfw_order_id ;
+    public function lddfw_order_page( $order, $driver_id ) {
+        global $lddfw_order_id;
         // Driver permissions.
         $driver_prices_permission = get_option( 'lddfw_driver_prices_permission', false );
         $driver_prices_permission = ( false === $driver_prices_permission || '1' === $driver_prices_permission ? true : false );
@@ -54,6 +52,14 @@ class LDDFW_Order
         $billing_last_name = $order->get_billing_last_name();
         $billing_phone = $order->get_billing_phone();
         $billing_country = $order->get_billing_country();
+        $shipping_country = $order->get_shipping_country();
+        if ( version_compare( get_option( 'woocommerce_version' ), '5.6.0' ) < 0 ) {
+            $shipping_phone = '';
+            $shipping_whatsapp_phone = '';
+        } else {
+            $shipping_phone = $order->get_shipping_phone();
+            $shipping_whatsapp_phone = preg_replace( '/[^0-9]/', '', lddfw_get_international_phone_number( $shipping_country, $shipping_phone ) );
+        }
         // Whatsapp phone.
         $whatsapp_phone = preg_replace( '/[^0-9]/', '', lddfw_get_international_phone_number( $billing_country, $billing_phone ) );
         // Get and fromat billing address.
@@ -153,14 +159,12 @@ class LDDFW_Order
         $formatted_total = lddfw_price( $driver_prices_permission, wc_price( $total, array(
             'currency' => $order->get_currency(),
         ) ) );
-        
         if ( '' !== $refund && '0' !== strval( $refund ) ) {
             $formatted_total = '<strike>' . $formatted_total . '</strike>';
             $formatted_total .= ' ' . lddfw_price( $driver_prices_permission, wc_price( $total - $refund, array(
                 'currency' => $order->get_currency(),
             ) ) );
         }
-        
         if ( true === $driver_prices_permission ) {
             $html .= '<div class="col-12">
 						<p id="lddfw_order_total">' . esc_html( __( 'Total', 'lddfw' ) ) . ': ' . $formatted_total . '</p>
@@ -180,9 +184,25 @@ class LDDFW_Order
         $html .= '<div id="lddfw_shipping_address" class="lddfw_box">
 					<h3 class="lddfw_title">
 					<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="map-marker-alt" class="svg-inline--fa fa-map-marker-alt fa-w-12" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"></path></svg> ' . esc_html( __( 'Shipping Address', 'lddfw' ) ) . '</h3>' . $shipping_address;
+        if ( '' !== $shipping_phone ) {
+            $html .= '<br><span class="lddfw_label">' . esc_html( __( 'Phone', 'lddfw' ) ) . ': ' . $shipping_phone . '</span>';
+        }
         // Print coordinates.
         if ( '' !== $coordinates ) {
             $html .= '<br><span>' . __( 'Coordinates:', 'lddfw' ) . ' ' . esc_html( $coordinates ) . '</span>';
+        }
+        if ( '' !== $shipping_phone ) {
+            $shipping_phone_class = ( true === $driver_whatsapp_permission ? 'col-6 mt-2' : 'col-12' );
+            $html .= '<div class="row" ><div class="' . esc_attr( $shipping_phone_class ) . '">
+							<a class="btn shipping_phone btn-secondary btn-block" href="tel:' . esc_attr( $shipping_phone ) . '"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="phone" class="svg-inline--fa fa-phone fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z"></path></svg> ' . esc_html( __( 'Call', 'lddfw' ) ) . '</a>
+						</div>';
+            if ( true === $driver_whatsapp_permission ) {
+                $html .= '<div class="' . esc_attr( $shipping_phone_class ) . '">
+											<a class="btn whatsapp_phone btn-secondary btn-block" href="https://wa.me/' . esc_attr( $shipping_whatsapp_phone ) . '" target="_blank" ><svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="whatsapp" class="svg-inline--fa fa-whatsapp fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path></svg> ' . esc_html( __( 'WhatsApp', 'lddfw' ) ) . '</a>
+										</div>
+									';
+            }
+            $html .= '</div>';
         }
         // Map button.
         if ( '' === $lddfw_google_api_key ) {
@@ -195,7 +215,6 @@ class LDDFW_Order
         }
         $html .= '</div>';
         // Customer.
-        
         if ( '' !== $billing_first_name && true === $driver_customer_permission ) {
             $html .= '<div class=" lddfw_box">
 						<div class="row" id="lddfw_customer">
@@ -208,7 +227,6 @@ class LDDFW_Order
 								<span class="lddfw_label">' . esc_html( __( 'Phone', 'lddfw' ) ) . ': ' . $billing_phone . '</span>
 							</div>';
             }
-            
             if ( '' !== $billing_phone ) {
                 $billing_phone_class = ( true === $driver_whatsapp_permission ? 'col-6 mt-2' : 'col-12' );
                 $html .= '<div class="' . esc_attr( $billing_phone_class ) . '">
@@ -221,25 +239,21 @@ class LDDFW_Order
 						  ';
                 }
             }
-            
             $html .= '</div>
 					</div>';
         }
-        
         // Note.
         if ( '' !== $customer_note ) {
             $html .= '<div class="alert alert-info"><span>
 			<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="sticky-note" class="svg-inline--fa fa-sticky-note fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M312 320h136V56c0-13.3-10.7-24-24-24H24C10.7 32 0 42.7 0 56v400c0 13.3 10.7 24 24 24h264V344c0-13.2 10.8-24 24-24zm129 55l-98 98c-4.5 4.5-10.6 7-17 7h-6V352h128v6.1c0 6.3-2.5 12.4-7 16.9z"></path></svg>' . esc_html( __( 'Note', 'lddfw' ) ) . '</span><p>' . $customer_note . '</p></div>';
         }
         // Billing address.
-        
         if ( '' !== $billing_first_name && true === $driver_billing_permission ) {
             $html .= '<div class="lddfw_box">
 						<h3 class="lddfw_title"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="address-card" class="svg-inline--fa fa-address-card fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M528 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-352 96c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zm112 236.8c0 10.6-10 19.2-22.4 19.2H86.4C74 384 64 375.4 64 364.8v-19.2c0-31.8 30.1-57.6 67.2-57.6h5c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h5c37.1 0 67.2 25.8 67.2 57.6v19.2zM512 312c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16zm0-64c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16z"></path></svg> ' . esc_html( __( 'Billing Address', 'lddfw' ) ) . '</h3>
 						' . $billing_address;
             $html .= '</div>';
         }
-        
         // Items.
         $product_html = $this->lddfw_order_items( $order );
         $html .= $product_html;
@@ -251,7 +265,7 @@ class LDDFW_Order
 			<div class="row">';
         $lddfw_driverid = $order->get_meta( 'lddfw_driverid' );
         $user = get_userdata( $lddfw_driverid );
-        $lddfw_driver_name = ( !empty($user) ? $user->display_name : '' );
+        $lddfw_driver_name = ( !empty( $user ) ? $user->display_name : '' );
         $lddfw_driver_note = $order->get_meta( 'lddfw_driver_note' );
         // Driver name.
         if ( '' !== $lddfw_driver_name ) {
@@ -276,7 +290,6 @@ class LDDFW_Order
         $html .= $this->lddfw_order_delivery_screen( $driver_id );
         $html .= $this->lddfw_order_thankyou_screen();
         // Action buttons.
-        
         if ( get_option( 'lddfw_failed_attempt_status', '' ) === 'wc-' . $order_status || get_option( 'lddfw_out_for_delivery_status', '' ) === 'wc-' . $order_status ) {
             $html .= '<div class="lddfw_footer_buttons">
 					<div class="container">
@@ -291,18 +304,16 @@ class LDDFW_Order
 				</div>
 			';
         }
-        
         return $html;
     }
-    
+
     /**
      * Thank you page.
      *
      * @since 1.0.0
      * @return html
      */
-    private function lddfw_order_thankyou_screen()
-    {
+    private function lddfw_order_thankyou_screen() {
         $html = '<div id="lddfw_thankyou" class="lddfw_lightbox" style="display:none">
 		<div class="lddfw_lightbox_wrap">
 		<div class="container">
@@ -320,51 +331,45 @@ class LDDFW_Order
 		</div>';
         return $html;
     }
-    
+
     /**
      * Delivery Photo.
      *
      * @since 1.3.0
      * @return html
      */
-    private function lddfw_order_picture_screen()
-    {
+    private function lddfw_order_picture_screen() {
         $html = '<div style="display:none;position:relative" id="lddfw_delivery_photo" class="lddfw_photo_wrap screen_wrap">';
-        
         if ( lddfw_is_free() ) {
             $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'Get proof of delivery.', 'lddfw' ) ) . '
 					<hr>' . lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'Add a photo to order.', 'lddfw' ) ) . '
 					<hr>' . lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'Customer and admin can view the photo at any time.', 'lddfw' ) );
             $html .= lddfw_premium_feature_notice_content( $content );
         }
-        
         $html .= '</div>';
         return $html;
     }
-    
+
     /**
      * Delivery Signature.
      *
      * @since 1.3.0
      * @return html
      */
-    private function lddfw_order_signature_screen()
-    {
+    private function lddfw_order_signature_screen() {
         $html = '
 				<div style="display:none" id="lddfw_delivery_signature" class="lddfw_signature_wrap screen_wrap">';
-        
         if ( lddfw_is_free() ) {
             $content = lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'Get proof of delivery.', 'lddfw' ) ) . '
 							<hr>' . lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'Add a signature to order.', 'lddfw' ) ) . '
 							<hr>' . lddfw_premium_feature( '' ) . ' ' . esc_html( __( 'Customer and admin can view the signature at any time.', 'lddfw' ) );
             $html .= lddfw_premium_feature_notice_content( $content );
         }
-        
         $html .= '</div>
 			   ';
         return $html;
     }
-    
+
     /**
      * Delivered page.
      *
@@ -372,8 +377,7 @@ class LDDFW_Order
      * @param int $driver_id user id.
      * @return html
      */
-    private function lddfw_order_delivered_screen( $driver_id )
-    {
+    private function lddfw_order_delivered_screen( $driver_id ) {
         $lddfw_delivery_dropoff_1 = '';
         $lddfw_delivery_dropoff_2 = '';
         $lddfw_delivery_dropoff_3 = '';
@@ -420,7 +424,7 @@ class LDDFW_Order
 		 ';
         return $html;
     }
-    
+
     /**
      * Confirmation page.
      *
@@ -428,8 +432,7 @@ class LDDFW_Order
      * @param int $id div id.
      * @return html
      */
-    public function lddfw_confirmation_screen( $id )
-    {
+    public function lddfw_confirmation_screen( $id ) {
         $html = '<div id="' . $id . '" style="display:none" class="lddfw_confirmation lddfw_lightbox">
 			<div class="lddfw_lightbox_wrap">
 				<a href="#" class="lddfw_lightbox_close">×</a>
@@ -444,7 +447,7 @@ class LDDFW_Order
 		</div>';
         return $html;
     }
-    
+
     /**
      * Alert page.
      *
@@ -452,8 +455,7 @@ class LDDFW_Order
      * @param int $id div id.
      * @return html
      */
-    public function alert_screen( $id, $note, $icon )
-    {
+    public function alert_screen( $id, $note, $icon ) {
         $html = '<div id="' . $id . '" style="display:none" class="lddfw_alert_screen lddfw_lightbox">
 			<div class="lddfw_lightbox_wrap">
 				<a href="#" class="lddfw_lightbox_close">×</a>
@@ -470,15 +472,14 @@ class LDDFW_Order
 		</div>';
         return $html;
     }
-    
+
     /**
      * Proof of Delivery bar
      *
      * @since 1.3.0
      * @return html
      */
-    public function lddfw_order_delivery_proof_bar()
-    {
+    public function lddfw_order_delivery_proof_bar() {
         $html = '<div class="delivery_proof_bar">
 			<div class="row">
 				<div class="col-4">
@@ -506,7 +507,7 @@ class LDDFW_Order
 		</div>';
         return $html;
     }
-    
+
     /**
      * Delivery page.
      *
@@ -514,9 +515,8 @@ class LDDFW_Order
      * @param int $driver_id user id.
      * @return html
      */
-    private function lddfw_order_delivery_screen( $driver_id )
-    {
-        global  $lddfw_order_id ;
+    private function lddfw_order_delivery_screen( $driver_id ) {
+        global $lddfw_order_id;
         $html = '<div id="lddfw_delivery_screen" class="lddfw_lightbox" style="display:none">
 		<div class="lddfw_lightbox_wrap">
 		<a href="#" class="lddfw_lightbox_close">×</a>
@@ -542,7 +542,7 @@ class LDDFW_Order
         $html .= $this->lddfw_confirmation_screen( 'lddfw_delivered_confirmation' );
         return $html;
     }
-    
+
     /**
      * Failed delivery page.
      *
@@ -550,8 +550,7 @@ class LDDFW_Order
      * @param int $driver_id user id.
      * @return html
      */
-    private function lddfw_order_failed_delivery_screen( $driver_id )
-    {
+    private function lddfw_order_failed_delivery_screen( $driver_id ) {
         $lddfw_failed_delivery_reason_1 = '';
         $lddfw_failed_delivery_reason_2 = '';
         $lddfw_failed_delivery_reason_3 = '';
@@ -610,7 +609,7 @@ class LDDFW_Order
 			</form>';
         return $html;
     }
-    
+
     /**
      * Order items.
      *
@@ -618,8 +617,7 @@ class LDDFW_Order
      * @param object $order order data.
      * @return html
      */
-    private function lddfw_order_items( $order )
-    {
+    private function lddfw_order_items( $order ) {
         $driver_prices_permission = get_option( 'lddfw_driver_prices_permission', false );
         $driver_prices_permission = ( false === $driver_prices_permission || '1' === $driver_prices_permission ? true : false );
         $driver_products_permission = get_option( 'lddfw_driver_products_permission', false );
@@ -630,9 +628,7 @@ class LDDFW_Order
         $product_html = '';
         $weight = 0;
         $hidden_order_itemmeta = array();
-        
-        if ( !empty($items) ) {
-            
+        if ( !empty( $items ) ) {
             if ( true === $driver_products_permission ) {
                 $product_html .= '<div class="lddfw_box">
 			<h3 class="lddfw_title"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="shopping-cart" class="svg-inline--fa fa-shopping-cart fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M528.12 301.319l47.273-208C578.806 78.301 567.391 64 551.99 64H159.208l-9.166-44.81C147.758 8.021 137.93 0 126.529 0H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24h69.883l70.248 343.435C147.325 417.1 136 435.222 136 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-15.674-6.447-29.835-16.824-40h209.647C430.447 426.165 424 440.326 424 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-22.172-12.888-41.332-31.579-50.405l5.517-24.276c3.413-15.018-8.002-29.319-23.403-29.319H218.117l-6.545-32h293.145c11.206 0 20.92-7.754 23.403-18.681z"></path></svg> ' . esc_html( __( 'Products', 'lddfw' ) ) . '</h3>
@@ -675,29 +671,23 @@ class LDDFW_Order
                     $product_image = '';
                     $product_sku = '';
                     if ( null !== $product_id && 0 !== $product_id ) {
-                        
                         if ( 0 !== $variation_id ) {
                             $product = wc_get_product( $variation_id );
-                            
                             if ( false !== $product ) {
                                 $product_description = $product->get_description();
                                 $product_image = $product->get_image();
                                 $product_sku = $product->get_sku();
                                 $product_sort_description = $product->get_short_description();
                             }
-                        
                         } else {
                             $product = wc_get_product( $product_id );
-                            
                             if ( false !== $product ) {
                                 $product_description = $product->get_description();
                                 $product_sort_description = $product->get_short_description();
                                 $product_image = $product->get_image();
                                 $product_sku = $product->get_sku();
                             }
-                        
                         }
-                    
                     }
                     $item_name = $item_data['name'];
                     $item_quantity = wc_get_order_item_meta( $item_id, '_qty', true );
@@ -724,8 +714,7 @@ class LDDFW_Order
                     $product_html .= $item_name . $product_sku . '<br>x ' . $item_quantity;
                     // Add Meta data to product.
                     $meta_data = $item_data->get_formatted_meta_data( '' );
-                    
-                    if ( !empty($meta_data) ) {
+                    if ( !empty( $meta_data ) ) {
                         $product_html .= '<div class="item-variation">';
                         foreach ( $meta_data as $meta_id => $meta ) {
                             if ( in_array( $meta->key, $hidden_order_itemmeta, true ) || '' !== $meta->display_key && '_' === $meta->display_key[0] ) {
@@ -735,7 +724,6 @@ class LDDFW_Order
                         }
                         $product_html .= '</div>';
                     }
-                    
                     $product_html .= '</div>';
                     $product_html .= '</td>
 		<td class="lddfw_total_col">' . $formatted_item_subtotal . '</td>
@@ -743,19 +731,16 @@ class LDDFW_Order
                 }
                 $product_html .= '</table></div>';
             }
-            
             $product_html .= '<table class="table lddfw_order_total_tbl">';
             if ( $weight > 0 ) {
                 $product_html .= '<tr><th colspan="2">' . esc_html( __( 'Weight', 'lddfw' ) ) . '</th> <td class="lddfw_total_col">' . $weight . esc_attr( get_option( 'woocommerce_weight_unit' ) ) . '</td>';
             }
-            
             if ( '' !== $discount_total && true === $driver_prices_permission ) {
                 $formatted_discount_total = lddfw_price( $driver_prices_permission, wc_price( $discount_total, array(
                     'currency' => $order->get_currency(),
                 ) ) );
                 $product_html .= '<tr><th colspan="2">' . esc_html( __( 'Discount', 'lddfw' ) ) . '</th> <td class="lddfw_total_col">-' . $formatted_discount_total . '</td>';
             }
-            
             foreach ( $order->get_items( 'shipping' ) as $item_id => $line_item ) {
                 // Get the data in an unprotected array.
                 $shipping_data = $line_item->get_data();
@@ -771,7 +756,6 @@ class LDDFW_Order
                         continue;
                     }
                     $shipping_meta_html .= '<br>' . $meta_line_item->key . ': ';
-                    
                     if ( is_array( $meta_line_item->value ) ) {
                         foreach ( $meta_line_item->value as $shipping_meta_value ) {
                             $shipping_meta_html .= $shipping_meta_value;
@@ -779,7 +763,6 @@ class LDDFW_Order
                     } else {
                         $shipping_meta_html .= $meta_line_item->value;
                     }
-                
                 }
                 $formatted_shipping_total = lddfw_price( $driver_prices_permission, wc_price( $shipping_total, array(
                     'currency' => $order->get_currency(),
@@ -806,14 +789,12 @@ class LDDFW_Order
 		<td class="lddfw_total_col">' . $formatted_fee_total . '</td>
 		</tr>';
             }
-            
             if ( '' !== $total && true === $driver_prices_permission ) {
                 $formatted_total = lddfw_price( $driver_prices_permission, wc_price( $total, array(
                     'currency' => $order->get_currency(),
                 ) ) );
                 $product_html .= '<tr> <th colspan="2">' . __( 'Total', 'lddfw' ) . '</th><td class="lddfw_total_col">' . $formatted_total . '</td>';
                 $refund = $order->get_total_refunded();
-                
                 if ( '' !== $refund ) {
                     $formatted_refund = lddfw_price( $driver_prices_permission, wc_price( $refund, array(
                         'currency' => $order->get_currency(),
@@ -824,15 +805,12 @@ class LDDFW_Order
                     $product_html .= '<tr style="color:#ca0303"> <th colspan="2">' . __( 'Refund', 'lddfw' ) . '</th><td class="lddfw_total_col">-' . $formatted_refund . '</td>';
                     $product_html .= '<tr> <th colspan="2">' . __( 'Net Total', 'lddfw' ) . '</th><td class="lddfw_total_col">' . $formatted_net_total . '</td>';
                 }
-            
             }
-            
             $product_html .= '</tbody></table>';
             return $product_html;
         }
-    
     }
-    
+
     /**
      * Get order address.
      *
@@ -842,8 +820,7 @@ class LDDFW_Order
      * @param int    $orderid order number.
      * @return string
      */
-    public function lddfw_order_address( $type, $order, $orderid )
-    {
+    public function lddfw_order_address( $type, $order, $orderid ) {
         $billing_address_1 = $order->get_billing_address_1();
         $billing_address_2 = $order->get_billing_address_2();
         $billing_city = $order->get_billing_city();
@@ -856,7 +833,6 @@ class LDDFW_Order
         if ( '' !== $billing_country ) {
             $billing_country = WC()->countries->countries[$billing_country];
         }
-        
         if ( 'shipping' === $type ) {
             $shipping_first_name = $order->get_shipping_first_name();
             $shipping_last_name = $order->get_shipping_last_name();
@@ -871,11 +847,8 @@ class LDDFW_Order
                 $shipping_country = WC()->countries->countries[$shipping_country];
             }
         }
-        
         // Add Extra checkout fields for brazil.
-        
         if ( in_array( 'woocommerce-extra-checkout-fields-for-brazil', LDDFW_PLUGINS, true ) ) {
-            
             if ( 'shipping' === $type ) {
                 // Add shipping number to address.
                 $shipping_number = $order->get_meta( '_shipping_number' );
@@ -883,20 +856,16 @@ class LDDFW_Order
                     $shipping_address_1 .= ' ' . $shipping_number;
                 }
             }
-            
             // Add shipping number to address.
             $billing_number = $order->get_meta( '_billing_number' );
             if ( '' !== $billing_number && false !== $billing_number ) {
                 $billing_address_1 .= ' ' . $billing_number;
             }
         }
-        
-        
         if ( 'shipping' === $type ) {
             /**
              * If shipping info is missing if show the billing info.
              */
-            
             if ( '' === $shipping_first_name && '' === $shipping_address_1 ) {
                 $shipping_first_name = $billing_first_name;
                 $shipping_last_name = $billing_last_name;
@@ -908,7 +877,6 @@ class LDDFW_Order
                 $shipping_country = $billing_country;
                 $shipping_company = $billing_company;
             }
-            
             $array = array(
                 'first_name' => $shipping_first_name,
                 'last_name'  => $shipping_last_name,
@@ -921,7 +889,6 @@ class LDDFW_Order
                 'state'      => $shipping_state,
             );
         }
-        
         if ( 'billing' === $type ) {
             $array = array(
                 'first_name' => $billing_first_name,
@@ -937,7 +904,7 @@ class LDDFW_Order
         }
         return $array;
     }
-    
+
     /**
      * Get the state.
      *
@@ -946,17 +913,14 @@ class LDDFW_Order
      * @param string $state state name/code.
      * @return string
      */
-    public static function lddfw_states( $country, $state )
-    {
+    public static function lddfw_states( $country, $state ) {
         $result = '';
         // Show state for USA.
-        
         if ( 'US' === $country || 'United States (US)' === $country ) {
             $result = $state;
         } elseif ( 'CL' === $country || 'Chile' === $country ) {
             if ( in_array( 'comunas-de-chile-para-woocommerce', LDDFW_PLUGINS, true ) ) {
                 // Get chile states.
-                
                 if ( function_exists( 'comunas_de_chile' ) ) {
                     $chile_states = comunas_de_chile( array() );
                     if ( is_array( $chile_states ) ) {
@@ -967,13 +931,11 @@ class LDDFW_Order
                         }
                     }
                 }
-            
             }
         }
-        
         return $result;
     }
-    
+
     /**
      * Get order shipping coordinates.
      *
@@ -981,8 +943,7 @@ class LDDFW_Order
      * @param object $order order object.
      * @return string
      */
-    public function lddfw_order_shipping_address_coordinates( $order )
-    {
+    public function lddfw_order_shipping_address_coordinates( $order ) {
         $coordinates = '';
         return $coordinates;
     }

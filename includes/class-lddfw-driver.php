@@ -19,36 +19,34 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-class LDDFW_Driver
-{
+class LDDFW_Driver {
     /**
      * Drivers query
      *
      * @since 1.0.0
      * @return array
      */
-    public static function lddfw_get_drivers()
-    {
+    public static function lddfw_get_drivers() {
         $args = array(
             'role'           => 'driver',
             'meta_query'     => array(
-            'relation' => 'OR',
-            array(
-            'key'     => 'lddfw_driver_availability',
-            'compare' => 'NOT EXISTS',
-            'value'   => '',
-        ),
-            array(
-            'key'     => 'lddfw_driver_availability',
-            'compare' => 'EXISTS',
-        ),
-        ),
+                'relation' => 'OR',
+                array(
+                    'key'     => 'lddfw_driver_availability',
+                    'compare' => 'NOT EXISTS',
+                    'value'   => '',
+                ),
+                array(
+                    'key'     => 'lddfw_driver_availability',
+                    'compare' => 'EXISTS',
+                ),
+            ),
             'orderby'        => 'meta_value ASC,display_name ASC',
             'posts_per_page' => -1,
         );
         return get_users( $args );
     }
-    
+
     /**
      *  Get driver driving mode
      *
@@ -56,13 +54,12 @@ class LDDFW_Driver
      * @param string $type mode type.
      * @return string
      */
-    public static function get_driver_driving_mode( $driver_id, $type )
-    {
+    public static function get_driver_driving_mode( $driver_id, $type ) {
         $driving_mode = 'DRIVING';
         $driving_mode = ( 'lowercase' === $type ? strtolower( $driving_mode ) : $driving_mode );
         return $driving_mode;
     }
-    
+
     /**
      *  Assign delivery order
      *
@@ -71,10 +68,8 @@ class LDDFW_Driver
      * @param string $operator The type.
      * @return void
      */
-    public static function assign_delivery_driver( $order_id, $driver_id, $operator )
-    {
+    public static function assign_delivery_driver( $order_id, $driver_id, $operator ) {
         $order = wc_get_order( $order_id );
-        
         if ( false !== $order ) {
             $order_driverid = $order->get_meta( 'lddfw_driverid' );
             // Delete driver cache.
@@ -82,8 +77,7 @@ class LDDFW_Driver
             // Delete orders cache.
             lddfw_delete_cache( 'orders', '' );
             $driver = get_userdata( $driver_id );
-            
-            if ( !empty($driver) && $driver_id !== $order_driverid && '-1' !== $driver_id && '' !== $driver_id ) {
+            if ( !empty( $driver ) && $driver_id !== $order_driverid && '-1' !== $driver_id && '' !== $driver_id ) {
                 // Delete driver cache.
                 lddfw_delete_cache( 'driver', $driver_id );
                 $driver_name = $driver->display_name;
@@ -106,11 +100,9 @@ class LDDFW_Driver
                 }
                 $order->add_order_note( $note );
             }
-        
         }
-    
     }
-    
+
     /**
      * Edit driver form
      *
@@ -118,9 +110,8 @@ class LDDFW_Driver
      * @param int $driver_id The driver_id.
      * @return array
      */
-    public function lddfw_edit_driver_form( $driver_id )
-    {
-        global  $lddfw_wpnonce ;
+    public function lddfw_edit_driver_form( $driver_id ) {
+        global $lddfw_wpnonce;
         $user_meta = get_userdata( $driver_id );
         $first_name = $user_meta->first_name;
         $last_name = $user_meta->last_name;
@@ -149,7 +140,6 @@ class LDDFW_Driver
         $html .= '<div class=" form-group row   availability">
 								<label class="col-9 availability-text col-form-label">' . esc_html( __( 'I am', 'lddfw' ) );
         $lddfw_driver_availability = get_user_meta( $driver_id, 'lddfw_driver_availability', true );
-        
         if ( '1' === $lddfw_driver_availability ) {
             $html .= '
 										<span id="lddfw_availability_status" available="' . esc_attr( __( 'Available', 'lddfw' ) ) . '" unavailable="' . esc_attr( __( 'Unavailable', 'lddfw' ) ) . '">' . esc_html( __( 'Available', 'lddfw' ) ) . '</span>
@@ -168,7 +158,6 @@ class LDDFW_Driver
 											<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="toggle-off" class="svg-inline--fa fa-toggle-off fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M384 64H192C85.961 64 0 149.961 0 256s85.961 192 192 192h192c106.039 0 192-85.961 192-192S490.039 64 384 64zM64 256c0-70.741 57.249-128 128-128 70.741 0 128 57.249 128 128 0 70.741-57.249 128-128 128-70.741 0-128-57.249-128-128zm320 128h-48.905c65.217-72.858 65.236-183.12 0-256H384c70.741 0 128 57.249 128 128 0 70.74-57.249 128-128 128z"></path></svg></a>
 										</div>';
         }
-        
         $html .= '</div>';
         $html .= '</div>';
         $html .= '<div class="lddfw_box">
@@ -217,7 +206,7 @@ class LDDFW_Driver
 					</div>
 
 						';
-        global  $woocommerce ;
+        global $woocommerce;
         $countries_obj = new WC_Countries();
         $countries = $countries_obj->__get( 'countries' );
         $default_country = $countries_obj->get_base_country();
@@ -297,20 +286,18 @@ class LDDFW_Driver
 		 ';
         return $html;
     }
-    
+
     /**
      * Edit driver
      *
      * @since 1.5.0
      * @return array
      */
-    public function lddfw_edit_driver_service()
-    {
+    public function lddfw_edit_driver_service() {
         $error = '';
         $result = '0';
         $new_nonce = '';
         // Security check.
-        
         if ( isset( $_POST['lddfw_wpnonce'] ) ) {
             $email = ( isset( $_POST['lddfw_email'] ) ? sanitize_email( wp_unslash( $_POST['lddfw_email'] ) ) : '' );
             $first_name = ( isset( $_POST['lddfw_first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_first_name'] ) ) : '' );
@@ -326,17 +313,14 @@ class LDDFW_Driver
             $state = ( isset( $_POST['billing_state'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_state'] ) ) : '' );
             // Get the current logged-in user's ID
             $driver_id = get_current_user_id();
-            
-            if ( empty($driver_id) || !user_can( $driver_id, 'driver' ) ) {
+            if ( empty( $driver_id ) || !user_can( $driver_id, 'driver' ) ) {
                 $error = __( 'User is not a driver.', 'lddfw' );
             } else {
                 // Check for empty fields.
-                
                 if ( '' === $email ) {
                     // No email.
                     $error = __( 'The email field is empty.', 'lddfw' );
                 } else {
-                    
                     if ( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
                         // Invalid Email.
                         $error = __( 'The email is invalid.', 'lddfw' );
@@ -344,31 +328,24 @@ class LDDFW_Driver
                         // Email exist for another user.
                         $user = get_user_by( 'email', $email );
                         $user_id = $user->data->ID;
-                        
                         if ( $user && (string) $user_id !== (string) $driver_id ) {
                             $error = __( 'Email exist for another user.', 'lddfw' );
                         } else {
-                            
                             if ( '' === $first_name ) {
                                 $error = __( 'First name is empty.', 'lddfw' );
                             } else {
-                                
                                 if ( '' === $last_name ) {
                                     $error = __( 'Last name is empty.', 'lddfw' );
                                 } else {
-                                    
                                     if ( '' === $phone ) {
                                         $error = __( 'Phone is empty.', 'lddfw' );
                                     } else {
-                                        
                                         if ( '' === $address_1 ) {
                                             $error = __( 'Address 1 is empty.', 'lddfw' );
                                         } else {
-                                            
                                             if ( '' === $city ) {
                                                 $error = __( 'City is empty.', 'lddfw' );
                                             } else {
-                                                
                                                 if ( '' === $country ) {
                                                     $error = __( 'Country is empty.', 'lddfw' );
                                                 } else {
@@ -393,7 +370,6 @@ class LDDFW_Driver
                                                         'ID'           => $driver_id,
                                                         'display_name' => "{$first_name} {$last_name}",
                                                     ) );
-                                                    
                                                     if ( '' !== $password ) {
                                                         // Change password.
                                                         wp_set_password( $password, $driver_id );
@@ -405,21 +381,21 @@ class LDDFW_Driver
                                                         add_action(
                                                             'set_auth_cookie',
                                                             function (
-                                                            $auth_cookie,
-                                                            $a,
-                                                            $b,
-                                                            $c,
-                                                            $scheme
-                                                        ) use( $_set_cookies ) {
-                                                            if ( $_set_cookies ) {
-                                                                $_COOKIE[( 'secure_auth' === $scheme ? SECURE_AUTH_COOKIE : AUTH_COOKIE )] = $auth_cookie;
-                                                            }
-                                                        },
+                                                                $auth_cookie,
+                                                                $a,
+                                                                $b,
+                                                                $c,
+                                                                $scheme
+                                                            ) use($_set_cookies) {
+                                                                if ( $_set_cookies ) {
+                                                                    $_COOKIE[( 'secure_auth' === $scheme ? SECURE_AUTH_COOKIE : AUTH_COOKIE )] = $auth_cookie;
+                                                                }
+                                                            },
                                                             10,
                                                             5
                                                         );
                                                         // Set the logged-in cookie immediately.
-                                                        add_action( 'set_logged_in_cookie', function ( $logged_in_cookie ) use( $_set_cookies ) {
+                                                        add_action( 'set_logged_in_cookie', function ( $logged_in_cookie ) use($_set_cookies) {
                                                             if ( $_set_cookies ) {
                                                                 $_COOKIE[LOGGED_IN_COOKIE] = $logged_in_cookie;
                                                             }
@@ -430,34 +406,22 @@ class LDDFW_Driver
                                                         // Create nounce.
                                                         $new_nonce = wp_create_nonce( 'lddfw-nonce' );
                                                     }
-                                                    
                                                     $result = 1;
                                                     $error = __( 'Successfully updated.', 'lddfw' );
                                                 }
-                                            
                                             }
-                                        
                                         }
-                                    
                                     }
-                                
                                 }
-                            
                             }
-                        
                         }
-                    
                     }
-                
                 }
-            
             }
-        
         }
-        
         return "{\"result\":\"{$result}\",\"error\":\"{$error}\",\"nonce\":\"{$new_nonce}\"}";
     }
-    
+
     /**
      * Drivers selectbox.
      *
@@ -472,17 +436,14 @@ class LDDFW_Driver
         $driver_id,
         $order_id,
         $type
-    )
-    {
-        
+    ) {
         if ( 'bulk' === $type ) {
-            echo  "<select name='lddfw_driverid_" . esc_attr( $order_id ) . "' id='lddfw_driverid_" . esc_attr( $order_id ) . "'>" ;
+            echo "<select name='lddfw_driverid_" . esc_attr( $order_id ) . "' id='lddfw_driverid_" . esc_attr( $order_id ) . "'>";
         } else {
-            echo  "<select name='lddfw_driverid' id='lddfw_driverid_" . esc_attr( $order_id ) . "' order='" . esc_attr( $order_id ) . "' class='widefat'>" ;
+            echo "<select name='lddfw_driverid' id='lddfw_driverid_" . esc_attr( $order_id ) . "' order='" . esc_attr( $order_id ) . "' class='widefat'>";
         }
-        
-        echo  "<option value=''>" . esc_html( __( 'Assign a driver', 'lddfw' ) ) . '</option>
-    ' ;
+        echo "<option value=''>" . esc_html( __( 'Assign a driver', 'lddfw' ) ) . '</option>
+    ';
         $last_availability = '';
         foreach ( $drivers as $driver ) {
             $driver_name = $driver->display_name;
@@ -493,20 +454,18 @@ class LDDFW_Driver
             if ( intval( $driver_id ) === $driver->ID ) {
                 $selected = 'selected';
             }
-            
             if ( $last_availability !== $availability ) {
                 if ( '' !== $last_availability ) {
-                    echo  '</optgroup>' ;
+                    echo '</optgroup>';
                 }
-                echo  '<optgroup label="' . esc_attr( $availability . ' ' . __( 'drivers', 'lddfw' ) ) . '">' ;
+                echo '<optgroup label="' . esc_attr( $availability . ' ' . __( 'drivers', 'lddfw' ) ) . '">';
                 $last_availability = $availability;
             }
-            
             if ( '1' === $driver_account || '1' !== $driver_account && intval( $driver_id ) === $driver->ID ) {
-                echo  '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>' ;
+                echo '<option ' . esc_attr( $selected ) . ' value="' . esc_attr( $driver->ID ) . '">' . esc_html( $driver_name ) . '</option>';
             }
         }
-        echo  '</optgroup></select>' ;
+        echo '</optgroup></select>';
     }
 
 }

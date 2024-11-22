@@ -18,39 +18,34 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-class LDDFW_Login
-{
+class LDDFW_Login {
     /**
      * Drivers logout.
      *
      * @since 1.0.0
      * @return void
      */
-    public static function lddfw_logout()
-    {
+    public static function lddfw_logout() {
         // Set availability off.
         $user = wp_get_current_user();
         $user_id = $user->ID;
-        $user = new WP_User( $user_id, '', get_current_blog_id() );
-        
+        $user = new WP_User($user_id, '', get_current_blog_id());
         if ( in_array( 'driver', (array) $user->roles, true ) ) {
             $driver_id = $user->ID;
             update_user_meta( $driver_id, 'lddfw_driver_availability', '0' );
         }
-        
         wp_logout();
         header( 'Location: ' . lddfw_drivers_page_url( '' ) );
         exit;
     }
-    
+
     /**
      * Drivers login page.
      *
      * @since 1.0.0
      * @return html
      */
-    public function lddfw_login_screen()
-    {
+    public function lddfw_login_screen() {
         // Login page.
         $html = '<div class="lddfw_page" id="lddfw_login" style="display:none;">
 				<div class="container-fluid lddfw_cover">
@@ -86,7 +81,7 @@ class LDDFW_Login
 				';
         return $html;
     }
-    
+
     /**
      * User login.
      *
@@ -94,8 +89,7 @@ class LDDFW_Login
      * @param string $password password.
      * @since 1.5.0
      */
-    public static function lddfw_user_login( $user, $password )
-    {
+    public static function lddfw_user_login( $user, $password ) {
         $user_login = $user->user_login;
         $creds = array();
         $creds['user_login'] = $user_login;
@@ -109,19 +103,17 @@ class LDDFW_Login
         // Perform the login.
         $user = wp_signon( $creds, is_ssl() );
     }
-    
+
     /**
      * Drivers login.
      *
      * @since 1.0.0
      * @return json
      */
-    public function lddfw_login_driver()
-    {
+    public function lddfw_login_driver() {
         $error = '';
         $result = '0';
         // Security check.
-        
         if ( isset( $_POST['lddfw_wpnonce'] ) ) {
             if ( isset( $_POST['lddfw_login_email'] ) ) {
                 $email = sanitize_email( wp_unslash( $_POST['lddfw_login_email'] ) );
@@ -130,17 +122,14 @@ class LDDFW_Login
                 $password = sanitize_text_field( wp_unslash( $_POST['lddfw_login_password'] ) );
             }
             // Check for empty fields.
-            
-            if ( empty($email) ) {
+            if ( empty( $email ) ) {
                 // No email.
                 $error = __( 'The email field is empty.', 'lddfw' );
             } else {
-                
-                if ( empty($password) ) {
+                if ( empty( $password ) ) {
                     // No password.
                     $error = __( 'The password field is empty.', 'lddfw' );
                 } else {
-                    
                     if ( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
                         // Invalid Email.
                         $error = __( 'The email is invalid.', 'lddfw' );
@@ -148,24 +137,20 @@ class LDDFW_Login
                         // Check if user exists in WordPress database.
                         $user = get_user_by( 'email', $email );
                         // Bad email.
-                        
                         if ( !$user ) {
                             $error = __( 'Either the email or password you entered is invalid.', 'lddfw' );
                         } else {
                             $user_id = $user->ID;
-                            $user = new WP_User( $user_id, '', get_current_blog_id() );
+                            $user = new WP_User($user_id, '', get_current_blog_id());
                             // Check password.
-                            
                             if ( !wp_check_password( $password, $user->user_pass, $user->ID ) ) {
                                 // Bad password.
                                 $error = __( 'Either the email or password you entered is invalid.', 'lddfw' );
                             } else {
-                                
                                 if ( !in_array( 'driver', (array) $user->roles, true ) ) {
                                     $error = __( 'You are not a registered delivery driver.', 'lddfw' );
                                 } else {
                                     $lddfw_driver_account = get_user_meta( $user->ID, 'lddfw_driver_account', true );
-                                    
                                     if ( '1' !== $lddfw_driver_account ) {
                                         $error = __( 'Your account is not active, please contact the dispatch center.', 'lddfw' );
                                     } else {
@@ -173,21 +158,13 @@ class LDDFW_Login
                                         $error = '';
                                         $result = '1';
                                     }
-                                
                                 }
-                            
                             }
-                        
                         }
-                    
                     }
-                
                 }
-            
             }
-        
         }
-        
         return "{\"result\":\"{$result}\",\"error\":\"{$error}\"}";
     }
 

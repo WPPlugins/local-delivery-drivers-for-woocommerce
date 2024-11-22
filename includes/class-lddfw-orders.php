@@ -18,8 +18,7 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-class LDDFW_Orders
-{
+class LDDFW_Orders {
     /**
      * Orders count query.
      *
@@ -27,15 +26,12 @@ class LDDFW_Orders
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_orders_count_query( $driver_id )
-    {
-        global  $wpdb ;
+    public function lddfw_orders_count_query( $driver_id ) {
+        global $wpdb;
         // Get cache.
         $transient_key = 'lddfw-driver-' . $driver_id . '-orders-count-' . date_i18n( 'Y-m-d' );
         $orders_count = get_transient( $transient_key );
-        
         if ( false === $orders_count ) {
-            
             if ( lddfw_is_hpos_enabled() ) {
                 // HPOS-enabled environment query.
                 $orders_count = $wpdb->get_results( $wpdb->prepare( 'SELECT o.status AS post_status, COUNT(o.id) AS orders
@@ -76,24 +72,20 @@ class LDDFW_Orders
                 ) ) );
                 // db call ok.
             }
-            
             // Set cache.
             Set_transient( $transient_key, $orders_count, 30 * MINUTE_IN_SECONDS );
         }
-        
         return $orders_count;
     }
-    
+
     /**
      * Drivers orders dashboard report.
      *
      * @since 1.0.0
      * @return html
      */
-    public function lddfw_drivers_orders_dashboard_report_query()
-    {
-        global  $wpdb ;
-        
+    public function lddfw_drivers_orders_dashboard_report_query() {
+        global $wpdb;
         if ( lddfw_is_hpos_enabled() ) {
             // Query adapted for HPOS-enabled environments.
             $query = $wpdb->get_results( $wpdb->prepare( 'SELECT
@@ -138,20 +130,17 @@ class LDDFW_Orders
             ) ) );
             // db call ok; no-cache ok.
         }
-        
         return $query;
     }
-    
+
     /**
      * Dashboard claim report query.
      *
      * @since 1.0.0
      * @return html
      */
-    public function lddfw_claim_orders_dashboard_report_query()
-    {
-        global  $wpdb ;
-        
+    public function lddfw_claim_orders_dashboard_report_query() {
+        global $wpdb;
         if ( lddfw_is_hpos_enabled() ) {
             // Query for HPOS-enabled environments
             $query = $wpdb->get_results( $wpdb->prepare( 'SELECT o.status AS post_status, COUNT(*) AS orders
@@ -191,10 +180,9 @@ class LDDFW_Orders
             ) ) );
             // db call ok; no-cache ok.
         }
-        
         return $query;
     }
-    
+
     /**
      * Assign to driver count query.
      *
@@ -203,29 +191,26 @@ class LDDFW_Orders
      * @deprecated 1.7.5
      * @return array
      */
-    public function lddfw_assign_to_driver_count_query( $driver_id )
-    {
-        global  $wpdb ;
-        
+    public function lddfw_assign_to_driver_count_query( $driver_id ) {
+        global $wpdb;
         if ( lddfw_is_hpos_enabled() ) {
             // Query for HPOS-enabled environments
             $results = $wpdb->get_results( $wpdb->prepare( 'SELECT COUNT(*) AS orders
 					FROM ' . $wpdb->prefix . 'wc_orders o
 					INNER JOIN ' . $wpdb->prefix . 'wc_orders_meta om ON o.id = om.order_id AND om.meta_key = \'lddfw_driverid\'
 					WHERE o.type = \'shop_order\' AND o.status = %s
-					AND om.meta_value = %s GROUP BY o.status', array( get_option( 'lddfw_driver_assigned_status', '' ), $driver_id ) ) );
+					AND om.meta_value = %s GROUP BY o.status', array(get_option( 'lddfw_driver_assigned_status', '' ), $driver_id) ) );
         } else {
             // Original query for non-HPOS environments
             $results = $wpdb->get_results( $wpdb->prepare( 'select count(*) as orders from ' . $wpdb->prefix . 'posts p
 				inner join ' . $wpdb->prefix . 'postmeta pm on p.id=pm.post_id and pm.meta_key = \'lddfw_driverid\'
 				where post_type=\'shop_order\' and post_status in (%s)
-				and pm.meta_value = %s group by post_status', array( get_option( 'lddfw_driver_assigned_status', '' ), $driver_id ) ) );
+				and pm.meta_value = %s group by post_status', array(get_option( 'lddfw_driver_assigned_status', '' ), $driver_id) ) );
             // db call ok; no-cache ok.
         }
-        
         return $results;
     }
-    
+
     /**
      * Orders query.
      *
@@ -235,27 +220,22 @@ class LDDFW_Orders
      * @param string $screen current screen.
      * @return object
      */
-    public function lddfw_orders_query( $driver_id, $status, $screen = null )
-    {
-        global  $wpdb ;
+    public function lddfw_orders_query( $driver_id, $status, $screen = null ) {
+        global $wpdb;
         $result = '';
-        
         if ( 'delivered' === $screen ) {
-            global  $lddfw_dates, $lddfw_page ;
+            global $lddfw_dates, $lddfw_page;
             $limit = 25;
             if ( $lddfw_page === '' ) {
                 $lddfw_page = 0;
             }
             $offset = ( $lddfw_page > 0 ? $limit * $lddfw_page - $limit : 0 );
-            
             if ( '' === $lddfw_dates ) {
                 $from_date = date_i18n( 'Y-m-d' );
                 $to_date = date_i18n( 'Y-m-d' );
             } else {
                 $lddfw_dates_array = explode( ',', $lddfw_dates );
-                
                 if ( 1 < count( $lddfw_dates_array ) ) {
-                    
                     if ( $lddfw_dates_array[0] === $lddfw_dates_array[1] ) {
                         $from_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
                         $to_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
@@ -263,15 +243,11 @@ class LDDFW_Orders
                         $from_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
                         $to_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[1] ) );
                     }
-                
                 } else {
                     $from_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
                     $to_date = date_i18n( 'Y-m-d', strtotime( $lddfw_dates_array[0] ) );
                 }
-            
             }
-            
-            
             if ( lddfw_is_hpos_enabled() ) {
                 // Query for HPOS-enabled environments.
                 $orders = $wpdb->get_results( $wpdb->prepare( 'SELECT o.ID FROM ' . $wpdb->prefix . 'wc_orders o
@@ -310,8 +286,6 @@ class LDDFW_Orders
                     $offset
                 ) ) );
             }
-            
-            
             if ( lddfw_is_hpos_enabled() ) {
                 // Query for HPOS-enabled environments.
                 $orders_counter = $wpdb->get_results( $wpdb->prepare( 'SELECT COUNT(o.id) as orders FROM ' . $wpdb->prefix . 'wc_orders o 
@@ -341,24 +315,22 @@ class LDDFW_Orders
                     $to_date
                 ) ) );
             }
-            
-            if ( !empty($orders) ) {
-                $result = array( $orders, $orders_counter );
+            if ( !empty( $orders ) ) {
+                $result = array($orders, $orders_counter);
             }
         } else {
-            
             if ( lddfw_is_hpos_enabled() ) {
                 // Query for HPOS-enabled environments.
-                $result = $wpdb->get_results( $wpdb->prepare( 'SELECT o.ID FROM ' . $wpdb->prefix . 'wc_orders o 
+                $query = $wpdb->prepare( 'SELECT o.ID FROM ' . $wpdb->prefix . 'wc_orders o 
 						INNER JOIN ' . $wpdb->prefix . 'lddfw_orders lo ON o.id = lo.order_id
 						WHERE o.type = \'shop_order\'
 						AND o.status = %s
 						AND lo.driver_id = %d
 						GROUP BY o.id
-						ORDER BY lo.order_sort, lo.order_shipping_city', array( $status, $driver_id ) ) );
+						ORDER BY lo.order_sort, lo.order_shipping_city', array($status, $driver_id) );
             } else {
                 // Original query for non-HPOS environments.
-                $result = $wpdb->get_results( $wpdb->prepare( 'SELECT p.ID FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
+                $query = $wpdb->prepare( 'SELECT p.ID FROM ' . $wpdb->prefix . 'posts p INNER JOIN ' . $wpdb->prefix . 'lddfw_orders o
 					ON p.ID = o.order_id
 					WHERE
 					p.post_type = \'shop_order\'
@@ -366,14 +338,14 @@ class LDDFW_Orders
 					AND driver_id = %d
 					GROUP BY p.ID
 					ORDER BY order_sort,order_shipping_city
-					', array( $status, $driver_id ) ) );
+					', array($status, $driver_id) );
             }
-        
+            // Execute the query.
+            $result = $wpdb->get_results( $query );
         }
-        
         return $result;
     }
-    
+
     /**
      * Out for delivery orders counter.
      *
@@ -382,12 +354,11 @@ class LDDFW_Orders
      * @param int $driver_id driver user id.
      * @return object
      */
-    public function lddfw_out_for_delivery_orders_counter( $driver_id )
-    {
+    public function lddfw_out_for_delivery_orders_counter( $driver_id ) {
         $wc_query = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_out_for_delivery_status', '' ) );
         return $wc_query->found_posts;
     }
-    
+
     /**
      * Out for delivery orders.
      *
@@ -395,14 +366,12 @@ class LDDFW_Orders
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_out_for_delivery( $driver_id )
-    {
+    public function lddfw_out_for_delivery( $driver_id ) {
         $html = '';
         $store = new LDDFW_Store();
         $counter = 0;
         $results = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_out_for_delivery_status', '' ) );
-        
-        if ( !empty($results) ) {
+        if ( !empty( $results ) ) {
             $html .= '<div id="lddfw_orders_table" sort_url="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '">';
             $lddfw_order = new LDDFW_Order();
             foreach ( $results as $result ) {
@@ -421,7 +390,7 @@ class LDDFW_Orders
                 // Distance from origin.
                 $distance = '';
                 $origin_distance = $order->get_meta( '_lddfw_origin_distance' );
-                if ( !empty($origin_distance) ) {
+                if ( !empty( $origin_distance ) ) {
                     if ( isset( $origin_distance['distance_text'] ) ) {
                         $distance = $origin_distance['distance_text'];
                     }
@@ -458,10 +427,9 @@ class LDDFW_Orders
         } else {
             $html .= '<div class="lddfw_box min lddfw_no_orders"><p>' . esc_html( __( 'There are no orders.', 'lddfw' ) ) . '</p></div>';
         }
-        
         return $html;
     }
-    
+
     /**
      * Failed delivery
      *
@@ -469,15 +437,13 @@ class LDDFW_Orders
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_failed_delivery( $driver_id )
-    {
+    public function lddfw_failed_delivery( $driver_id ) {
         $date_format = lddfw_date_format( 'date' );
         $time_format = lddfw_date_format( 'time' );
         $html = '<div id=\'lddfw_orders_table\' >';
         $counter = 0;
         $results = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_failed_attempt_status', '' ) );
-        
-        if ( !empty($results) ) {
+        if ( !empty( $results ) ) {
             $lddfw_order = new LDDFW_Order();
             foreach ( $results as $result ) {
                 $orderid = $result->ID;
@@ -490,7 +456,7 @@ class LDDFW_Orders
                 // Distance from origin.
                 $distance = '';
                 $origin_distance = $order->get_meta( '_lddfw_origin_distance' );
-                if ( !empty($origin_distance) ) {
+                if ( !empty( $origin_distance ) ) {
                     if ( isset( $origin_distance['distance_text'] ) ) {
                         $distance = $origin_distance['distance_text'];
                     }
@@ -518,11 +484,10 @@ class LDDFW_Orders
         } else {
             $html .= '<div class="lddfw_box min lddfw_no_orders"><p>' . esc_html( __( 'There are no orders.', 'lddfw' ) ) . '</p></div>';
         }
-        
         $html .= '</div>';
         return $html;
     }
-    
+
     /**
      * Assign to driver
      *
@@ -530,13 +495,11 @@ class LDDFW_Orders
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_assign_to_driver( $driver_id )
-    {
+    public function lddfw_assign_to_driver( $driver_id ) {
         $html = '';
         $counter = 0;
         $results = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_driver_assigned_status', '' ) );
-        
-        if ( !empty($results) ) {
+        if ( !empty( $results ) ) {
             $lddfw_order = new LDDFW_Order();
             foreach ( $results as $result ) {
                 $orderid = $result->ID;
@@ -570,10 +533,9 @@ class LDDFW_Orders
         } else {
             $html .= '<div class="lddfw_box min lddfw_no_orders"><p>' . esc_html( __( 'There are no orders.', 'lddfw' ) ) . '</p></div>';
         }
-        
         return $html;
     }
-    
+
     /**
      * Delivered orders
      *
@@ -581,19 +543,17 @@ class LDDFW_Orders
      * @param int $driver_id driver user id.
      * @return html
      */
-    public function lddfw_delivered( $driver_id )
-    {
+    public function lddfw_delivered( $driver_id ) {
         $html = '<div id=\'lddfw_orders_table\' >';
         $date_format = lddfw_date_format( 'date' );
         $time_format = lddfw_date_format( 'time' );
         $counter = 0;
         $array = $this->lddfw_orders_query( $driver_id, get_option( 'lddfw_delivered_status', '' ), 'delivered' );
-        
-        if ( !empty($array) ) {
+        if ( !empty( $array ) ) {
             $results = $array[0];
             // Pagination.
             $max_per_page = 25;
-            global  $lddfw_page, $lddfw_dates ;
+            global $lddfw_page, $lddfw_dates;
             $base = lddfw_drivers_page_url( 'lddfw_screen=delivered&lddfw_dates=' . $lddfw_dates ) . '&lddfw_page=%#%';
             $pagination = paginate_links( array(
                 'base'         => $base,
@@ -610,8 +570,7 @@ class LDDFW_Orders
                 'add_args'     => false,
                 'add_fragment' => '',
             ) );
-            
-            if ( !empty($pagination) ) {
+            if ( !empty( $pagination ) ) {
                 $html .= '<div class="pagination text-sm-center"><nav aria-label="Page navigation" style="width:100%"><ul class="pagination justify-content-center">';
                 foreach ( $pagination as $page ) {
                     $html .= "<li class='page-item ";
@@ -622,7 +581,6 @@ class LDDFW_Orders
                 }
                 $html .= '</nav></div>';
             }
-            
             // Results.
             $lddfw_order = new LDDFW_Order();
             foreach ( $results as $result ) {
@@ -635,7 +593,7 @@ class LDDFW_Orders
                 // Distance from origin.
                 $distance = '';
                 $origin_distance = $order->get_meta( '_lddfw_origin_distance' );
-                if ( !empty($origin_distance) ) {
+                if ( !empty( $origin_distance ) ) {
                     if ( isset( $origin_distance['distance_text'] ) ) {
                         $distance = $origin_distance['distance_text'];
                     }
@@ -661,8 +619,7 @@ class LDDFW_Orders
 				</div>';
             }
             // end while
-            
-            if ( !empty($pagination) ) {
+            if ( !empty( $pagination ) ) {
                 $html .= '<div class="pagination text-sm-center"><nav aria-label="Page navigation" style="width:100%"><ul class="pagination justify-content-center">';
                 foreach ( $pagination as $page ) {
                     $html .= "<li class='page-item ";
@@ -673,11 +630,9 @@ class LDDFW_Orders
                 }
                 $html .= '</nav></div>';
             }
-        
         } else {
             $html .= '<div class="lddfw_box min lddfw_no_orders"><p>' . esc_html( __( 'There are no orders.', 'lddfw' ) ) . '</p></div>';
         }
-        
         $html .= '</div>';
         return $html;
     }

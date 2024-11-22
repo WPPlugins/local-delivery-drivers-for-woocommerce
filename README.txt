@@ -5,7 +5,7 @@ Tags: delivery, courier, drivers, WooCommerce, shipping
 Requires at least: 4.5
 Requires PHP: 5.6
 Tested up to: 6.6
-Stable tag: 1.9.4
+Stable tag: 1.9.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -639,9 +639,20 @@ This will assign the selected driver to the order.
 * Tweak: Woocommerce HPOS feature support.
 * Tweak: Freemius SDK version 2.6.2.
 
-= 1.9.4 =
-* Fix: Order type error.
-* Tweak: Freemius SDK version 2.7.2.
- 
+= 1.9.5 =
+* Fix: Resolved an error related to order types.
+* Fix: Updated the order number tagging mechanism.
+* Tweak: Upgraded Freemius SDK to version 2.8.1.
+* Tweak: Added shipping phone and WhatsApp contact options on the order page in the driver panel.
+* Tweak: Updated jQuery UI for enhanced compatibility.
+* Dev: Included jQuery UI and jQuery UI Datepicker in the driver panel.
+* Dev: Added a `delivery_date` column to the `lddfw_orders` table.
+* Dev: Implemented `lddfw_update_db_check` in the constructor for database version control.
+* Dev: Introduced new filters:
+  - `lddfw_driver_order_page_info`
+  - `lddfw_claim_orders_filter`
+  - `lddfw_driver_orders_date_time_filter`
+  - `lddfw_delivery_driver_metabox`
+
 
 == Upgrade Notice ==

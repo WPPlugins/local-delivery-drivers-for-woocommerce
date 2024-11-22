@@ -20,8 +20,7 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-class LDDFW_Store
-{
+class LDDFW_Store {
     /**
      * Function that return driver seller id.
      *
@@ -29,12 +28,11 @@ class LDDFW_Store
      * @since 1.6.0
      * @return string
      */
-    public function lddfw_get_driver_seller( $driver_id )
-    {
+    public function lddfw_get_driver_seller( $driver_id ) {
         $seller_id = '';
         return $seller_id;
     }
-    
+
     /**
      * Function that return order seller id.
      *
@@ -42,19 +40,16 @@ class LDDFW_Store
      * @param object $order order.
      * @return string
      */
-    public function lddfw_order_seller( $order, $all_sellers = false )
-    {
+    public function lddfw_order_seller( $order, $all_sellers = false ) {
         $result = '';
         $array = array();
-        global  $wpdb ;
+        global $wpdb;
         $order_id = $order->get_id();
         switch ( LDDFW_MULTIVENDOR ) {
             case 'dokan':
-                
                 if ( $all_sellers && $order->get_meta( 'has_sub_order' ) ) {
                     $sub_orders = dokan_get_suborder_ids_by( $order_id );
-                    
-                    if ( !empty($sub_orders) ) {
+                    if ( !empty( $sub_orders ) ) {
                         foreach ( $sub_orders as $sub_order ) {
                             $child_order = wc_get_order( $sub_order );
                             $vendor_id = $child_order->get_meta( '_dokan_vendor_id' );
@@ -64,18 +59,14 @@ class LDDFW_Store
                         }
                         $result = $array;
                     }
-                
                 } else {
                     // Return seller id.
                     $result = $order->get_meta( '_dokan_vendor_id' );
                 }
-                
                 break;
             case 'wcmp':
-                
                 if ( $all_sellers && $order->get_meta( 'has_wcmp_sub_order' ) ) {
                     $sub_orders = get_wcmp_suborders( $order_id, false, false );
-                    
                     if ( $sub_orders ) {
                         foreach ( $sub_orders as $sub_order ) {
                             $child_order = wc_get_order( $sub_order );
@@ -86,17 +77,14 @@ class LDDFW_Store
                         }
                         $result = $array;
                     }
-                
                 } else {
                     // Return seller id.
                     $result = $order->get_meta( '_vendor_id' );
                 }
-                
                 break;
             case 'wcfm':
-                $sellers = $wpdb->get_results( $wpdb->prepare( 'select vendor_id from ' . $wpdb->prefix . 'wcfm_marketplace_orders where order_id=%s', array( $order_id ) ) );
-                if ( !empty($sellers) ) {
-                    
+                $sellers = $wpdb->get_results( $wpdb->prepare( 'select vendor_id from ' . $wpdb->prefix . 'wcfm_marketplace_orders where order_id=%s', array($order_id) ) );
+                if ( !empty( $sellers ) ) {
                     if ( $all_sellers ) {
                         foreach ( $sellers as $seller ) {
                             $seller_id = $seller->vendor_id;
@@ -110,7 +98,6 @@ class LDDFW_Store
                         // Return first seller id.
                         $result = $sellers[0]->vendor_id;
                     }
-                
                 }
                 break;
             default:
@@ -119,15 +106,14 @@ class LDDFW_Store
         }
         return $result;
     }
-    
+
     /**
      * Pickup option.
      *
      * @param object $order order object.
      * @return statement
      */
-    public function get_pickup_type( $order )
-    {
+    public function get_pickup_type( $order ) {
         /**
          * Pickup option types:
          * store - store/vendor pickup location.
@@ -141,7 +127,7 @@ class LDDFW_Store
         }
         return $result;
     }
-    
+
     /**
      * Pickup phone.
      *
@@ -149,8 +135,7 @@ class LDDFW_Store
      * @param object $seller_id seller number.
      * @return statement
      */
-    public function get_pickup_phone( $order, $seller_id )
-    {
+    public function get_pickup_phone( $order, $seller_id ) {
         $phone = $this->lddfw_store_phone( $order, $seller_id );
         // Pickup phone filter.
         if ( has_filter( 'lddfw_pickup_phone' ) ) {
@@ -158,7 +143,7 @@ class LDDFW_Store
         }
         return $phone;
     }
-    
+
     /**
      * Pickup address.
      *
@@ -168,12 +153,11 @@ class LDDFW_Store
      * @param int    $seller_id seller id.
      * @return string
      */
-    public function lddfw_pickup_address( $format, $order, $seller_id )
-    {
+    public function lddfw_pickup_address( $format, $order, $seller_id ) {
         $address = $this->lddfw_store_address( $format );
         return $address;
     }
-    
+
     /**
      * Store phone.
      *
@@ -182,12 +166,11 @@ class LDDFW_Store
      * @param int    $seller_id seller id.
      * @return string
      */
-    public function lddfw_store_phone( $order, $seller_id )
-    {
+    public function lddfw_store_phone( $order, $seller_id ) {
         $store_phone = get_option( 'lddfw_dispatch_phone_number', '' );
         return $store_phone;
     }
-    
+
     /**
      * Store address.
      *
@@ -195,8 +178,7 @@ class LDDFW_Store
      * @param string $format address format.
      * @return string
      */
-    public function lddfw_store_address( $format )
-    {
+    public function lddfw_store_address( $format ) {
         // main store address.
         $store_address = get_option( 'woocommerce_store_address', '' );
         $store_address_2 = get_option( 'woocommerce_store_address_2', '' );
@@ -204,7 +186,6 @@ class LDDFW_Store
         $store_postcode = get_option( 'woocommerce_store_postcode', '' );
         $store_raw_country = get_option( 'woocommerce_default_country', '' );
         $split_country = explode( ':', $store_raw_country );
-        
         if ( false === strpos( $store_raw_country, ':' ) ) {
             $store_country = $split_country[0];
             $store_state = '';
@@ -212,7 +193,6 @@ class LDDFW_Store
             $store_country = $split_country[0];
             $store_state = $split_country[1];
         }
-        
         if ( '' !== $store_country ) {
             $store_country = WC()->countries->countries[$store_country];
         }

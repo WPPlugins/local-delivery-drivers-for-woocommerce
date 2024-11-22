@@ -18,8 +18,7 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-class LDDFW_Reports
-{
+class LDDFW_Reports {
     /**
      * Drivers status orders.
      *
@@ -29,41 +28,33 @@ class LDDFW_Reports
      * @since 1.1.0
      * @return html
      */
-    public function driver_status_orders( $driver_id, $status, $array )
-    {
+    public function driver_status_orders( $driver_id, $status, $array ) {
         $orders = 0;
         foreach ( $array as $row ) {
-            
             if ( '' === $driver_id ) {
-                
                 if ( $row->post_status === $status ) {
                     $orders = $row->orders;
                     break;
                 }
-            
             } else {
-                
                 if ( $row->post_status === $status && $driver_id === $row->driver_id ) {
                     $orders = $row->orders;
                     break;
                 }
-            
             }
-        
         }
         return $orders;
     }
-    
+
     /**
      * Drivers orders dashboard report.
      *
      * @since 1.1.0
      */
-    public function claim_orders_dashboard_report()
-    {
+    public function claim_orders_dashboard_report() {
         $orders = new LDDFW_Orders();
         $report_array = $orders->lddfw_claim_orders_dashboard_report_query();
-        echo  '<h2>' . esc_html( __( 'Orders without drivers', 'lddfw' ) ) . '</h2>
+        echo '<h2>' . esc_html( __( 'Orders without drivers', 'lddfw' ) ) . '</h2>
 		<table class="wp-list-table widefat fixed striped table-view-list posts">
 		<thead>
 			<tr>
@@ -75,26 +66,25 @@ class LDDFW_Reports
 				<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Total', 'lddfw' ) ) . '</td>
 			</tr>
 		</thead>
-		<tbody>' ;
+		<tbody>';
         $lddfw_driver_assigned_status = get_option( 'lddfw_driver_assigned_status', '' );
         $lddfw_out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
         $lddfw_failed_attempt_status = get_option( 'lddfw_failed_attempt_status', '' );
         $lddfw_delivered_status = get_option( 'lddfw_delivered_status', '' );
         // Get claim orders.
         $processing_status = '';
-        
-        if ( empty($report_array) && empty($processing_status) ) {
-            echo  '
+        if ( empty( $report_array ) && empty( $processing_status ) ) {
+            echo '
 		<tr>
 			<td colspan="6" class="lddfw-text-center">' . esc_html( __( 'No orders', 'lddfw' ) ) . '</td>
-		</tr>' ;
+		</tr>';
         } else {
             $out_for_delivery_orders = 0;
             $driver_assigned_orders = 0;
             $failed_attempt_orders = 0;
             $delivered_orders = 0;
             $total = 0;
-            echo  '
+            echo '
 				<tr>
 					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Ready for claim', 'lddfw' ) ) . '" >
 					<button type="button" class="toggle-row"><span class="screen-reader-text">Show more details</span></button>
@@ -105,23 +95,21 @@ class LDDFW_Reports
 					<td data-colname="' . esc_html( __( 'Delivered today', 'lddfw' ) ) . '" class="lddfw-text-center">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&lddfw_to_date=' . date_i18n( 'Y-m-d' ) . '&lddfw_from_date=' . date_i18n( 'Y-m-d' ) . '&post_type=shop_order&lddfw_orders_filter=-2">' . $delivered_orders . '</a>' ) . '</td>
 					<td data-colname="' . esc_html( __( 'Failed delivery', 'lddfw' ) ) . '" class="lddfw-text-center">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_failed_attempt_status' ) ) . '&post_type=shop_order&lddfw_orders_filter=-2">' . $failed_attempt_orders . '</a>' ) . '</td>
 					<td data-colname="' . esc_html( __( 'Total', 'lddfw' ) ) . '" class="lddfw-text-center">' . lddfw_admin_premium_feature( $total ) . '</td>
-				</tr>' ;
-            echo  '</tbody>' ;
+				</tr>';
+            echo '</tbody>';
         }
-        
-        echo  '</table>' ;
+        echo '</table>';
     }
-    
+
     /**
      * Drivers orders dashboard report.
      *
      * @since 1.1.0
      */
-    public function drivers_orders_dashboard_report()
-    {
+    public function drivers_orders_dashboard_report() {
         $orders = new LDDFW_Orders();
         $report_array = $orders->lddfw_drivers_orders_dashboard_report_query();
-        echo  '<h2>' . esc_html( __( 'Drivers orders', 'lddfw' ) ) . '</h2>
+        echo '<h2>' . esc_html( __( 'Drivers orders', 'lddfw' ) ) . '</h2>
 	<table class="wp-list-table widefat fixed striped table-view-list posts">
 	<thead>
 		<tr>
@@ -134,7 +122,7 @@ class LDDFW_Reports
 			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Total', 'lddfw' ) ) . '</td>
 		</tr>
 	</thead>
-	<tbody>' ;
+	<tbody>';
         $lddfw_driver_assigned_status = get_option( 'lddfw_driver_assigned_status', '' );
         $lddfw_out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
         $lddfw_failed_attempt_status = get_option( 'lddfw_failed_attempt_status', '' );
@@ -147,16 +135,14 @@ class LDDFW_Reports
         $total = 0;
         $driver_counter = 0;
         $sub_total = 0;
-        
-        if ( empty($report_array) ) {
-            echo  '
+        if ( empty( $report_array ) ) {
+            echo '
 		<tr>
 			<td colspan="7" class="lddfw-text-center">' . esc_html( __( 'No orders', 'lddfw' ) ) . '</td>
-		</tr>' ;
+		</tr>';
         } else {
             foreach ( $report_array as $row ) {
                 $driver_id = $row->driver_id;
-                
                 if ( $last_driver !== $driver_id ) {
                     ++$driver_counter;
                     $out_for_delivery_orders = '';
@@ -165,7 +151,7 @@ class LDDFW_Reports
                     $delivered_orders = '';
                     $phone = get_user_meta( $driver_id, 'billing_phone', true );
                     $last_driver = $driver_id;
-                    echo  '
+                    echo '
 				<tr>
 					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'lddfw' ) ) . '" >
 						<button type="button" class="toggle-row"><span class="screen-reader-text">Show more details</span></button>
@@ -177,23 +163,19 @@ class LDDFW_Reports
 					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Delivered today', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&lddfw_to_date=' . date_i18n( 'Y-m-d' ) . '&lddfw_from_date=' . date_i18n( 'Y-m-d' ) . '&post_type=shop_order&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . $delivered_orders . '</a>' ) . '</td>
 					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Failed delivery', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_failed_attempt_status' ) ) . '&post_type=shop_order&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . $failed_attempt_orders . '</a>' ) . '</td>
 					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Total', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( $sub_total ) . '</td>
-				</tr>' ;
+				</tr>';
                 }
-            
             }
         }
-        
-        echo  '</tbody>
+        echo '</tbody>
 		<tfoot>
-			<td class="title column-title has-row-actions column-primary">' . $driver_counter . ' ' ;
-        
+			<td class="title column-title has-row-actions column-primary">' . $driver_counter . ' ';
         if ( 1 < $driver_counter ) {
-            echo  esc_html( __( 'Drivers', 'lddfw' ) ) ;
+            echo esc_html( __( 'Drivers', 'lddfw' ) );
         } else {
-            echo  esc_html( __( 'Driver', 'lddfw' ) ) ;
+            echo esc_html( __( 'Driver', 'lddfw' ) );
         }
-        
-        echo  '</td>
+        echo '</td>
 			<td class="lddfw-text-center"> </td>
 			<td class="lddfw-text-center">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_driver_assigned_status' ) ) . '&post_type=shop_order&lddfw_orders_filter=-1">' . $driver_assigned_orders_total . '</a>' ) . '</td>
 			<td class="lddfw-text-center">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_out_for_delivery_status' ) ) . '&post_type=shop_order&lddfw_orders_filter=-1">' . $out_for_delivery_orders_total . '</a>' ) . '</td>
@@ -201,9 +183,9 @@ class LDDFW_Reports
 			<td class="lddfw-text-center">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_failed_attempt_status' ) ) . '&post_type=shop_order&lddfw_orders_filter=-1">' . $failed_attempt_orders_total . '</a>' ) . '</td>
 			<td class="lddfw-text-center">' . lddfw_admin_premium_feature( $total ) . '</td>
 		</tfoot>
-	</table>' ;
+	</table>';
     }
-    
+
     /**
      * Drivers refund query.
      *
@@ -214,14 +196,12 @@ class LDDFW_Reports
      * @since 1.1.2
      * @return html
      */
-    public function lddfw_drivers_refund_query( $fromdate, $todate, $driver_id = '' )
-    {
-        global  $wpdb ;
+    public function lddfw_drivers_refund_query( $fromdate, $todate, $driver_id = '' ) {
+        global $wpdb;
         $driver_query = '';
         if ( '' !== $driver_id ) {
-            $driver_query = $wpdb->prepare( 'pm.meta_value = %s and', array( $driver_id ) );
+            $driver_query = $wpdb->prepare( 'pm.meta_value = %s and', array($driver_id) );
         }
-        
         if ( lddfw_is_hpos_enabled() ) {
             // For HPOS-enabled environments.
             $query = $wpdb->get_results( $wpdb->prepare( 'SELECT om.meta_value as driver_id,
@@ -233,7 +213,7 @@ class LDDFW_Reports
 					LEFT JOIN ' . $wpdb->prefix . 'wc_orders_meta omr ON o2.id = omr.order_id AND omr.meta_key = \'_refund_amount\'
 					WHERE ' . $driver_query . ' o.status = %s AND CAST(om1.meta_value AS DATE) >= %s AND CAST(om1.meta_value AS DATE) <= %s
 					GROUP BY om.meta_value
-					ORDER BY om.meta_value', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+					ORDER BY om.meta_value', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
         } else {
             // For non-HPOS environments.
             $query = $wpdb->get_results( $wpdb->prepare( 'select pm.meta_value as driver_id,
@@ -246,13 +226,12 @@ class LDDFW_Reports
 				where ' . $driver_query . ' p.post_type=\'shop_order\' and
 				( p.post_status = %s and CAST( pm1.meta_value AS DATE ) >= %s and CAST( pm1.meta_value AS DATE ) <= %s )
 				group by pm.meta_value
-				order by pm.meta_value ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+				order by pm.meta_value ', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
             // db call ok; no-cache ok.
         }
-        
         return $query;
     }
-    
+
     /**
      * Drivers commissions query.
      *
@@ -262,14 +241,12 @@ class LDDFW_Reports
      * @since 1.1.2
      * @return html
      */
-    public function lddfw_drivers_commission_query( $fromdate, $todate, $driver_id = '' )
-    {
-        global  $wpdb ;
+    public function lddfw_drivers_commission_query( $fromdate, $todate, $driver_id = '' ) {
+        global $wpdb;
         $driver_query = '';
         if ( '' !== $driver_id ) {
-            $driver_query = $wpdb->prepare( ' AND driver_id = %d ', array( $driver_id ) );
+            $driver_query = $wpdb->prepare( ' AND driver_id = %d ', array($driver_id) );
         }
-        
         if ( lddfw_is_hpos_enabled() ) {
             // Query for HPOS-enabled environments.
             $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
@@ -284,7 +261,7 @@ class LDDFW_Reports
 					' . $driver_query . '
 					AND CAST(o.delivered_date AS DATE) BETWEEN %s AND %s
 					GROUP BY o.driver_id
-					ORDER BY o.driver_id', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+					ORDER BY o.driver_id', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
         } else {
             // For non-HPOS environments.
             $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
@@ -302,13 +279,12 @@ class LDDFW_Reports
 				AND CAST(delivered_date AS DATE) BETWEEN %s AND %s
 				GROUP BY driver_id
 				ORDER BY driver_id
-			    ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+			    ', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
             // db call ok; no-cache ok.
         }
-        
         return $query;
     }
-    
+
     /**
      * Drivers commissions query.
      *
@@ -318,14 +294,12 @@ class LDDFW_Reports
      * @since 1.1.2
      * @return html
      */
-    public function payment_methods_query( $fromdate, $todate, $driver_id = '' )
-    {
-        global  $wpdb ;
+    public function payment_methods_query( $fromdate, $todate, $driver_id = '' ) {
+        global $wpdb;
         $driver_query = '';
         if ( '' !== $driver_id ) {
-            $driver_query = $wpdb->prepare( ' AND driver_id = %d ', array( $driver_id ) );
+            $driver_query = $wpdb->prepare( ' AND driver_id = %d ', array($driver_id) );
         }
-        
         if ( lddfw_is_hpos_enabled() ) {
             // Adjusted query for HPOS-enabled environments.
             $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
@@ -341,7 +315,7 @@ class LDDFW_Reports
 					' . $driver_query . '
 					AND CAST(o.delivered_date AS DATE) BETWEEN %s AND %s
 					GROUP BY o.driver_id, om2.meta_value
-					ORDER BY o.driver_id, om2.meta_value', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+					ORDER BY o.driver_id, om2.meta_value', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
         } else {
             // Original query for non-HPOS environments.
             $query = $wpdb->get_results( $wpdb->prepare( 'SELECT 
@@ -357,20 +331,18 @@ class LDDFW_Reports
 				AND CAST(delivered_date AS DATE) BETWEEN %s AND %s
 				GROUP BY driver_id,order_payment_method
 				ORDER BY driver_id, order_payment_method
-			    ', array( get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate ) ) );
+			    ', array(get_option( 'lddfw_delivered_status', '' ), $fromdate, $todate) ) );
             // db call ok; no-cache ok.
         }
-        
         return $query;
     }
-    
+
     /**
      * Drivers commissions report.
      *
      * @since 1.1.0
      */
-    public function drivers_commissions_report()
-    {
+    public function drivers_commissions_report() {
         $currency_symbol = lddfw_currency_symbol();
         $lddfw_dates_range = ( isset( $_GET['lddfw_dates_range'] ) ? sanitize_text_field( wp_unslash( $_GET['lddfw_dates_range'] ) ) : 'today' );
         $lddfw_dates_range_from = ( isset( $_GET['lddfw_dates_range_from'] ) ? sanitize_text_field( wp_unslash( $_GET['lddfw_dates_range_from'] ) ) : date_i18n( 'Y-m-d' ) );
@@ -390,14 +362,13 @@ class LDDFW_Reports
         $payment_options = array();
         // Create array of payment methods from query.
         foreach ( $payments_report_array as $row ) {
-            // $order_payment_method = empty( $row->order_payment_method ) ? 'n/a' : $row->order_payment_method;
             $payment_method_id = $row->order_payment_method;
-            $payment_title = ( empty($gateways[$payment_method_id]->title) ? esc_attr( __( 'No payment', 'lddfw' ) ) : $gateways[$payment_method_id]->title );
+            $payment_title = ( empty( $gateways[$payment_method_id]->title ) ? esc_attr( __( 'No payment', 'lddfw' ) ) : $gateways[$payment_method_id]->title );
             if ( !in_array( $payment_method_id, $payment_options ) ) {
                 $payment_options[$payment_method_id] = $payment_title;
             }
         }
-        echo  '<h2>' . esc_html( __( 'Drivers commissions', 'lddfw' ) ) . '</h2>
+        echo '<h2>' . esc_html( __( 'Drivers commissions', 'lddfw' ) ) . '</h2>
 	<div id="lddfw_dates_range_wrap">
 		<form method="GET" action="">
 		<div id="lddfw_dates_range_select">' . esc_html( __( 'Dates', 'lddfw' ) ) . '
@@ -420,29 +391,27 @@ class LDDFW_Reports
 		</form>
 		<div style="margin-top: 6px;font-size: 16px;">' . esc_html( __( 'From', 'lddfw' ) ) . ' <b>' . date( lddfw_date_format( 'date' ), strtotime( $lddfw_dates_range_from ) ) . '</b> ' . esc_html( __( 'To', 'lddfw' ) ) . ' <b>' . date( lddfw_date_format( 'date' ), strtotime( $lddfw_dates_range_to ) ) . '</b></div>
 	</div>
-' ;
-        echo  '
+';
+        echo '
 	<table class="wp-list-table widefat fixed striped table-view-list posts">
 	<thead>
 		<tr>
 			<th class="manage-column column-primary ">' . esc_html( __( 'Drivers', 'lddfw' ) ) . '</td>
-			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Orders', 'lddfw' ) ) . '</td>' ;
+			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Orders', 'lddfw' ) ) . '</td>';
         $coulmn_counter = 0;
         foreach ( $payment_options as $payment_id => $payment_name ) {
-            
             if ( '' !== $payment_name ) {
-                echo  '<th class="manage-column column-primary lddfw-text-center">' . esc_html( $payment_name ) . '</td>' ;
+                echo '<th class="manage-column column-primary lddfw-text-center">' . esc_html( $payment_name ) . '</td>';
                 $coulmn_counter++;
             }
-        
         }
-        echo  '
+        echo '
 			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Orders Total', 'lddfw' ) ) . '</td>
 			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Shipping Total', 'lddfw' ) ) . '</td>
 			<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Commission', 'lddfw' ) ) . '</td>
 		</tr>
 	</thead>
-	<tbody>' ;
+	<tbody>';
         $last_driver = '';
         $commission = 0;
         $orders_price = 0;
@@ -454,122 +423,109 @@ class LDDFW_Reports
         $orders_total = 0;
         $shipping_total = 0;
         $total_payments_array = array();
-        
-        if ( empty($report_array) ) {
-            echo  '
+        if ( empty( $report_array ) ) {
+            echo '
 		<tr>
 			<td colspan="' . esc_attr( $coulmn_counter + 5 ) . '" class="lddfw-text-center">' . esc_html( __( 'No orders', 'lddfw' ) ) . '</td>
-		</tr>' ;
+		</tr>';
         } else {
             foreach ( $report_array as $row ) {
                 $driver_id = $row->driver_id;
-                
                 if ( $last_driver !== $driver_id ) {
                     $driver = get_userdata( $driver_id );
-                    $driver_name = ( !empty($driver) ? $driver->display_name : '' );
+                    $driver_name = ( !empty( $driver ) ? $driver->display_name : '' );
                     ++$driver_counter;
                     $last_driver = $driver_id;
-                    echo  '
+                    echo '
 				<tr>
 					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'lddfw' ) ) . '" >' . $driver_name . '<button type="button" class="toggle-row"><span class="screen-reader-text">Show more details</span></button></td>
-					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . $orders_counter . '</a>' ) . '</td>' ;
+					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . $orders_counter . '</a>' ) . '</td>';
                     foreach ( $payment_options as $payment_id => $payment_name ) {
-                        echo  '<td class="manage-column column-primary lddfw-text-center">' ;
-                        if ( !empty($payments_report_array) ) {
+                        echo '<td class="manage-column column-primary lddfw-text-center">';
+                        if ( !empty( $payments_report_array ) ) {
                             foreach ( $payments_report_array as $payment_row ) {
-                                
                                 if ( $payment_row->driver_id === $driver_id && $payment_row->order_payment_method === $payment_id ) {
-                                    echo  lddfw_admin_premium_feature( wc_price( $payment_row->orders_total ) ) ;
-                                    
+                                    echo lddfw_admin_premium_feature( wc_price( $payment_row->orders_total ) );
                                     if ( array_key_exists( $payment_id, $total_payments_array ) ) {
                                         $total_payments_array[$payment_id] += $payment_row->orders_total;
                                     } else {
                                         $total_payments_array[$payment_id] = $payment_row->orders_total;
                                     }
-                                    
                                     break;
                                 }
-                            
                             }
                         }
-                        echo  '</td>' ;
+                        echo '</td>';
                     }
-                    echo  '
+                    echo '
 					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders Price', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . wc_price( $orders_price ) . '</a>' ) . '</td>
 					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Shipping Price', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . wc_price( $shipping_price ) . '</a>' ) . '</td>
 					<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Commission', 'lddfw' ) ) . '" >' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=' . esc_attr( $driver_id ) . '">' . wc_price( $commission ) . '</a>' ) . '</td>
-				</tr>' ;
+				</tr>';
                 }
-            
             }
         }
-        
-        echo  '</tbody>' ;
-        
+        echo '</tbody>';
         if ( function_exists( 'wc_price' ) ) {
-            echo  '<tfoot>
+            echo '<tfoot>
 			<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'lddfw' ) ) . '" >' . $driver_counter . ' ' . esc_html( __( 'Drivers', 'lddfw' ) ) . '</td>
-			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . $orders_counter_total . '</a>' ) . '</td>' ;
+			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . $orders_counter_total . '</a>' ) . '</td>';
             foreach ( $payment_options as $payment_id => $payment_name ) {
-                echo  '<td class="lddfw-text-center">' ;
-                if ( !empty($total_payments_array[$payment_id]) ) {
-                    echo  lddfw_admin_premium_feature( wc_price( $total_payments_array[$payment_id] ) ) ;
+                echo '<td class="lddfw-text-center">';
+                if ( !empty( $total_payments_array[$payment_id] ) ) {
+                    echo lddfw_admin_premium_feature( wc_price( $total_payments_array[$payment_id] ) );
                 }
-                echo  '</td>' ;
+                echo '</td>';
             }
-            echo  '
+            echo '
 			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Orders Price', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . wc_price( $orders_total ) . '</a>' ) . '</td>
 			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Shipping Price', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . wc_price( $shipping_total ) . '</a>' ) . '</td>
 			<td class="lddfw-text-center" data-colname="' . esc_html( __( 'Commission', 'lddfw' ) ) . '">' . lddfw_admin_premium_feature( '<a href="edit.php?post_status=' . esc_attr( get_option( 'lddfw_delivered_status' ) ) . '&post_type=shop_order&lddfw_from_date=' . $lddfw_dates_range_from . '&lddfw_to_date=' . $lddfw_dates_range_to . '&lddfw_orders_filter=-1">' . wc_price( $commission_total ) . '</a>' ) . '</td>
-		</tfoot>' ;
+		</tfoot>';
         }
-        
-        echo  '</table>' ;
+        echo '</table>';
     }
-    
+
     /**
      * Admin dashboard screen.
      *
      * @since 1.1.0
      */
-    public function screen_dashboard()
-    {
-        echo  '<div class="wrap">
+    public function screen_dashboard() {
+        echo '<div class="wrap">
 		<h1 class="wp-heading-inline">' . esc_html( __( 'Dashboard', 'lddfw' ) ) . '</h1>
 		  ' . LDDFW_Admin::lddfw_admin_plugin_bar() . '
-		  <hr class="wp-header-end">' ;
-        echo  $this->drivers_orders_dashboard_report() ;
-        echo  $this->claim_orders_dashboard_report() ;
-        echo  $this->drivers_dashboard_report() ;
-        echo  '
-		</div>' ;
+		  <hr class="wp-header-end">';
+        echo $this->drivers_orders_dashboard_report();
+        echo $this->claim_orders_dashboard_report();
+        echo $this->drivers_dashboard_report();
+        echo '
+		</div>';
     }
-    
+
     /**
      * Admin report screen.
      *
      * @since 1.1.0
      */
-    public function screen_reports()
-    {
-        echo  '<div class="wrap">
+    public function screen_reports() {
+        echo '<div class="wrap">
 		<h1 class="wp-heading-inline">' . esc_html( __( 'Reports', 'lddfw' ) ) . '</h1>
 		  ' . LDDFW_Admin::lddfw_admin_plugin_bar() . '
-		  <hr class="wp-header-end">' ;
-        echo  $this->drivers_commissions_report() ;
-        echo  '
-		</div>' ;
+		  <hr class="wp-header-end">';
+        echo $this->drivers_commissions_report();
+        echo '
+		</div>';
     }
-    
+
     /**
      * Drivers dashboard report.
      *
      * @since 1.1.0
      */
-    public function drivers_dashboard_report()
-    {
+    public function drivers_dashboard_report() {
         $drivers = LDDFW_Driver::lddfw_get_drivers();
-        echo  '
+        echo '
 		<h2 style="margin-bottom: 0px;margin-top: 28px;">' . esc_html( __( 'Active drivers', 'lddfw' ) ) . '
 		<a href="user-new.php" class="page-title-action" >' . esc_html( __( 'Add new driver', 'lddfw' ) ) . '</a>
 		</h2>
@@ -587,14 +543,13 @@ class LDDFW_Reports
 				<th class="manage-column column-primary lddfw-text-center">' . esc_html( __( 'Claim orders', 'lddfw' ) ) . '</td>
 			</tr>
 		</thead>
-		<tbody>' ;
+		<tbody>';
         $total_driver = 0;
-        
-        if ( empty($drivers) ) {
-            echo  '
+        if ( empty( $drivers ) ) {
+            echo '
 			<tr>
 				<td colspan="6" class="lddfw-text-center">' . esc_html( __( 'No drivers', 'lddfw' ) ) . '</td>
-			</tr>' ;
+			</tr>';
         } else {
             foreach ( $drivers as $driver ) {
                 /**
@@ -603,13 +558,10 @@ class LDDFW_Reports
                 $driver_id = $driver->ID;
                 $lddfw_driver_account = get_user_meta( $driver_id, 'lddfw_driver_account', true );
                 // Activate exiting drivers account that added before version 1.1.0.
-                
                 if ( '' === $lddfw_driver_account ) {
                     update_user_meta( $driver_id, 'lddfw_driver_account', '1' );
                     $lddfw_driver_account = get_user_meta( $driver_id, 'lddfw_driver_account', true );
                 }
-                
-                
                 if ( '1' === $lddfw_driver_account ) {
                     $email = $driver->user_email;
                     $full_name = $driver->display_name;
@@ -639,7 +591,7 @@ class LDDFW_Reports
                         $billing_address = $billing_address . ', ' . $billing_city;
                     }
                     $total_driver++;
-                    echo  '
+                    echo '
 				<tr>
 					<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html( __( 'Driver', 'lddfw' ) ) . '" >
 						<button type="button" class="toggle-row"><span class="screen-reader-text">Show more details</span></button>
@@ -650,31 +602,27 @@ class LDDFW_Reports
 					<td data-colname="' . esc_html( __( 'Address', 'lddfw' ) ) . '">' . $billing_address . '</td>
 					<td data-colname="' . esc_html( __( 'Availability', 'lddfw' ) ) . '" class="lddfw-text-center">' . lddfw_admin_premium_feature( $availability_icon ) . '</td>
 					<td data-colname="' . esc_html( __( 'Claim orders', 'lddfw' ) ) . '" class="lddfw-text-center">' . lddfw_admin_premium_feature( $driver_claim_icon ) . '</td>
-				</tr>' ;
+				</tr>';
                 }
-            
             }
         }
-        
-        echo  '</tbody>
+        echo '</tbody>
 				<tfoot>
-					<td class="title column-title has-row-actions column-primary">' . $total_driver . ' ' ;
-        
+					<td class="title column-title has-row-actions column-primary">' . $total_driver . ' ';
         if ( 1 < $total_driver ) {
-            echo  esc_html( __( 'Drivers', 'lddfw' ) ) ;
+            echo esc_html( __( 'Drivers', 'lddfw' ) );
         } else {
-            echo  esc_html( __( 'Driver', 'lddfw' ) ) ;
+            echo esc_html( __( 'Driver', 'lddfw' ) );
         }
-        
-        echo  '</td>
+        echo '</td>
 					<td></td>
 					<td></td>
 					<td></td>
 					<td class = "lddfw-text-center">' . lddfw_admin_premium_feature( '<span id="lddfw_available_counter"></span> ' . esc_html( __( 'Availables', 'lddfw' ) ) . ' |  <span id="lddfw_unavailable_counter"></span> ' . esc_html( __( 'Unavailables', 'lddfw' ) ) ) . '</td>
 					<td class = "lddfw-text-center">' . lddfw_admin_premium_feature( '<span id="lddfw_claim_counter"></span> ' . esc_html( __( 'Can claim', 'lddfw' ) ) . ' | <span id="lddfw_unclaim_counter"></span> ' . esc_html( __( 'Can\'t claim', 'lddfw' ) ) ) . '</td>
 				</tfoot>
-			</table>' ;
-        echo  '<div class="driver_app">
+			</table>';
+        echo '<div class="driver_app">
 					<img alt="' . esc_attr( 'Drivers app', 'lddfw' ) . '" title="' . esc_attr( 'Drivers app', 'lddfw' ) . '" src="' . esc_attr( plugins_url() . '/' . LDDFW_FOLDER . '/public/images/drivers_app.png?ver=' . LDDFW_VERSION ) . '">
 					<p>
 						<b><a target="_blank" href="' . lddfw_drivers_page_url( '' ) . '">' . lddfw_drivers_page_url( '' ) . '</a></b><br>' . sprintf( esc_html( __( 'The link above is the delivery driver\'s Mobile-Friendly panel URL. %1$s The delivery drivers can access it from their mobile phones. %2$s', 'lddfw' ) ), '<br>', '<br>' ) . sprintf(
@@ -685,7 +633,7 @@ class LDDFW_Reports
         ) . '
 		 			</p>
 				</div>
-				' ;
+				';
     }
 
 }

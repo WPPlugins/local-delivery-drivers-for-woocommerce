@@ -35,7 +35,6 @@ if ( 'logout' === $lddfw_screen ) {
 /**
  * Check if user is logged in.
 */
-
 if ( !is_user_logged_in() ) {
     $lddfw_content = $lddfw_screens->lddfw_home();
 } else {
@@ -43,9 +42,8 @@ if ( !is_user_logged_in() ) {
     $lddfw_user = wp_get_current_user();
     $lddfw_driver_id = $lddfw_user->ID;
     // Get user on network.
-    $lddfw_user = new WP_User( $lddfw_driver_id, '', get_current_blog_id() );
+    $lddfw_user = new WP_User($lddfw_driver_id, '', get_current_blog_id());
     $lddfw_driver_account = get_user_meta( $lddfw_driver_id, 'lddfw_driver_account', true );
-    
     if ( !in_array( 'driver', (array) $lddfw_user->roles, true ) || '1' !== $lddfw_driver_account ) {
         // LDDFW_Login::lddfw_logout();
         // User is not a delivery driver.
@@ -73,10 +71,9 @@ if ( !is_user_logged_in() ) {
         $lddfw_driver_assigned_status_name = esc_html( __( 'Driver assigned', 'lddfw' ) );
         $lddfw_out_for_delivery_status_name = esc_html( __( 'Out for delivery', 'lddfw' ) );
         $lddfw_failed_attempt_status_name = esc_html( __( 'Failed delivery', 'lddfw' ) );
-        
         if ( function_exists( 'wc_get_order_statuses' ) ) {
             $result = wc_get_order_statuses();
-            if ( !empty($result) ) {
+            if ( !empty( $result ) ) {
                 foreach ( $result as $key => $status ) {
                     switch ( $key ) {
                         case get_option( 'lddfw_out_for_delivery_status' ):
@@ -98,7 +95,6 @@ if ( !is_user_logged_in() ) {
                 }
             }
         }
-        
         foreach ( $lddfw_array as $row ) {
             switch ( $row->post_status ) {
                 case get_option( 'lddfw_out_for_delivery_status' ):
@@ -140,16 +136,14 @@ if ( !is_user_logged_in() ) {
             $lddfw_content = $lddfw_screens->lddfw_order_screen( $lddfw_driver_id );
         }
     }
-
 }
-
 /**
  * Register scripts and css files
  */
 wp_register_script(
     'lddfw-jquery-validate',
     plugin_dir_url( __FILE__ ) . 'public/js/jquery.validate.min.js',
-    array( 'jquery', 'jquery-ui-core' ),
+    array('jquery', 'jquery-ui-core', 'jquery-ui-datepicker'),
     LDDFW_VERSION,
     true
 );
@@ -166,6 +160,13 @@ wp_register_script(
     array(),
     LDDFW_VERSION,
     false
+);
+wp_register_style(
+    'lddfw-jquery-ui',
+    plugin_dir_url( __FILE__ ) . 'admin/css/jquery-ui.css',
+    array(),
+    LDDFW_VERSION,
+    'all'
 );
 wp_register_style(
     'lddfw-bootstrap',
@@ -193,17 +194,21 @@ wp_register_style(
 <html>
 <head>
 <?php 
-echo  '<title>' . esc_js( __( 'Delivery Driver', 'lddfw' ) ) . '</title>' ;
+echo '<title>' . esc_js( __( 'Delivery Driver', 'lddfw' ) ) . '</title>';
 ?>
 <meta name="robots" content="noindex" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="icon" href="<?php 
-echo  get_site_icon_url( 32, esc_url( plugin_dir_url( __FILE__ ) . 'public/images/favicon-32x32.png?ver=' . LDDFW_VERSION ) ) ;
+echo get_site_icon_url( 32, esc_url( plugin_dir_url( __FILE__ ) . 'public/images/favicon-32x32.png?ver=' . LDDFW_VERSION ) );
 ?>" >
 <?php 
-wp_print_styles( array( 'lddfw-fonts', 'lddfw-bootstrap', 'lddfw-public' ) );
-
+wp_print_styles( array(
+    'lddfw-jquery-ui',
+    'lddfw-fonts',
+    'lddfw-bootstrap',
+    'lddfw-public'
+) );
 if ( is_rtl() === true ) {
     wp_register_style(
         'lddfw-public-rtl',
@@ -212,11 +217,10 @@ if ( is_rtl() === true ) {
         LDDFW_VERSION,
         'all'
     );
-    wp_print_styles( array( 'lddfw-public-rtl' ) );
+    wp_print_styles( array('lddfw-public-rtl') );
 }
-
-wp_print_scripts( array( 'lddfw-jquery-validate' ) );
-echo  '<script>
+wp_print_scripts( array('lddfw-jquery-validate') );
+echo '<script>
 	var lddfw_driver_id = "' . esc_js( $lddfw_driver_id ) . '";
 	var lddfw_ajax_url = "' . esc_url( admin_url( 'admin-ajax.php' ) ) . '";
 	var lddfw_confirm_text = "' . esc_js( __( 'Are you sure?', 'lddfw' ) ) . '";
@@ -227,15 +231,15 @@ echo  '<script>
 	var lddfw_dates = "' . esc_js( $lddfw_dates ) . '";
 	let lddfw_tracking_status = "' . esc_js( $lddfw_tracking_status ) . '";
 	const lddfw_map_language = "' . esc_js( lddfw_get_map_language() ) . '";
-	let lddfw_map_center = "' . esc_js( lddfw_get_map_center( '', '' ) ) . '";' ;
-echo  '
-</script>' ;
+	let lddfw_map_center = "' . esc_js( lddfw_get_map_center( '', '' ) ) . '";';
+echo '
+</script>';
 ?>
 
 
 </head>
 <body class="<?php 
-echo  esc_attr( lddfw_get_app_mode( $lddfw_driver_id ) ) ;
+echo esc_attr( lddfw_get_app_mode( $lddfw_driver_id ) );
 ?>">
 <div id="lddfw_loader" style="display:none">
 	<div class="contanier">
@@ -243,19 +247,17 @@ echo  esc_attr( lddfw_get_app_mode( $lddfw_driver_id ) ) ;
 	</div>
 </div>
 <div id="lddfw_page" class="<?php 
-echo  $lddfw_screen ;
+echo $lddfw_screen;
 ?>" ><?php 
-echo  $lddfw_content ;
+echo $lddfw_content;
 ?></div>
 <?php 
 // Print scripts.
-
 if ( lddfw_is_free() ) {
-    wp_print_scripts( array( 'lddfw-bootstrap', 'lddfw-public' ) );
+    wp_print_scripts( array('lddfw-bootstrap', 'lddfw-public') );
 } else {
-    wp_print_scripts( array( 'lddfw-bootstrap', 'lddfw-signature', 'lddfw-public' ) );
+    wp_print_scripts( array('lddfw-bootstrap', 'lddfw-signature', 'lddfw-public') );
 }
-
 ?>
 
 </body>

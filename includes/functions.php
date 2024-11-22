@@ -1,6 +1,6 @@
 <?php
 
-use  Automattic\WooCommerce\Utilities\OrderUtil ;
+use Automattic\WooCommerce\Utilities\OrderUtil;
 /**
  * Update post meta.
  *
@@ -11,19 +11,16 @@ function lddfw_update_post_meta(
     $key,
     $value,
     $save = false
-)
-{
-    if ( empty($order) ) {
+) {
+    if ( empty( $order ) ) {
         $order = wc_get_order( $order_id );
     }
-    
     if ( $order ) {
         $order->update_meta_data( $key, $value );
         if ( $save ) {
             $order->save();
         }
     }
-    
     lddfw_update_sync_order( $order_id, $key, $value );
 }
 
@@ -32,17 +29,14 @@ function lddfw_update_post_meta(
  *
  * @return void
  */
-function lddfw_delete_post_meta( $order_id, $key, $save = false )
-{
+function lddfw_delete_post_meta(  $order_id, $key, $save = false  ) {
     $order = wc_get_order( $order_id );
-    
     if ( $order ) {
         $order->delete_meta_data( $key );
         if ( $save ) {
             $order->save();
         }
     }
-    
     lddfw_update_sync_order( $order_id, $key, '0' );
 }
 
@@ -52,9 +46,8 @@ function lddfw_delete_post_meta( $order_id, $key, $save = false )
  * @global object $wpdb
  * @param type $order_id
  */
-function lddfw_update_sync_order( $order_id, $key, $value )
-{
-    global  $wpdb ;
+function lddfw_update_sync_order(  $order_id, $key, $value  ) {
+    global $wpdb;
     $column = '';
     switch ( $key ) {
         case 'lddfw_order_sort':
@@ -73,7 +66,6 @@ function lddfw_update_sync_order( $order_id, $key, $value )
             $column = 'order_refund_amount';
             break;
     }
-    
     if ( '' !== $column ) {
         if ( !lddfw_is_order_already_exists( $order_id ) ) {
             lddfw_insert_orderid_to_sync_order( $order_id );
@@ -83,7 +75,6 @@ function lddfw_update_sync_order( $order_id, $key, $value )
 			SET ' . $column . ' = %s
 			WHERE order_id = %s', $value, $order_id ) );
     }
-
 }
 
 /**
@@ -92,13 +83,12 @@ function lddfw_update_sync_order( $order_id, $key, $value )
  * @global object $wpdb
  * @param type $order_id
  */
-function lddfw_update_all_sync_order( $order )
-{
-    global  $wpdb ;
+function lddfw_update_all_sync_order(  $order  ) {
+    global $wpdb;
     $table_name = $wpdb->prefix . 'lddfw_orders';
     $store = new LDDFW_Store();
     $seller_id = $store->lddfw_order_seller( $order );
-    $city = ( !empty($order->get_shipping_city()) ? $order->get_shipping_city() : $order->get_billing_city() );
+    $city = ( !empty( $order->get_shipping_city() ) ? $order->get_shipping_city() : $order->get_billing_city() );
     $refund = $order->get_total_refunded();
     $wpdb->query( $wpdb->prepare(
         'UPDATE ' . $table_name . '
@@ -112,7 +102,8 @@ function lddfw_update_all_sync_order( $order )
 			order_refund_amount = %f,
 			order_shipping_amount = %f,
 			order_shipping_city = %s,
-			order_payment_method = %s
+			order_payment_method = %s,
+			delivery_date = %s
 	 WHERE order_id = %s',
         $order->get_meta( 'lddfw_driverid' ),
         $seller_id,
@@ -124,6 +115,7 @@ function lddfw_update_all_sync_order( $order )
         $order->get_shipping_total(),
         $city,
         $order->get_payment_method(),
+        $order->get_meta( '_lddfw_delivery_date' ),
         $order->get_id()
     ) );
 }
@@ -133,11 +125,9 @@ function lddfw_update_all_sync_order( $order )
  *
  * @param int $post_id
  */
-function lddfw_admin_on_delete_order( $post_id )
-{
+function lddfw_admin_on_delete_order(  $post_id  ) {
     // Check if the post is a 'shop_order' type using a utility method.
     // Make sure OrderUtil::get_order_type() is compatible with HPOS or adjust accordingly.
-    
     if ( 'shop_order' === OrderUtil::get_order_type( $post_id ) ) {
         // Delete the main order sync data.
         lddfw_delete_sync_order( $post_id );
@@ -147,14 +137,13 @@ function lddfw_admin_on_delete_order( $post_id )
             'return' => 'objects',
         ) );
         // Check if there are any sub-orders and iterate over them if there are.
-        if ( !empty($sub_orders) ) {
+        if ( !empty( $sub_orders ) ) {
             foreach ( $sub_orders as $order ) {
                 // Assuming lddfw_delete_sync_order accepts the order ID and works with HPOS.
                 lddfw_delete_sync_order( $order->get_id() );
             }
         }
     }
-
 }
 
 /**
@@ -163,9 +152,8 @@ function lddfw_admin_on_delete_order( $post_id )
  * @global object $wpdb
  * @param type $order_id
  */
-function lddfw_delete_sync_order( $order_id )
-{
-    global  $wpdb ;
+function lddfw_delete_sync_order(  $order_id  ) {
+    global $wpdb;
     $wpdb->delete( $wpdb->prefix . 'lddfw_orders', array(
         'order_id' => $order_id,
     ) );
@@ -177,16 +165,13 @@ function lddfw_delete_sync_order( $order_id )
  * @global object $wpdb
  * @param type $order_id
  */
-function lddfw_insert_sync_order_by_id( $order_id )
-{
-    global  $wpdb ;
+function lddfw_insert_sync_order_by_id(  $order_id  ) {
+    global $wpdb;
     $order = wc_get_order( $order_id );
-    
     if ( lddfw_is_order_already_exists( $order_id ) ) {
         lddfw_update_all_sync_order( $order );
         return;
     }
-    
     lddfw_insert_sync_order( $order );
 }
 
@@ -197,9 +182,8 @@ function lddfw_insert_sync_order_by_id( $order_id )
  *
  * @return boolean
  */
-function lddfw_is_order_already_exists( $id )
-{
-    global  $wpdb ;
+function lddfw_is_order_already_exists(  $id  ) {
+    global $wpdb;
     if ( !$id || !is_numeric( $id ) ) {
         return false;
     }
@@ -213,13 +197,12 @@ function lddfw_is_order_already_exists( $id )
  * @global object $wpdb
  * @param type $order_id
  */
-function lddfw_insert_orderid_to_sync_order( $order_id )
-{
-    global  $wpdb ;
+function lddfw_insert_orderid_to_sync_order(  $order_id  ) {
+    global $wpdb;
     $table_name = $wpdb->prefix . 'lddfw_orders';
     $wpdb->insert( $table_name, array(
         'order_id' => $order_id,
-    ), array( '%d' ) );
+    ), array('%d') );
 }
 
 /**
@@ -228,14 +211,13 @@ function lddfw_insert_orderid_to_sync_order( $order_id )
  * @global object $wpdb
  * @param type $order_id
  */
-function lddfw_insert_sync_order( $order )
-{
-    global  $wpdb ;
+function lddfw_insert_sync_order(  $order  ) {
+    global $wpdb;
     $table_name = $wpdb->prefix . 'lddfw_orders';
     $store = new LDDFW_Store();
     $seller_id = $store->lddfw_order_seller( $order );
-    $city = ( !empty($order->get_shipping_city()) ? $order->get_shipping_city() : $order->get_billing_city() );
-    $order_date = ( !empty($order->get_date_created()) ? $order->get_date_created()->format( 'Y-m-d H:i:s' ) : '' );
+    $city = ( !empty( $order->get_shipping_city() ) ? $order->get_shipping_city() : $order->get_billing_city() );
+    $order_date = ( !empty( $order->get_date_created() ) ? $order->get_date_created()->format( 'Y-m-d H:i:s' ) : '' );
     $order_status = $order->get_status();
     // Make sure order status contains "wc-" prefix.
     if ( stripos( $order_status, 'wc-' ) === false ) {
@@ -255,6 +237,7 @@ function lddfw_insert_sync_order( $order )
         'order_shipping_amount' => $order->get_shipping_total(),
         'order_shipping_city'   => $city,
         'order_payment_method'  => $order->get_payment_method(),
+        'delivery_date'         => $order->get_meta( '_lddfw_delivery_date' ),
     ), array(
         '%d',
         '%d',
@@ -266,6 +249,7 @@ function lddfw_insert_sync_order( $order )
         '%f',
         '%f',
         '%s',
+        '%s',
         '%s'
     ) );
 }
@@ -275,10 +259,8 @@ function lddfw_insert_sync_order( $order )
  *
  * @return void
  */
-function lddfw_create_drivers_panel_page()
-{
+function lddfw_create_drivers_panel_page() {
     // Create drivers panel page for the first activation.
-    
     if ( !get_option( 'lddfw_delivery_drivers_page', false ) ) {
         $array = array(
             'post_title'     => 'Delivery Driver App',
@@ -291,7 +273,6 @@ function lddfw_create_drivers_panel_page()
         $page_id = wp_insert_post( $array );
         update_option( 'lddfw_delivery_drivers_page', $page_id );
     }
-
 }
 
 /**
@@ -299,9 +280,8 @@ function lddfw_create_drivers_panel_page()
  *
  * @return void
  */
-function lddfw_create_sync_table()
-{
-    global  $wpdb ;
+function lddfw_create_sync_table() {
+    global $wpdb;
     include_once ABSPATH . 'wp-admin/includes/upgrade.php';
     $sql = 'CREATE TABLE IF NOT EXISTS ' . $wpdb->prefix . 'lddfw_orders (
           id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -316,6 +296,7 @@ function lddfw_create_sync_table()
 		  driver_commission decimal(19,4) DEFAULT 0,
 		  delivered_date varchar(50) DEFAULT NULL,
 		  order_payment_method varchar(200) DEFAULT NULL,
+		  delivery_date varchar(50) DEFAULT NULL,
           PRIMARY KEY (id),
           KEY order_id (order_id),
           KEY driver_id (driver_id)
@@ -323,8 +304,13 @@ function lddfw_create_sync_table()
     dbDelta( $sql );
     // Add order payment method column.
     $row = $wpdb->get_results( "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS\r\n\tWHERE table_name = '" . $wpdb->prefix . "lddfw_orders' AND column_name = 'order_payment_method'" );
-    if ( empty($row) ) {
+    if ( empty( $row ) ) {
         $wpdb->query( 'ALTER TABLE ' . $wpdb->prefix . 'lddfw_orders ADD order_payment_method varchar(200) DEFAULT NULL' );
+    }
+    // Add order delivery_date column.
+    $row = $wpdb->get_results( "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS\r\n\tWHERE table_name = '" . $wpdb->prefix . "lddfw_orders' AND column_name = 'delivery_date'" );
+    if ( empty( $row ) ) {
+        $wpdb->query( 'ALTER TABLE ' . $wpdb->prefix . 'lddfw_orders ADD delivery_date varchar(50) DEFAULT NULL' );
     }
 }
 
@@ -333,14 +319,11 @@ function lddfw_create_sync_table()
  *
  * @return void
  */
-function lddfw_update_db_check()
-{
-    
-    if ( '2' === get_option( 'lddfw_sync_table', '' ) || '' === get_option( 'lddfw_sync_table', '' ) ) {
+function lddfw_update_db_check() {
+    if ( '3' === get_option( 'lddfw_sync_table', '' ) || '2' === get_option( 'lddfw_sync_table', '' ) || '' === get_option( 'lddfw_sync_table', '' ) ) {
         lddfw_create_sync_table();
         lddfw_sync_table();
     }
-
 }
 
 /**
@@ -348,19 +331,16 @@ function lddfw_update_db_check()
  *
  * @return void
  */
-function lddfw_sync_table()
-{
-    global  $wpdb ;
+function lddfw_sync_table() {
+    global $wpdb;
     // If plugin has been upgraded we sync table once.
     // If lddfw_sync_table is empty we truncate the table.
     if ( '' === get_option( 'lddfw_sync_table', '' ) ) {
         $wpdb->query( "TRUNCATE TABLE {$wpdb->prefix}lddfw_orders" );
     }
     // If lddfw_sync_table is empty sync all data.
-    
     if ( '' === get_option( 'lddfw_sync_table', '' ) ) {
         // Sync plugin data.
-        
         if ( lddfw_is_hpos_enabled() ) {
             // Query adapted for HPOS-enabled environments.
             $wpdb->query( '
@@ -404,7 +384,6 @@ function lddfw_sync_table()
 				left join ' . $wpdb->prefix . 'postmeta pm4 on p.ID = pm4.post_id and pm4.meta_key = \'lddfw_order_sort\'
 				group by p.ID' );
         }
-        
         // Remove duplicate orders.
         $wpdb->query( 'delete t1 from ' . $wpdb->prefix . 'lddfw_orders t1
 				INNER JOIN ' . $wpdb->prefix . 'lddfw_orders t2
@@ -412,7 +391,6 @@ function lddfw_sync_table()
     			t1.id < t2.id AND
     			t1.order_id = t2.order_id' );
         // Sync order data.
-        
         if ( lddfw_is_hpos_enabled() ) {
             // Query adapted for HPOS-enabled environments.
             $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o 
@@ -438,8 +416,6 @@ function lddfw_sync_table()
 				o.order_refund_amount   = IFNULL ( pm6.meta_value , 0)
 				' );
         }
-        
-        
         if ( lddfw_is_hpos_enabled() ) {
             // Sync order shipping cities.
             $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
@@ -457,8 +433,6 @@ function lddfw_sync_table()
 						o.order_shipping_city = CASE WHEN pm4.meta_value = \'\' Or pm4.meta_value IS NULL THEN pm5.meta_value else pm4.meta_value END
 						' );
         }
-        
-        
         if ( lddfw_is_hpos_enabled() ) {
             // Sync seller.
             switch ( LDDFW_MULTIVENDOR ) {
@@ -504,15 +478,11 @@ function lddfw_sync_table()
                     break;
             }
         }
-        
         // Add option that sync table has been synced.
         update_option( 'lddfw_sync_table', '2' );
     }
-    
     // If lddfw_sync_table = 2 then sync payment method.
-    
     if ( '2' === get_option( 'lddfw_sync_table', '' ) ) {
-        
         if ( lddfw_is_hpos_enabled() ) {
             // Sync payment method.
             $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
@@ -528,11 +498,29 @@ function lddfw_sync_table()
 					o.order_payment_method = pm4.meta_value
 					' );
         }
-        
         // Add option that sync table has been synced.
         update_option( 'lddfw_sync_table', '3' );
     }
-
+    // If lddfw_sync_table = 3 then sync delivery date.
+    if ( '3' === get_option( 'lddfw_sync_table', '' ) ) {
+        if ( lddfw_is_hpos_enabled() ) {
+            // Sync delivery date.
+            $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+					left join ' . $wpdb->prefix . 'wc_orders_meta om ON o.id = om.order_id AND om.meta_key = \'_lddfw_delivery_date\' 
+				    SET
+					o.delivery_date = om.meta_value
+					' );
+        } else {
+            // Sync delivery date.
+            $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
+					left join ' . $wpdb->prefix . 'postmeta pm4 on o.order_id = pm4.post_id and pm4.meta_key = \'_lddfw_delivery_date\'
+					SET
+					o.delivery_date = pm4.meta_value
+					' );
+        }
+        // Add option that sync table has been synced.
+        update_option( 'lddfw_sync_table', '4' );
+    }
 }
 
 /**
@@ -540,8 +528,7 @@ function lddfw_sync_table()
  *
  * @return void
  */
-function lddfw_woocommerce_order_refunded( $order_id, $refund_id )
-{
+function lddfw_woocommerce_order_refunded(  $order_id, $refund_id  ) {
     // Insert order_id to sync table if not exist.
     if ( !lddfw_is_order_already_exists( $order_id ) ) {
         lddfw_insert_orderid_to_sync_order( $order_id );
@@ -557,8 +544,7 @@ function lddfw_woocommerce_order_refunded( $order_id, $refund_id )
  * @param string $value text.
  * @return html
  */
-function lddfw_admin_premium_feature( $value )
-{
+function lddfw_admin_premium_feature(  $value  ) {
     $result = $value;
     if ( lddfw_is_free() ) {
         $result = '<div class="lddfw_premium_feature">
@@ -583,20 +569,29 @@ function lddfw_admin_premium_feature( $value )
  * @param string $phone phone number.
  * @return string
  */
-function lddfw_get_international_phone_number( $country_code, $phone )
-{
+function lddfw_get_international_phone_number(  $country_code, $phone  ) {
     $phone = preg_replace( '/[^0-9+]*/', '', $phone );
-    // if phone number diesnt include + we format the number by country calling code.
-    
+    // if phone number does not include + we format the number by country calling code.
     if ( strpos( $phone, '+' ) === false && '' !== $country_code ) {
         $calling_code = WC()->countries->get_country_calling_code( $country_code );
         $calling_code = ( is_array( $calling_code ) ? $calling_code[0] : $calling_code );
-        $preg_calling_code = str_replace( '+', '', $calling_code );
-        $preg = '/^(?:\\+?' . $preg_calling_code . '|0)?/';
-        $phone = preg_replace( $preg, $calling_code, $phone );
-        $phone = str_replace( $calling_code . '0', $calling_code, $phone );
+        if ( $calling_code === '+225' ) {
+            // If the country code is +225 (Côte d'Ivoire)
+            // Check if the phone number starts with "0"
+            if ( substr( $phone, 0, 1 ) === '0' ) {
+                // Prepend "+225" and keep the leading "0" for mobile numbers
+                $phone = $calling_code . $phone;
+            } else {
+                // If the phone number doesn't start with "0", prepend "+225" and remove any leading "0"s
+                $phone = $calling_code . ltrim( $phone, '0' );
+            }
+        } else {
+            $preg_calling_code = str_replace( '+', '', $calling_code );
+            $preg = '/^(?:\\+?' . $preg_calling_code . '|0)?/';
+            $phone = preg_replace( $preg, $calling_code, $phone );
+            $phone = str_replace( $calling_code . '0', $calling_code, $phone );
+        }
     }
-    
     return $phone;
 }
 
@@ -605,13 +600,12 @@ function lddfw_get_international_phone_number( $country_code, $phone )
  *
  * @return array
  */
-function lddfw_allowed_html()
-{
+function lddfw_allowed_html() {
     $allowed_tags = array(
         'a'          => array(
-        'href'   => array(),
-        'target' => array(),
-    ),
+            'href'   => array(),
+            'target' => array(),
+        ),
         'abbr'       => array(),
         'b'          => array(),
         'blockquote' => array(),
@@ -631,12 +625,12 @@ function lddfw_allowed_html()
         'h6'         => array(),
         'i'          => array(),
         'img'        => array(
-        'alt'    => array(),
-        'class'  => array(),
-        'height' => array(),
-        'src'    => array(),
-        'width'  => array(),
-    ),
+            'alt'    => array(),
+            'class'  => array(),
+            'height' => array(),
+            'src'    => array(),
+            'width'  => array(),
+        ),
         'li'         => array(),
         'ol'         => array(),
         'p'          => array(),
@@ -654,8 +648,7 @@ function lddfw_allowed_html()
  *
  * @param string $driver_id driver_id.
  */
-function lddfw_get_app_mode( $driver_id )
-{
+function lddfw_get_app_mode(  $driver_id  ) {
     $lddfw_app_mode = '';
     return $lddfw_app_mode;
 }
@@ -663,24 +656,20 @@ function lddfw_get_app_mode( $driver_id )
 /**
  * Get map language.
  */
-function lddfw_get_map_language()
-{
+function lddfw_get_map_language() {
     $language = get_locale();
-    
     if ( strlen( $language ) > 0 ) {
         $language = explode( '_', $language )[0];
     } else {
         $language = 'en';
     }
-    
     return $language;
 }
 
 /**
  * Get map center.
  */
-function lddfw_get_map_center( $order_id, $driver_id )
-{
+function lddfw_get_map_center(  $order_id, $driver_id  ) {
     $result = '';
     // Store coordinates.
     $latitude = get_option( 'lddfw_store_address_latitude' );
@@ -697,8 +686,7 @@ function lddfw_get_map_center( $order_id, $driver_id )
  * @param int $seconds seconds.
  * @return string
  */
-function lddfw_convert_seconds_to_words( $seconds )
-{
+function lddfw_convert_seconds_to_words(  $seconds  ) {
     $hours = $seconds / 60 / 60;
     $rhours = floor( $hours );
     $minutes = ($hours - $rhours) * 60;
@@ -721,9 +709,8 @@ function lddfw_convert_seconds_to_words( $seconds )
  *
  * @return array
  */
-function lddfw_allow_protected_order_custom_fields()
-{
-    return array( '_delivery_date', '_delivery_time_frame', '_shipping_date' );
+function lddfw_allow_protected_order_custom_fields() {
+    return array('_delivery_date', '_delivery_time_frame', '_shipping_date');
 }
 
 /**
@@ -732,44 +719,39 @@ function lddfw_allow_protected_order_custom_fields()
  * @param string $lddfw_google_api_key_server Google key.
  * @return void
  */
-function lddfw_check_server_google_keys( $lddfw_google_api_key_server )
-{
+function lddfw_check_server_google_keys(  $lddfw_google_api_key_server  ) {
     // Check Directions API.
     $url = 'https://maps.googleapis.com/maps/api/directions/json?origin=Disneyland&destination=Universal+Studios+Hollywood&key=' . $lddfw_google_api_key_server;
     $response = wp_remote_get( $url );
     $result = __( 'An unexpected error has occurred.', 'lddfw' );
-    
     if ( !is_wp_error( $response ) ) {
         $body = wp_remote_retrieve_body( $response );
         $obj = json_decode( $body );
         $result = '';
-        if ( !empty($obj->status) ) {
+        if ( !empty( $obj->status ) ) {
             $result .= $obj->status;
         }
-        if ( !empty($obj->error_message) ) {
+        if ( !empty( $obj->error_message ) ) {
             $result .= ', ' . $obj->error_message;
         }
     }
-    
-    echo  '<p>Directions API: ' . esc_html( $result ) . '</p>' ;
+    echo '<p>Directions API: ' . esc_html( $result ) . '</p>';
     // Check Distance Matrix API.
     $url = 'https://maps.googleapis.com/maps/api/distancematrix/json?origins=Washington%2C%20DC&destinations=New%20York%20City%2C%20NY&units=imperial&key=' . $lddfw_google_api_key_server;
     $response = wp_remote_get( $url );
     $result = __( 'An unexpected error has occurred.', 'lddfw' );
-    
     if ( !is_wp_error( $response ) ) {
         $body = wp_remote_retrieve_body( $response );
         $obj = json_decode( $body );
         $result = '';
-        if ( !empty($obj->status) ) {
+        if ( !empty( $obj->status ) ) {
             $result .= $obj->status;
         }
-        if ( !empty($obj->error_message) ) {
+        if ( !empty( $obj->error_message ) ) {
             $result .= ', ' . $obj->error_message;
         }
     }
-    
-    echo  '<p>Distance Matrix API: ' . esc_html( $result ) . '</p>' ;
+    echo '<p>Distance Matrix API: ' . esc_html( $result ) . '</p>';
     // Check Geocoding API.
     $url = 'https://maps.google.com/maps/api/geocode/json?sensor=false&language=en&key=' . $lddfw_google_api_key_server . '&address=Universal+Studios+Hollywood';
     $ch = curl_init();
@@ -782,18 +764,16 @@ function lddfw_check_server_google_keys( $lddfw_google_api_key_server )
     curl_close( $ch );
     $obj = json_decode( $response );
     $result = __( 'An unexpected error has occurred.', 'lddfw' );
-    
     if ( json_last_error() === 0 ) {
         $result = '';
-        if ( !empty($obj->status) ) {
+        if ( !empty( $obj->status ) ) {
             $result .= $obj->status;
         }
-        if ( !empty($obj->error_message) ) {
+        if ( !empty( $obj->error_message ) ) {
             $result .= ', ' . $obj->error_message;
         }
     }
-    
-    echo  '<p>Geocoding API: ' . esc_html( $result ) . '</p>' ;
+    echo '<p>Geocoding API: ' . esc_html( $result ) . '</p>';
 }
 
 /**
@@ -801,8 +781,7 @@ function lddfw_check_server_google_keys( $lddfw_google_api_key_server )
  *
  * @return bool
  */
-function lddfw_is_hpos_enabled() : bool
-{
+function lddfw_is_hpos_enabled() : bool {
     if ( version_compare( get_option( 'woocommerce_version' ), '7.1.0' ) < 0 ) {
         return false;
     }

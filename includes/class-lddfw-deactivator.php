@@ -19,8 +19,7 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-class LDDFW_Deactivator
-{
+class LDDFW_Deactivator {
     /**
      * Short Description. (use period)
      *
@@ -28,8 +27,7 @@ class LDDFW_Deactivator
      *
      * @since 1.0.0
      */
-    public static function deactivate()
-    {
+    public static function deactivate() {
     }
 
 }

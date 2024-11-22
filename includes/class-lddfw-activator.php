@@ -19,8 +19,7 @@
  * @subpackage LDDFW/includes
  * @author     powerfulwp <apowerfulwp@gmail.com>
  */
-class LDDFW_Activator
-{
+class LDDFW_Activator {
     /**
      * Short Description. (use period)
      *
@@ -28,18 +27,15 @@ class LDDFW_Activator
      *
      * @since 1.0.0
      */
-    public function lddfw_set_options()
-    {
+    public function lddfw_set_options() {
         // Create sync table.
         lddfw_create_sync_table();
-        
         if ( !get_option( 'lddfw_delivery_drivers_page' ) ) {
-            update_option( 'lddfw_sync_table', '3' );
+            update_option( 'lddfw_sync_table', '4' );
         } else {
             // Sync data to table.
             lddfw_sync_table();
         }
-        
         // Create a delivery driver role.
         add_role( 'driver', esc_html( __( 'Delivery driver', 'lddfw' ) ), array(
             'read'         => true,
@@ -73,16 +69,14 @@ class LDDFW_Activator
         add_option( 'lddfw_delivery_dropoff_2', __( 'Left at the front door.', 'lddfw' ) );
         add_option( 'lddfw_delivery_dropoff_3', __( 'Left with the neighbor.', 'lddfw' ) );
     }
-    
+
     /**
      * Short Description. (use period)
      *
      * @param array $network_wide network_wide array.
      * @since 1.0.0
      */
-    public function activate( $network_wide )
-    {
-        
+    public function activate( $network_wide ) {
         if ( is_multisite() && $network_wide ) {
             // Run the code for all sites in a Multisite network.
             foreach ( get_sites( array(
@@ -95,7 +89,6 @@ class LDDFW_Activator
         } else {
             $this->lddfw_set_options();
         }
-    
     }
 
 }
