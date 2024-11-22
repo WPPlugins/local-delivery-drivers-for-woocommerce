@@ -663,6 +663,20 @@ class LDDFW_Order {
                 ) );
                 $hidden_order_itemmeta = ( is_array( $hidden_order_itemmeta ) ? $hidden_order_itemmeta : array() );
                 foreach ( $items as $item_id => $item_data ) {
+                    if ( has_filter( 'lddfw_skip_order_item' ) ) {
+                        // Allow developers to skip specific items.
+                        $skip_item = apply_filters(
+                            'lddfw_skip_order_item',
+                            false,
+                            $item_id,
+                            $item_data,
+                            $order
+                        );
+                        if ( $skip_item ) {
+                            continue;
+                            // Skip this item if the filter returns true.
+                        }
+                    }
                     $product_id = $item_data['product_id'];
                     $variation_id = $item_data['variation_id'];
                     $product_description = '';

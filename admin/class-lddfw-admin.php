@@ -441,6 +441,16 @@ class LDDFW_Admin {
         ) );
     }
 
+    function lddfw_sanitize_variables( $input ) {
+        // Ensure the input is an array
+        if ( !is_array( $input ) ) {
+            return [];
+        }
+        // Sanitize each variable
+        $sanitized = array_map( 'sanitize_text_field', $input );
+        return $sanitized;
+    }
+
     /**
      * Plugin register settings.
      *
@@ -1017,111 +1027,12 @@ class LDDFW_Admin {
     }
 
     /**
-     * Plugin template tags.
+     * Plugin settings for customer SMS notifications.
      *
-     * @since 1.0.0
-     */
-    public function lddfw_template_tags() {
-        ?>
-		<a href='#' data='[delivery_driver_first_name]'><?php 
-        echo esc_html( __( 'Delivery Driver First Name', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[delivery_driver_last_name]'><?php 
-        echo esc_html( __( 'Delivery Driver Last Name', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[delivery_driver_page]'><?php 
-        echo esc_html( __( 'Delivery Driver Page', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[store_name]'><?php 
-        echo esc_html( __( 'Store Name', 'lddfw' ) );
-        ?></a> |
-
-		<a href='#' data='[order_id]'><?php 
-        echo esc_html( __( 'Order Id', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[order_create_date]'><?php 
-        echo esc_html( __( 'Order Create Date', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[order_status]'><?php 
-        echo esc_html( __( 'Order Status', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[order_amount]'><?php 
-        echo esc_html( __( 'Order Amount', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[order_currency]'><?php 
-        echo esc_html( __( 'Order Currency', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[shipping_method]'><?php 
-        echo esc_html( __( 'Shipping Method', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[payment_method]'><?php 
-        echo esc_html( __( 'Payment Method', 'lddfw' ) );
-        ?></a> |
-		<br>
-		<a href='#' data='[billing_first_name]'><?php 
-        echo esc_html( __( 'Billing First Name', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[billing_last_name]'><?php 
-        echo esc_html( __( 'Billing Last Name', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[billing_company]'><?php 
-        echo esc_html( __( 'Billing Company', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[billing_address_1]'><?php 
-        echo esc_html( __( 'Billing Address 1', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[billing_address_2]'><?php 
-        echo esc_html( __( 'Billing Address 2', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[billing_city]'><?php 
-        echo esc_html( __( 'Billing City', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[billing_state]'><?php 
-        echo esc_html( __( 'Billing State', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[billing_postcode]'><?php 
-        echo esc_html( __( 'Billing Postcode', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[billing_country]'><?php 
-        echo esc_html( __( 'Billing Country', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[billing_phone]'><?php 
-        echo esc_html( __( 'Billing Phone', 'lddfw' ) );
-        ?></a> |
-		<br>
-		<a href='#' data='[shipping_first_name]'><?php 
-        echo esc_html( __( 'Shipping First Name', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[shipping_last_name]'><?php 
-        echo esc_html( __( 'Shipping Last Name', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[shipping_company]'><?php 
-        echo esc_html( __( 'Shipping Company', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[shipping_address_1]'><?php 
-        echo esc_html( __( 'Shipping Address 1', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[shipping_address_2]'><?php 
-        echo esc_html( __( 'Shipping Address 2', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[shipping_city]'><?php 
-        echo esc_html( __( 'Shipping City', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[shipping_state]'><?php 
-        echo esc_html( __( 'Shipping State', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[shipping_postcode]'><?php 
-        echo esc_html( __( 'Shipping Postcode', 'lddfw' ) );
-        ?></a> |
-		<a href='#' data='[shipping_country]'><?php 
-        echo esc_html( __( 'Shipping Country', 'lddfw' ) );
-        ?></a>
-
-		<?php 
-    }
-
-    /**
-     * Plugin SMS settings.
+     * This function generates the settings sections for various SMS notifications sent to customers,
+     * such as when the order is out for delivery, when delivery has started, upon delivery confirmation,
+     * and upon notification of non-delivery. It utilizes the lddfw_generate_sms_settings method
+     * to generate each settings section.
      *
      * @since 1.0.0
      */
@@ -1268,7 +1179,7 @@ class LDDFW_Admin {
     }
 
     /**
-     * Plugin settings.
+     * Plugin settings for SMS to assign order to driver.
      *
      * @since 1.0.0
      */

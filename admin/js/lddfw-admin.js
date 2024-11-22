@@ -122,6 +122,15 @@ jQuery(document).ready(
 
         
 
+
+        $("body").on("click",".lddf_button_toggle",
+            function() {
+                 $(this).next().toggle();
+                return false;
+            }
+        );
+
+
         function checkbox_toggle(element) {
             if (!element.is(':checked')) {
                 element.parent().next().hide();
@@ -184,10 +193,11 @@ jQuery(document).ready(
             }
         );
 
-        $(".lddfw_copy_tags_to_textarea a").click(
-            function() {
+        $("body").on("click", ".lddfw_copy_tags_to_textarea a", function() {
+        
                 var textarea_id = $(this).parent().attr("data-textarea");
                 var text = $("#" + textarea_id).val() + $(this).attr("data");
+              
                 $("#" + textarea_id).val(text);
 
                 return false;

@@ -313,6 +313,10 @@ if ( !class_exists( 'LDDFW' ) ) {
             $this->loader->add_action( 'edit_user_profile', $plugin_admin, 'lddfw_user_fields' );
             $this->loader->add_action( 'personal_options_update', $plugin_admin, 'lddfw_user_fields_save' );
             $this->loader->add_action( 'edit_user_profile_update', $plugin_admin, 'lddfw_user_fields_save' );
+            // Remove 'meta_query' from unsupported arguments
+            add_filter( 'woocommerce_order_data_store_cpt_query_unsupported_args', function ( $args ) {
+                return array_diff( $args, ['meta_query'] );
+            } );
         }
 
         /**

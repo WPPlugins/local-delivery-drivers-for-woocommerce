@@ -98,6 +98,24 @@ class LDDFW_Driver {
                 if ( '' !== $lddfw_driver_assigned_status && $current_order_status === $lddfw_processing_status ) {
                     $order->update_status( $lddfw_driver_assigned_status, '' );
                 }
+                /**
+                 * Fires after a delivery driver has been assigned to an order.
+                 *
+                 * This action allows developers to perform additional tasks when a delivery driver is assigned.
+                 *
+                 * @param int      $order_id   The ID of the order to which the driver is assigned.
+                 * @param WC_Order $order      The order object.
+                 * @param string   $operator   Indicates who assigned the driver to the order.
+                 *                             Possible values are 'store' or 'driver'.
+                 * @param int      $driver_id  The ID of the assigned delivery driver.
+                 */
+                do_action(
+                    'lddfw_assigned_delivery_driver_to_order',
+                    $order_id,
+                    $order,
+                    $operator,
+                    $driver_id
+                );
                 $order->add_order_note( $note );
             }
         }

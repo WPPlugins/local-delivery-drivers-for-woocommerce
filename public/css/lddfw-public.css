@@ -129,6 +129,7 @@ body {
   padding-left: 45px;
 }
 
+.lddfw_box .lddfw_order_notes,
 .lddfw_box .lddfw_order_address,
 .lddfw_box .lddfw_order_custom {
   display: block;
@@ -138,6 +139,13 @@ body {
 .lddfw_box .lddfw_order_distance {
   display: block;
   padding-left: 45px;
+}
+
+.lddfw_box .lddfw_order_notes {
+  padding: 10px 15px;
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .lddfw_box .lddfw_line {
