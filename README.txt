@@ -5,11 +5,11 @@ Tags: delivery, drivers, WooCommerce, route planning, delivery tracking
 Requires at least: 4.5
 Requires PHP: 5.6
 Tested up to: 7.0
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Add delivery drivers to WooCommerce, assign orders, plan routes, track deliveries, collect proof of delivery, and send SMS, WhatsApp & email notifications.
+Add delivery drivers to WooCommerce, assign orders, plan routes, track deliveries, collect proof of delivery and send SMS & WhatsApp alerts.
 
 == Description ==
 
@@ -530,6 +530,12 @@ Yes. The plugin supports WooCommerce High-Performance Order Storage, also known 
 44. Premium - Driver Performance report.
 
 == Changelog ==
+
+= 3.0.1 =
+
+* New: Review request notice, shown once a store has completed 20 deliveries.
+* Tweak: Declared compatibility with WooCommerce 11.0.
+* Tweak: Clarified in the plugin description which features are free and which need premium.
 
 = 3.0.0 =
 

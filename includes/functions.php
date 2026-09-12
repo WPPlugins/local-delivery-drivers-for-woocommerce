@@ -538,7 +538,7 @@ function lddfw_sync_table() {
         if ( lddfw_is_hpos_enabled() ) {
             // Sync delivery date.
             $wpdb->query( 'UPDATE ' . $wpdb->prefix . 'lddfw_orders o
-					left join ' . $wpdb->prefix . 'wc_orders_meta om ON o.id = om.order_id AND om.meta_key = \'_lddfw_delivery_date\' 
+					left join ' . $wpdb->prefix . 'wc_orders_meta om ON o.order_id = om.order_id AND om.meta_key = \'_lddfw_delivery_date\' 
 				    SET
 					o.delivery_date = om.meta_value
 					' );

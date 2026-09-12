@@ -389,6 +389,116 @@ class LDDFW_Admin {
     }
 
     /**
+     * Ask for a WordPress.org review once the store has completed enough deliveries.
+     *
+     * Shown only on this plugin's own admin screens, to users who can manage options,
+     * and only after 20 deliveries have been completed. Dismissal is stored per user.
+     *
+     * @since 3.0.1
+     * @return void
+     */
+    public function lddfw_review_notice() {
+        if ( !current_user_can( 'manage_options' ) ) {
+            return;
+        }
+        // Only on this plugin's own screens.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $page = ( isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '' );
+        if ( 0 !== strpos( $page, 'lddfw-' ) ) {
+            return;
+        }
+        // Wait until the plugin has actually been used.
+        if ( (int) get_option( 'lddfw_review_delivery_count', 0 ) < 20 ) {
+            return;
+        }
+        $user_id = get_current_user_id();
+        if ( '' !== (string) get_user_meta( $user_id, 'lddfw_review_done', true ) ) {
+            return;
+        }
+        if ( (int) get_user_meta( $user_id, 'lddfw_review_snooze', true ) > time() ) {
+            return;
+        }
+        $review_url = 'https://wordpress.org/support/plugin/local-delivery-drivers-for-woocommerce/reviews/?rate=5#new-post';
+        $nonce = wp_create_nonce( 'lddfw-nonce' );
+        ?>
+		<div class="notice notice-info is-dismissible lddfw-review-notice">
+			<p><strong><?php 
+        echo esc_html( __( 'Enjoying Local Delivery Drivers for WooCommerce?', 'lddfw' ) );
+        ?></strong></p>
+			<p><?php 
+        echo esc_html( __( 'Your store has completed a lot of deliveries with it. A quick review on WordPress.org helps other store owners find the plugin, and it helps us keep building it.', 'lddfw' ) );
+        ?></p>
+			<p>
+				<a href="<?php 
+        echo esc_url( $review_url );
+        ?>" class="button button-primary" target="_blank" rel="noopener noreferrer" data-lddfw-review="done"><?php 
+        echo esc_html( __( 'Leave a review', 'lddfw' ) );
+        ?></a>
+				<a href="#" class="button" data-lddfw-review="later"><?php 
+        echo esc_html( __( 'Maybe later', 'lddfw' ) );
+        ?></a>
+				<a href="#" class="button-link" data-lddfw-review="done" style="margin-left:8px;"><?php 
+        echo esc_html( __( 'I already did, do not ask again', 'lddfw' ) );
+        ?></a>
+			</p>
+		</div>
+		<script>
+		( function() {
+			var notice = document.querySelector( '.lddfw-review-notice' );
+			if ( ! notice || ! window.fetch ) { return; }
+			function record( choice ) {
+				var body = new FormData();
+				body.append( 'action', 'lddfw_review_notice_action' );
+				body.append( 'nonce', '<?php 
+        echo esc_js( $nonce );
+        ?>' );
+				body.append( 'choice', choice );
+				fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: body } );
+			}
+			notice.addEventListener( 'click', function( e ) {
+				var el = e.target.closest ? e.target.closest( '[data-lddfw-review]' ) : null;
+				if ( el ) {
+					var opensTab = 'A' === el.tagName && el.getAttribute( 'target' );
+					if ( ! opensTab ) {
+						e.preventDefault();
+						notice.style.display = 'none';
+					}
+					record( el.getAttribute( 'data-lddfw-review' ) );
+					return;
+				}
+				if ( e.target.classList && e.target.classList.contains( 'notice-dismiss' ) ) {
+					record( 'later' );
+				}
+			} );
+		} )();
+		</script>
+		<?php 
+    }
+
+    /**
+     * AJAX handler for the review request notice.
+     *
+     * @since 3.0.1
+     * @return void
+     */
+    public function lddfw_review_notice_action() {
+        check_ajax_referer( 'lddfw-nonce', 'nonce' );
+        if ( !current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( 'Unauthorized' );
+        }
+        $choice = ( isset( $_POST['choice'] ) ? sanitize_text_field( wp_unslash( $_POST['choice'] ) ) : '' );
+        $user_id = get_current_user_id();
+        if ( 'done' === $choice ) {
+            update_user_meta( $user_id, 'lddfw_review_done', 1 );
+        } elseif ( 'later' === $choice ) {
+            update_user_meta( $user_id, 'lddfw_review_snooze', time() + 30 * DAY_IN_SECONDS );
+        } else {
+            wp_send_json_error( 'Invalid choice' );
+        }
+        wp_send_json_success();
+    }
+
+    /**
      * AJAX handler to dismiss CTA banners.
      *
      * @since 2.2.0
@@ -452,6 +562,12 @@ class LDDFW_Admin {
             $order->save();
         }
         if ( get_option( 'lddfw_delivered_status', '' ) === 'wc-' . $status_to ) {
+            // Count completed deliveries, used to time the review request.
+            $lddfw_review_delivery_count = (int) get_option( 'lddfw_review_delivery_count', 0 );
+            if ( $lddfw_review_delivery_count < 25 ) {
+                // Stops writing once past the review threshold, so busy stores take no ongoing cost.
+                update_option( 'lddfw_review_delivery_count', $lddfw_review_delivery_count + 1, false );
+            }
             // Update delivered date.
             $order->update_meta_data( 'lddfw_delivered_date', date_i18n( 'Y-m-d H:i:s' ) );
             lddfw_update_sync_order( $order_id, 'lddfw_delivered_date', date_i18n( 'Y-m-d H:i:s' ) );

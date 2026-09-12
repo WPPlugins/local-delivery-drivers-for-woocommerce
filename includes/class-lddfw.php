@@ -264,6 +264,9 @@ if ( !class_exists( 'LDDFW' ) ) {
             $this->loader->add_action( 'wp_ajax_lddfw_ajax', $plugin_admin, 'lddfw_ajax' );
             $this->loader->add_action( 'wp_ajax_nopriv_lddfw_ajax', $plugin_admin, 'lddfw_ajax' );
             $this->loader->add_action( 'wp_ajax_lddfw_dismiss_banner', $plugin_admin, 'lddfw_dismiss_banner' );
+            $this->loader->add_action( 'wp_ajax_lddfw_review_notice_action', $plugin_admin, 'lddfw_review_notice_action' );
+            // WordPress.org review request notice.
+            $this->loader->add_action( 'admin_notices', $plugin_admin, 'lddfw_review_notice' );
             /**
              * Dashboard operational tools AJAX.
              *
