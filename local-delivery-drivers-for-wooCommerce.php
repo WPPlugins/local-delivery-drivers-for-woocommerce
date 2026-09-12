@@ -15,8 +15,8 @@
  * @wordpress-plugin
  * Plugin Name:       Local Delivery Drivers for WooCommerce
  * Plugin URI:        https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/
- * Description:       Improve the way you deliver, manage drivers, assign drivers to orders, and with premium version much more, send SMS and email notifications, routes planning, navigation & more!
- * Version:           2.0.0
+ * Description:       Improve the way you manage deliveries, drivers, and order assignments. With the premium version, unlock even more features including SMS and email notifications, route planning, navigation, and more!
+ * Version:           3.0.0
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
  * License:           GPL-2.0+
@@ -24,7 +24,7 @@
  * Text Domain:       lddfw
  * Domain Path:       /languages
  * WC requires at least: 3.0
- * WC tested up to: 4.8
+ * WC tested up to: 11.0
  *
  */
 // If this file is called directly, abort.
@@ -57,7 +57,7 @@ if ( !function_exists( 'lddfw_fs' ) ) {
                     'days'               => 14,
                     'is_require_payment' => true,
                 ),
-                'has_affiliation'  => 'selected',
+                'has_affiliation'  => 'all',
                 'menu'             => array(
                     'slug'    => 'lddfw-dashboard',
                     'support' => false,
@@ -83,7 +83,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'LDDFW_VERSION', '2.0.0' );
+    define( 'LDDFW_VERSION', '3.0.0' );
     /**
      * Define delivery driver page id.
      */
@@ -152,9 +152,9 @@ if ( !function_exists( 'lddfw_activate' ) ) {
         return '
 		<div class="lddfw_premium-feature-content"><div class="lddfw_title premium_feature_title">
 		 <h2>' . esc_html( __( 'Premium Feature', 'lddfw' ) ) . '</h2>
-		 <p>' . esc_html( __( 'You Discovered a Premium Feature!', 'lddfw' ) ) . '</p>
+		 <p>' . esc_html( __( 'Unlock this feature with Premium.', 'lddfw' ) ) . '</p>
 		</div>
-		 <p class="lddfw_content-subtitle">' . esc_html( __( 'With premium version you will be able to:', 'lddfw' ) ) . '</p>
+		 <p class="lddfw_content-subtitle">' . esc_html( __( 'With the premium version, you will be able to:', 'lddfw' ) ) . '</p>
 		' . $html . '</div>';
     }
 
@@ -168,12 +168,17 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      * @return html
      */
     function lddfw_premium_feature_notice(  $button, $html, $class  ) {
-        return '<div class="lddfw_premium-feature ' . $class . '">
-			<button class="btn btn-secondary btn-sm">' . lddfw_premium_feature( '' ) . ' ' . $button . '</button>
-			<div class="lddfw_lightbox" style="display:none">
+        $trigger_label = ( $button ? ' <span>' . esc_html( $button ) . '</span>' : '' );
+        return '<div class="lddfw_premium-feature ' . esc_attr( $class ) . '">
+			<button type="button" class="lddfw_premium-trigger-btn">' . lddfw_premium_feature( '' ) . $trigger_label . '</button>
+			<div class="lddfw_lightbox lddfw_premium-modal" style="display:none" role="dialog" aria-modal="true">
 				<div class="lddfw_lightbox_wrap">
 					<div class="container">
-						<a href="#" class="lddfw_lightbox_close">×</a>' . lddfw_premium_feature_notice_content( $html ) . '
+						<button type="button" class="lddfw_lightbox_close lddfw_premium-modal__close" aria-label="' . esc_attr__( 'Close', 'lddfw' ) . '">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+						</button>
+						' . lddfw_premium_feature_notice_content( $html ) . '
+						<button type="button" class="lddfw_lightbox_close lddfw_premium-godit-btn">' . esc_html__( 'Got it', 'lddfw' ) . '</button>
 					</div>
 				</div>
 			</div>
@@ -454,7 +459,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
     function lddfw_admin_notices() {
         if ( !class_exists( 'WooCommerce' ) ) {
             echo '<div class="notice notice-error is-dismissible">
-				<p>' . esc_html( __( 'Local delivery drivers for WooCommerce is a WooCommerce add-on, you must activate a WooCommerce on your site.', 'lddfw' ) ) . '</p>
+				<p>' . esc_html( __( 'Local Delivery Drivers for WooCommerce is a WooCommerce add-on. Please activate WooCommerce on your site before continuing.', 'lddfw' ) ) . '</p>
 				</div>';
         }
     }
