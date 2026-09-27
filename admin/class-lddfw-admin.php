@@ -1429,7 +1429,7 @@ class LDDFW_Admin {
      */
     public function lddfw_customer_sms() {
         $this->lddfw_generate_sms_settings( 'sms_out_for_delivery', __( 'SMS to customer when an order is out for delivery.', 'lddfw' ), __( 'Hello [billing_first_name], the status of your order #[order_id] with [store_name] has been updated to [order_status].', 'lddfw' ) );
-        $this->lddfw_generate_sms_settings( '', __( 'SMS to customer when the driver confirms delivery.', 'lddfw' ), __( 'Hello [billing_first_name], your order #[order_id] from [store_name] has been successfully delivered.', 'lddfw' ) );
+        $this->lddfw_generate_sms_settings( 'sms_delivered', __( 'SMS to customer when the driver confirms delivery.', 'lddfw' ), __( 'Hello [billing_first_name], your order #[order_id] from [store_name] has been successfully delivered.', 'lddfw' ) );
         $this->lddfw_generate_sms_settings( 'sms_not_delivered', __( 'SMS to customer when the driver marks the order as not delivered.', 'lddfw' ), __( 'Hi [billing_first_name], we\'re sorry, but your order #[order_id] from [store_name] could not be delivered as scheduled.', 'lddfw' ) );
     }
 

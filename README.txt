@@ -3,9 +3,9 @@ Contributors: powerfulwp
 Donate link: https://powerfulwp.com
 Tags: delivery, drivers, WooCommerce, route planning, delivery tracking
 Requires at least: 4.5
-Requires PHP: 5.6
+Requires PHP: 7.0
 Tested up to: 7.0
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -531,6 +531,13 @@ Yes. The plugin supports WooCommerce High-Performance Order Storage, also known 
 
 == Changelog ==
 
+= 3.0.2 =
+
+* Fix: The "SMS to customer when the driver confirms delivery" option could not be enabled, and saving the SMS settings switched it off and cleared its template. After updating, enable it again and click "Default template" or enter your own text.
+* Fix: The map view options on the Claim orders and Assigned orders screens could not be turned off.
+* Fix: Store latitude and longitude filled in automatically from the store address were saved the wrong way round, so maps centred on the wrong place. If the plugin filled these fields for you, clear both fields and save to have them filled in correctly.
+* Tweak: Minimum PHP version is now stated as 7.0, which the plugin already required. WordPress will now show a clear message instead of an error on older PHP.
+
 = 3.0.1 =
 
 * New: Review request notice, shown once a store has completed 20 deliveries.
@@ -723,6 +730,9 @@ Yes. The plugin supports WooCommerce High-Performance Order Storage, also known 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 3.0.2 =
+Fixes the delivered-order customer SMS, the map view options in the driver panel and automatically filled store coordinates. If you use the delivered SMS, enable it again in SMS settings after updating.
 
 = 3.0.0 =
 Major update: completely redesigned admin and driver panels, new Admin Routes page with full map view of all driver routes, new Sales by City, Daily Trends and Failed Deliveries reports, Driver Applications system, Driver Reviews & Ratings, map view in driver-panel assigned and claim orders screens, and auto-assign nearest driver using live GPS. Recommended for all users.
