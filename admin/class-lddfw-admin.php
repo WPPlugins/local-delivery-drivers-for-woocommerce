@@ -205,6 +205,22 @@ class LDDFW_Admin {
     }
 
     /**
+     * The driver an AJAX request acts for: the logged-in driver, or the driver
+     * an administrator switched to. Never trusts a driver id from a non-admin.
+     *
+     * @param string $lddfw_driver_id driver id sent with the request.
+     * @return int driver user id, or 0 if the request does not act for a driver.
+     */
+    private function lddfw_current_driver_id( $lddfw_driver_id ) {
+        $user = new WP_User(get_current_user_id(), '', get_current_blog_id());
+        // Switch to driver user if administrator is logged in.
+        if ( in_array( 'administrator', (array) $user->roles, true ) && '' !== $lddfw_driver_id ) {
+            $user = new WP_User($lddfw_driver_id, '', get_current_blog_id());
+        }
+        return ( in_array( 'driver', (array) $user->roles, true ) ? (int) $user->ID : 0 );
+    }
+
+    /**
      * The function that handles ajax requests.
      *
      * @since 1.0.0
@@ -296,12 +312,13 @@ class LDDFW_Admin {
             $user = wp_get_current_user();
             $user_id = $user->ID;
             $user = new WP_User($user_id, '', get_current_blog_id());
-            // Switch to driver user if administrator is logged in.
-            if ( in_array( 'administrator', (array) $user->roles, true ) && '' !== $lddfw_driver_id ) {
+            // Only an administrator can activate or deactivate a driver account.
+            $is_admin = in_array( 'administrator', (array) $user->roles, true );
+            if ( $is_admin && '' !== $lddfw_driver_id ) {
                 $user = new WP_User($lddfw_driver_id, '', get_current_blog_id());
             }
             // Check if user has a driver role.
-            if ( in_array( 'driver', (array) $user->roles, true ) ) {
+            if ( $is_admin && in_array( 'driver', (array) $user->roles, true ) ) {
                 $driver_id = $user->ID;
                 $account_status = ( isset( $_POST['lddfw_account_status'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_account_status'] ) ) : '' );
                 update_user_meta( $driver_id, 'lddfw_driver_account', $account_status );
@@ -356,19 +373,22 @@ class LDDFW_Admin {
             if ( in_array( 'driver', (array) $user->roles, true ) ) {
                 $order_id = ( isset( $_POST['lddfw_order_id'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_order_id'] ) ) : '' );
                 $order_status = ( isset( $_POST['lddfw_order_status'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_order_status'] ) ) : '' );
-                $driver_id = ( isset( $_POST['lddfw_driver_id'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_driver_id'] ) ) : '' );
+                // The driver is the logged-in user (or the driver an administrator switched to), never a driver id from the request.
+                $driver_id = $user->ID;
                 $note = ( isset( $_POST['lddfw_note'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_note'] ) ) : '' );
                 $signature = ( isset( $_POST['lddfw_signature'] ) ? sanitize_text_field( wp_unslash( $_POST['lddfw_signature'] ) ) : '' );
+                $order = ( '' !== $order_id ? wc_get_order( $order_id ) : false );
                 /* Check if the variables are not empty */
-                if ( '' !== $order_id && '' !== $order_status && '' !== $driver_id ) {
-                    $order = wc_get_order( $order_id );
+                if ( $order && '' !== $order_status && 0 < $driver_id ) {
                     $order_driverid = $order->get_meta( 'lddfw_driverid' );
                     $out_for_delivery_status = get_option( 'lddfw_out_for_delivery_status', '' );
                     $failed_attempt_status = get_option( 'lddfw_failed_attempt_status', '' );
                     $delivered_status = get_option( 'lddfw_delivered_status', '' );
                     $current_order_status = 'wc-' . $order->get_status();
+                    /* A driver can only mark the order as delivered or as a failed attempt. */
+                    $allowed_statuses = array_filter( array($delivered_status, $failed_attempt_status) );
                     /* Check if order belongs to driver and status is out for delivery */
-                    if ( intval( $order_driverid ) === intval( $driver_id ) && ($current_order_status === $out_for_delivery_status || $current_order_status === $failed_attempt_status) ) {
+                    if ( intval( $order_driverid ) === intval( $driver_id ) && in_array( $order_status, $allowed_statuses, true ) && ($current_order_status === $out_for_delivery_status || $current_order_status === $failed_attempt_status) ) {
                         /* Update order status */
                         $status_note = esc_html__( 'A driver updated the order status.', 'lddfw' );
                         if ( '' !== $note ) {

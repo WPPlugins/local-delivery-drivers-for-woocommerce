@@ -5,7 +5,7 @@ Tags: delivery, drivers, WooCommerce, route planning, delivery tracking
 Requires at least: 4.5
 Requires PHP: 7.0
 Tested up to: 7.0
-Stable tag: 3.0.2
+Stable tag: 3.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -531,6 +531,12 @@ Yes. The plugin supports WooCommerce High-Performance Order Storage, also known 
 
 == Changelog ==
 
+= 3.0.3 =
+
+* Security: Requests from the driver panel now always act for the signed-in driver. Before this, a driver could change the status of an order assigned to another driver.
+* Security: Location tracking, proof of delivery photos, and the routes and locations of all drivers now require the right user. Only an administrator can change a driver's account status and claim permission.
+* Fix: The driver panel login showed a critical error when another plugin, such as a CAPTCHA or security plugin, blocked the sign-in. The driver now sees a clear message.
+
 = 3.0.2 =
 
 * Fix: The "SMS to customer when the driver confirms delivery" option could not be enabled, and saving the SMS settings switched it off and cleared its template. After updating, enable it again and click "Default template" or enter your own text.
@@ -730,6 +736,9 @@ Yes. The plugin supports WooCommerce High-Performance Order Storage, also known 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 3.0.3 =
+Security release. Please update as soon as possible.
 
 = 3.0.2 =
 Fixes the delivered-order customer SMS, the map view options in the driver panel and automatically filled store coordinates. If you use the delivered SMS, enable it again in SMS settings after updating.

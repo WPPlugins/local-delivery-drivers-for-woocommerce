@@ -90,6 +90,7 @@ class LDDFW_Login {
      * @param object $user user object.
      * @param string $password password.
      * @since 1.5.0
+     * @return WP_User|WP_Error The signed-in user, or the error when sign-in was refused.
      */
     public static function lddfw_user_login( $user, $password ) {
         $user_login = $user->user_login;
@@ -98,12 +99,20 @@ class LDDFW_Login {
         $creds['user_password'] = $password;
         $creds['remember'] = true;
         $user = wp_signon( $creds, false );
+        // wp_signon() runs the authenticate filters, where CAPTCHA, two-factor,
+        // login-limit and security plugins can refuse the sign-in even though the
+        // password was already checked. Stop here: passing the WP_Error on to
+        // wp_login made WooCommerce call user_can() on it and crash the page.
+        if ( is_wp_error( $user ) ) {
+            return $user;
+        }
         $user_id = $user->ID;
         wp_set_current_user( $user_id, $user_login );
         wp_set_auth_cookie( $user_id, true, false );
         do_action( 'wp_login', $user_login, $user );
         // Perform the login.
         $user = wp_signon( $creds, is_ssl() );
+        return $user;
     }
 
     /**
@@ -158,9 +167,13 @@ class LDDFW_Login {
                                     if ( '1' !== $lddfw_driver_account ) {
                                         $error = __( 'Your account is not active, please contact the dispatch center.', 'lddfw' );
                                     } else {
-                                        $this->lddfw_user_login( $user, $password );
-                                        $error = '';
-                                        $result = '1';
+                                        $signed_in = $this->lddfw_user_login( $user, $password );
+                                        if ( is_wp_error( $signed_in ) ) {
+                                            $error = __( 'Your login was blocked by another plugin on this site, such as a CAPTCHA or security plugin. Please contact the dispatch center.', 'lddfw' );
+                                        } else {
+                                            $error = '';
+                                            $result = '1';
+                                        }
                                     }
                                 }
                             }
