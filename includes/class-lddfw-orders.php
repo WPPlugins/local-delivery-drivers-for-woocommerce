@@ -538,10 +538,10 @@ class LDDFW_Orders {
 							<span class="lddfw_index lddfw_counter">' . $counter . '</span>
 							<input style="display:none" orderid="' . esc_attr( $orderid ) . '" type="checkbox" value="' . esc_attr( str_replace( "'", '', $shipping_map_address ) ) . '" class="lddfw_address_chk">';
                 $html .= '<a class="btn lddfw_order_view btn-primary btn-sm lddfw_loader" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . esc_html( __( 'Order details', 'lddfw' ) ) . '</a>';
-                $html .= '<div class="lddfw_order_number"><b>' . esc_html( __( 'Order #', 'lddfw' ) ) . $order->get_order_number() . '</b></div>';
+                $html .= '<div class="lddfw_order_number"><b>' . esc_html( __( 'Order #', 'lddfw' ) ) . esc_html( $order->get_order_number() ) . '</b></div>';
                 $html .= '<a class="lddfw_order_address lddfw_loader" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . $shipping_address . '</a>';
                 if ( '' !== $distance ) {
-                    $html .= '<a class="lddfw_order_distance lddfw_loader" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . esc_html( __( 'Distance', 'lddfw' ) ) . ': ' . $distance . '</a>';
+                    $html .= '<a class="lddfw_order_distance lddfw_loader" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . esc_html( __( 'Distance', 'lddfw' ) ) . ': ' . esc_html( $distance ) . '</a>';
                 }
                 // Print coordinates.
                 if ( '' !== $coordinates ) {
@@ -601,10 +601,10 @@ class LDDFW_Orders {
 						<div class="col-12">
 							<span class="lddfw_counter">' . $counter . '</span>';
                 $html .= '<a class="btn lddfw_order_view btn-primary btn-sm lddfw_loader" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . esc_html( __( 'Order details', 'lddfw' ) ) . '</a>';
-                $html .= '<div class="lddfw_order_number"><b>' . esc_html( __( 'Order #', 'lddfw' ) ) . $order->get_order_number() . '</b></div>';
+                $html .= '<div class="lddfw_order_number"><b>' . esc_html( __( 'Order #', 'lddfw' ) ) . esc_html( $order->get_order_number() ) . '</b></div>';
                 $html .= '<a class="lddfw_order_address line lddfw_loader" href="' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '">' . $shipping_address . '</a>';
                 if ( '' !== $distance ) {
-                    $html .= '<a class=\'lddfw_order_distance lddfw_loader lddfw_line\' href=\'' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '\'>' . esc_html( __( 'Distance', 'lddfw' ) ) . ': ' . $distance . '</a>';
+                    $html .= '<a class=\'lddfw_order_distance lddfw_loader lddfw_line\' href=\'' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '\'>' . esc_html( __( 'Distance', 'lddfw' ) ) . ': ' . esc_html( $distance ) . '</a>';
                 }
                 if ( '' !== $delivered_date ) {
                     $html .= '<a class=\'lddfw_order_failed_date lddfw_loader lddfw_line\' href=\'' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '\'>' . esc_html( __( 'Failed Date', 'lddfw' ) ) . ': ' . gmdate( $date_format . ' ' . $time_format, strtotime( $failed_date ) ) . '</a>';
@@ -681,7 +681,7 @@ class LDDFW_Orders {
 					<div class="lddfw_box lddfw_multi_checkbox"' . ' data-orderid="' . esc_attr( $orderid ) . '"' . ' data-label="' . esc_attr( $assign_order_label ) . '"' . ' data-address="' . esc_attr( wp_strip_all_tags( $shipping_address ) ) . '"' . (( '' !== $assign_lat ? ' data-lat="' . esc_attr( $assign_lat ) . '"' : '' )) . (( '' !== $assign_lng ? ' data-lng="' . esc_attr( $assign_lng ) . '"' : '' )) . '>
 						<div class="row">
 							<div class="col-12">';
-                $order_number_html = '<div class="lddfw_order_number"><b>' . esc_html( __( 'Order #', 'lddfw' ) ) . $order->get_order_number() . '</b></div>';
+                $order_number_html = '<div class="lddfw_order_number"><b>' . esc_html( __( 'Order #', 'lddfw' ) ) . esc_html( $order->get_order_number() ) . '</b></div>';
                 $order_button = '';
                 $html .= $order_button;
                 $html .= $order_number_html;
@@ -774,10 +774,10 @@ class LDDFW_Orders {
 						<div class="col-12">
 							<span class="lddfw_counter">' . $counter . '</span>';
                 $html .= '<a class="btn lddfw_order_view btn-primary btn-sm lddfw_loader" href="' . esc_url( lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) ) . '">' . esc_html( __( 'Order details', 'lddfw' ) ) . '</a>';
-                $html .= '<div class="lddfw_order_number"><b>' . esc_html( __( 'Order #', 'lddfw' ) ) . $order->get_order_number() . '</b></div>';
+                $html .= '<div class="lddfw_order_number"><b>' . esc_html( __( 'Order #', 'lddfw' ) ) . esc_html( $order->get_order_number() ) . '</b></div>';
                 $html .= '<a class="lddfw_order_address lddfw_loader lddfw_line" href="' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '">' . $shipping_address . '</a>';
                 if ( '' !== $distance ) {
-                    $html .= '<a class="lddfw_order_distance lddfw_loader lddfw_line" href="' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '">' . esc_html( __( 'Distance', 'lddfw' ) ) . ': ' . $distance . '</a>';
+                    $html .= '<a class="lddfw_order_distance lddfw_loader lddfw_line" href="' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '">' . esc_html( __( 'Distance', 'lddfw' ) ) . ': ' . esc_html( $distance ) . '</a>';
                 }
                 if ( '' !== $delivered_date ) {
                     $html .= '<a class="lddfw_order_delivered_date lddfw_loader lddfw_line" href="' . lddfw_drivers_page_url( 'lddfw_screen=order&lddfw_orderid=' . $orderid ) . '">' . esc_html( __( 'Delivered Date', 'lddfw' ) ) . ': ' . gmdate( $date_format . ' ' . $time_format, strtotime( $delivered_date ) ) . '</a>';

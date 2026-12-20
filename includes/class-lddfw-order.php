@@ -140,7 +140,7 @@ class LDDFW_Order {
 						<p id="lddfw_order_date">' . esc_html( __( 'Date', 'lddfw' ) ) . ': ' . $date_created . '</p>
 					</div>
 					<div class="col-12">
-						<p id="lddfw_order_status">' . esc_html( __( 'Status', 'lddfw' ) ) . ': ' . $order_status_name . '</p>
+						<p id="lddfw_order_status">' . esc_html( __( 'Status', 'lddfw' ) ) . ': ' . esc_html( $order_status_name ) . '</p>
 					</div>';
         if ( get_option( 'lddfw_failed_attempt_status', '' ) === 'wc-' . $order_status && '' !== $failed_date ) {
             $html .= '<div class=\'col-12\'>
@@ -186,7 +186,7 @@ class LDDFW_Order {
 					<h3 class="lddfw_title">
 					<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="map-marker-alt" class="svg-inline--fa fa-map-marker-alt fa-w-12" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"></path></svg> ' . esc_html( __( 'Shipping Address', 'lddfw' ) ) . '</h3>' . $shipping_address;
         if ( '' !== $shipping_phone ) {
-            $html .= '<br><span class="lddfw_label">' . esc_html( __( 'Phone', 'lddfw' ) ) . ': ' . $shipping_phone . '</span>';
+            $html .= '<br><span class="lddfw_label">' . esc_html( __( 'Phone', 'lddfw' ) ) . ': ' . esc_html( $shipping_phone ) . '</span>';
         }
         // Print coordinates.
         if ( '' !== $coordinates ) {
@@ -209,7 +209,7 @@ class LDDFW_Order {
         if ( '' === $lddfw_google_api_key ) {
             $html .= '<div class="row" id="lddfw_navigation_buttons">
 										<div class="col-12  mt-2">
-											<a class="btn btn-secondary btn-block" href="https://www.google.com/maps/search/?api=1&query=' . $shipping_direction_address . '">
+											<a class="btn btn-secondary btn-block" href="https://www.google.com/maps/search/?api=1&query=' . esc_attr( $shipping_direction_address ) . '">
 											<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="map-marked-alt" class="svg-inline--fa fa-map-marked-alt fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M288 0c-69.59 0-126 56.41-126 126 0 56.26 82.35 158.8 113.9 196.02 6.39 7.54 17.82 7.54 24.2 0C331.65 284.8 414 182.26 414 126 414 56.41 357.59 0 288 0zm0 168c-23.2 0-42-18.8-42-42s18.8-42 42-42 42 18.8 42 42-18.8 42-42 42zM20.12 215.95A32.006 32.006 0 0 0 0 245.66v250.32c0 11.32 11.43 19.06 21.94 14.86L160 448V214.92c-8.84-15.98-16.07-31.54-21.25-46.42L20.12 215.95zM288 359.67c-14.07 0-27.38-6.18-36.51-16.96-19.66-23.2-40.57-49.62-59.49-76.72v182l192 64V266c-18.92 27.09-39.82 53.52-59.49 76.72-9.13 10.77-22.44 16.95-36.51 16.95zm266.06-198.51L416 224v288l139.88-55.95A31.996 31.996 0 0 0 576 426.34V176.02c0-11.32-11.43-19.06-21.94-14.86z"></path></svg> ' . esc_html( __( 'Map', 'lddfw' ) ) . '</a>
 										</div>
 									</div>';
@@ -221,11 +221,11 @@ class LDDFW_Order {
 						<div class="row" id="lddfw_customer">
 							<div class="col-12">
 								<h3 class="lddfw_title">
-								<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="user" class="svg-inline--fa fa-user fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg> ' . esc_html( __( 'Customer', 'lddfw' ) ) . '</h3>' . $billing_first_name . ' ' . $billing_last_name . '
+								<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="user" class="svg-inline--fa fa-user fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg> ' . esc_html( __( 'Customer', 'lddfw' ) ) . '</h3>' . esc_html( $billing_first_name . ' ' . $billing_last_name ) . '
 							</div>';
             if ( '' !== $billing_phone ) {
                 $html .= '	<div class="col-12 mt-1">
-								<span class="lddfw_label">' . esc_html( __( 'Phone', 'lddfw' ) ) . ': ' . $billing_phone . '</span>
+								<span class="lddfw_label">' . esc_html( __( 'Phone', 'lddfw' ) ) . ': ' . esc_html( $billing_phone ) . '</span>
 							</div>';
             }
             if ( '' !== $billing_phone ) {
@@ -246,7 +246,7 @@ class LDDFW_Order {
         // Note.
         if ( '' !== $customer_note ) {
             $html .= '<div class="alert alert-info"><span>
-			<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="sticky-note" class="svg-inline--fa fa-sticky-note fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M312 320h136V56c0-13.3-10.7-24-24-24H24C10.7 32 0 42.7 0 56v400c0 13.3 10.7 24 24 24h264V344c0-13.2 10.8-24 24-24zm129 55l-98 98c-4.5 4.5-10.6 7-17 7h-6V352h128v6.1c0 6.3-2.5 12.4-7 16.9z"></path></svg>' . esc_html( __( 'Note', 'lddfw' ) ) . '</span><p>' . $customer_note . '</p></div>';
+			<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="sticky-note" class="svg-inline--fa fa-sticky-note fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M312 320h136V56c0-13.3-10.7-24-24-24H24C10.7 32 0 42.7 0 56v400c0 13.3 10.7 24 24 24h264V344c0-13.2 10.8-24 24-24zm129 55l-98 98c-4.5 4.5-10.6 7-17 7h-6V352h128v6.1c0 6.3-2.5 12.4-7 16.9z"></path></svg>' . esc_html( __( 'Note', 'lddfw' ) ) . '</span><p>' . wp_kses_post( $customer_note ) . '</p></div>';
         }
         // Billing address.
         if ( '' !== $billing_first_name && true === $driver_billing_permission ) {
@@ -714,7 +714,7 @@ class LDDFW_Order {
                             }
                         }
                     }
-                    $item_name = $item_data['name'];
+                    $item_name = wp_kses_post( $item_data['name'] );
                     $item_quantity = wc_get_order_item_meta( $item_id, '_qty', true );
                     $item_total = wc_get_order_item_meta( $item_id, '_line_total', true );
                     $item_subtotal = wc_get_order_item_meta( $item_id, '_line_subtotal', true );
@@ -769,7 +769,7 @@ class LDDFW_Order {
             foreach ( $order->get_items( 'shipping' ) as $item_id => $line_item ) {
                 // Get the data in an unprotected array.
                 $shipping_data = $line_item->get_data();
-                $shipping_name = $shipping_data['name'];
+                $shipping_name = wp_kses_post( $shipping_data['name'] );
                 $shipping_meta = $shipping_data['meta_data'];
                 $shipping_total = $shipping_data['total'];
                 $shipping_method_id = $shipping_data['method_id'];
@@ -780,13 +780,13 @@ class LDDFW_Order {
                     if ( in_array( $meta_line_item->key, $hidden_order_itemmeta, true ) ) {
                         continue;
                     }
-                    $shipping_meta_html .= '<br>' . $meta_line_item->key . ': ';
+                    $shipping_meta_html .= '<br>' . esc_html( $meta_line_item->key ) . ': ';
                     if ( is_array( $meta_line_item->value ) ) {
                         foreach ( $meta_line_item->value as $shipping_meta_value ) {
-                            $shipping_meta_html .= $shipping_meta_value;
+                            $shipping_meta_html .= ( is_scalar( $shipping_meta_value ) ? wp_kses_post( $shipping_meta_value ) : '' );
                         }
                     } else {
-                        $shipping_meta_html .= $meta_line_item->value;
+                        $shipping_meta_html .= ( is_scalar( $meta_line_item->value ) ? wp_kses_post( $meta_line_item->value ) : '' );
                     }
                 }
                 $formatted_shipping_total = lddfw_price( $driver_prices_permission, wc_price( $shipping_total, array(
@@ -801,10 +801,10 @@ class LDDFW_Order {
                 $fee_data = $line_item->get_data();
                 $fee_meta = $fee_data['meta_data'];
                 $fee_total = $fee_data['total'];
-                $fee_name = $fee_data['name'];
+                $fee_name = wp_kses_post( $fee_data['name'] );
                 $feemeta_html = '';
                 foreach ( $fee_meta as $meta_id => $meta_lineitem ) {
-                    $feemeta_html .= '<br>' . $meta_lineitem->key . ': ' . $meta_lineitem->value;
+                    $feemeta_html .= '<br>' . esc_html( $meta_lineitem->key ) . ': ' . (( is_scalar( $meta_lineitem->value ) ? wp_kses_post( $meta_lineitem->value ) : '' ));
                 }
                 $formatted_fee_total = lddfw_price( $driver_prices_permission, wc_price( $fee_total, array(
                     'currency' => $order->get_currency(),

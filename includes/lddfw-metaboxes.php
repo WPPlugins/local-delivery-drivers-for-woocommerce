@@ -88,19 +88,19 @@ class LDDFW_MetaBoxes {
         $lddfw_driver_note = $order->get_meta( 'lddfw_driver_note' );
         if ( '' !== $lddfw_driver_note ) {
             echo '<p><label>' . esc_html( __( 'Driver Note', 'lddfw' ) ) . '</label><br>';
-            echo $lddfw_driver_note;
+            echo esc_html( $lddfw_driver_note );
             echo '</p>';
         }
         $lddfw_delivered_date = $order->get_meta( 'lddfw_delivered_date' );
         if ( '' !== $lddfw_delivered_date ) {
             echo '<p><label>' . esc_html( __( 'Delivered Date', 'lddfw' ) ) . '</label><br>';
-            echo $lddfw_delivered_date;
+            echo esc_html( $lddfw_delivered_date );
             echo '</p>';
         }
         $lddfw_failed_attempt_date = $order->get_meta( 'lddfw_failed_attempt_date' );
         if ( '' !== $lddfw_failed_attempt_date ) {
             echo '<p><label>' . esc_html( __( 'Failed Attempt Date', 'lddfw' ) ) . '</label><br>';
-            echo $lddfw_failed_attempt_date;
+            echo esc_html( $lddfw_failed_attempt_date );
             echo '</p>';
         }
         echo '</div> ';

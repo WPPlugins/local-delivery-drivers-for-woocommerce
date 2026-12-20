@@ -282,8 +282,8 @@ class LDDFW_Password {
 					<div class="lddfw_alert_wrap"></div>
 					<input type="text" autocapitalize=off class="form-control form-control-lg" placeholder="' . __( 'New password', 'lddfw' ) . '" name="lddfw_new_password"  id="lddfw_new_password" value="">
 					<input type="text" autocapitalize=off class="form-control form-control-lg" placeholder="' . __( 'Confirm password', 'lddfw' ) . '" name="lddfw_confirm_password" id="lddfw_confirm_password" value="">
-					<input type="hidden" id="lddfw_reset_key" name="lddfw_reset_key" value="' . $lddfw_reset_key . '">
-					<input type="hidden" id="lddfw_reset_login" name="lddfw_reset_login" value="' . $lddfw_reset_login . '">
+					<input type="hidden" id="lddfw_reset_key" name="lddfw_reset_key" value="' . esc_attr( $lddfw_reset_key ) . '">
+					<input type="hidden" id="lddfw_reset_login" name="lddfw_reset_login" value="' . esc_attr( $lddfw_reset_login ) . '">
 					<button class="lddfw_submit_btn btn btn-lg btn-primary btn-block" type="submit">
 					' . esc_html( __( 'Send', 'lddfw' ) ) . '
 					</button>

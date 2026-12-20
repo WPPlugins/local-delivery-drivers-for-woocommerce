@@ -10,12 +10,12 @@ if ( !class_exists( 'WooCommerce' ) ) {
 /**
  * Get WordPress query_var.
  */
-$lddfw_screen = ( '' !== get_query_var( 'lddfw_screen' ) ? get_query_var( 'lddfw_screen' ) : 'dashboard' );
-$lddfw_order_id = get_query_var( 'lddfw_orderid' );
-$lddfw_reset_key = get_query_var( 'lddfw_reset_key' );
-$lddfw_page = get_query_var( 'lddfw_page' );
-$lddfw_reset_login = get_query_var( 'lddfw_reset_login' );
-$lddfw_dates = get_query_var( 'lddfw_dates' );
+$lddfw_screen = lddfw_panel_query_var( 'lddfw_screen' );
+$lddfw_order_id = lddfw_panel_query_var( 'lddfw_orderid' );
+$lddfw_reset_key = lddfw_panel_query_var( 'lddfw_reset_key' );
+$lddfw_page = lddfw_panel_query_var( 'lddfw_page' );
+$lddfw_reset_login = lddfw_panel_query_var( 'lddfw_reset_login' );
+$lddfw_dates = lddfw_panel_query_var( 'lddfw_dates' );
 /**
  * Set global variables.
 */
@@ -265,7 +265,7 @@ echo esc_attr( lddfw_get_app_mode( $lddfw_driver_id ) );
 	</div>
 </div>
 <div id="lddfw_page" class="<?php 
-echo $lddfw_screen;
+echo esc_attr( $lddfw_screen );
 ?>" ><?php 
 echo $lddfw_content;
 ?></div>

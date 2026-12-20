@@ -945,6 +945,31 @@ function lddfw_get_map_language() {
 }
 
 /**
+ * Get a driver panel value from the request, cleaned for its type.
+ *
+ * The driver panel is open to visitors, so these values can hold anything.
+ *
+ * @since 3.0.4
+ * @param string $name query var name.
+ * @return string|int
+ */
+function lddfw_panel_query_var(  $name  ) {
+    $value = get_query_var( $name );
+    $value = ( is_scalar( $value ) ? sanitize_text_field( wp_unslash( (string) $value ) ) : '' );
+    switch ( $name ) {
+        case 'lddfw_screen':
+            $value = sanitize_key( $value );
+            return ( '' !== $value ? $value : 'dashboard' );
+        case 'lddfw_orderid':
+        case 'lddfw_page':
+            return ( '' !== $value ? absint( $value ) : '' );
+        case 'lddfw_dates':
+            return preg_replace( '/[^0-9,\\-]/', '', $value );
+    }
+    return $value;
+}
+
+/**
  * Get map center.
  */
 function lddfw_get_map_center(  $order_id, $driver_id  ) {

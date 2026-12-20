@@ -165,12 +165,12 @@ class LDDFW_Public {
         /**
          * Get WordPress query_var.
          */
-        $lddfw_screen = ( '' !== get_query_var( 'lddfw_screen' ) ? get_query_var( 'lddfw_screen' ) : 'dashboard' );
-        $lddfw_order_id = get_query_var( 'lddfw_orderid' );
-        $lddfw_reset_key = get_query_var( 'lddfw_reset_key' );
-        $lddfw_page = get_query_var( 'lddfw_page' );
-        $lddfw_reset_login = get_query_var( 'lddfw_reset_login' );
-        $lddfw_dates = get_query_var( 'lddfw_dates' );
+        $lddfw_screen = lddfw_panel_query_var( 'lddfw_screen' );
+        $lddfw_order_id = lddfw_panel_query_var( 'lddfw_orderid' );
+        $lddfw_reset_key = lddfw_panel_query_var( 'lddfw_reset_key' );
+        $lddfw_page = lddfw_panel_query_var( 'lddfw_page' );
+        $lddfw_reset_login = lddfw_panel_query_var( 'lddfw_reset_login' );
+        $lddfw_dates = lddfw_panel_query_var( 'lddfw_dates' );
         // Check if user is a delivery driver.
         $lddfw_user = wp_get_current_user();
         $lddfw_driver_id = $lddfw_user->ID;

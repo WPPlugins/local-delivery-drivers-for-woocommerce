@@ -51,13 +51,13 @@ class LDDFW_Screens {
                 <div class="row">';
         $html .= '<div class="col-2 lddfw_back_column">';
         if ( null !== $back_url ) {
-            $html .= '<a href="' . $back_url . '" class="lddfw_back_link lddfw-back-btn lddfw_loader" aria-label="' . esc_attr__( 'Go back', 'lddfw' ) . '">
+            $html .= '<a href="' . esc_url( $back_url ) . '" class="lddfw_back_link lddfw-back-btn lddfw_loader" aria-label="' . esc_attr__( 'Go back', 'lddfw' ) . '">
 				<svg class="lddfw-back-btn__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
 			</a>';
         }
         $html .= '</div>';
         $html .= '<div class="col-8 text-center lddfw_header_title">';
-        $html .= $title;
+        $html .= wp_kses_post( $title );
         $html .= '</div>';
         global 
             $lddfw_driver_assigned_status_name,
@@ -882,8 +882,8 @@ class LDDFW_Screens {
         $title = __( 'Order #', 'lddfw' ) . ' ' . $order->get_order_number();
         // Append additional parameters to the back URL if present.
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only GET params for building a back URL; no data mutation.
-        $back_url = ( isset( $_GET['lddfw_dates'] ) ? $back_url . '&lddfw_dates=' . sanitize_text_field( wp_unslash( $_GET['lddfw_dates'] ) ) : $back_url );
-        $back_url = ( isset( $_GET['lddfw_page'] ) ? $back_url . '&lddfw_page=' . sanitize_text_field( wp_unslash( $_GET['lddfw_page'] ) ) : $back_url );
+        $back_url = ( isset( $_GET['lddfw_dates'] ) ? $back_url . '&lddfw_dates=' . lddfw_panel_query_var( 'lddfw_dates' ) : $back_url );
+        $back_url = ( isset( $_GET['lddfw_page'] ) ? $back_url . '&lddfw_page=' . lddfw_panel_query_var( 'lddfw_page' ) : $back_url );
         // Generate HTML header.
         $html = $this->lddfw_header( $title, $back_url );
         // Show the order page if the driver has permission.

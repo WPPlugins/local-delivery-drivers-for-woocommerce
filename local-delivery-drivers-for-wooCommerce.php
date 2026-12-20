@@ -16,7 +16,7 @@
  * Plugin Name:       Local Delivery Drivers for WooCommerce
  * Plugin URI:        https://powerfulwp.com/local-delivery-drivers-for-woocommerce-premium/
  * Description:       Improve the way you manage deliveries, drivers, and order assignments. With the premium version, unlock even more features including SMS and email notifications, route planning, navigation, and more!
- * Version:           3.0.3
+ * Version:           3.0.4
  * Requires PHP:      7.0
  * Author:            powerfulwp
  * Author URI:        http://www.powerfulwp.com
@@ -84,7 +84,7 @@ if ( !function_exists( 'lddfw_activate' ) ) {
      * Currently plugin version.
      * Start at version 1.0.0 and use SemVer - https://semver.org
      */
-    define( 'LDDFW_VERSION', '3.0.3' );
+    define( 'LDDFW_VERSION', '3.0.4' );
     /**
      * Define delivery driver page id.
      */
@@ -387,6 +387,18 @@ if ( !function_exists( 'lddfw_activate' ) ) {
         }
         if ( 'address' === $format ) {
             // Format address.
+            // This format is HTML, so clean the customer's values. Only line breaks are kept.
+            foreach ( $array as $key => $value ) {
+                $array[$key] = ( is_scalar( $value ) ? wp_kses( (string) $value, array(
+                    'br' => array(),
+                ) ) : '' );
+            }
+            $address_1 = $array['street_1'];
+            $address_2 = $array['street_2'];
+            $city = $array['city'];
+            $postcode = $array['zip'];
+            $country = $array['country'];
+            $state = $array['state'];
             // Show state only for USA.
             if ( 'US' !== $array['country'] && 'United States (US)' !== $array['country'] ) {
                 $state = '';

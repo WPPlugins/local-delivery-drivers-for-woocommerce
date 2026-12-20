@@ -1747,6 +1747,7 @@ function lddfw_init_review_widget() {
             lddfw_data_type: 'json',
             lddfw_wpnonce: lddfw_nonce.nonce,
             lddfw_review_order_id: jQuery('#lddfw_review_order_id').val(),
+            lddfw_review_order_key: jQuery('#lddfw_review_order_key').val(),
             lddfw_review_rating: jQuery('#lddfw_review_rating').val(),
             lddfw_review_comment: jQuery('#lddfw_review_comment').val()
         };

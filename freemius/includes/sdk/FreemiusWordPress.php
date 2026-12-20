@@ -18,6 +18,12 @@
         exit;
     }
 
+	// PowerfulWP: during an upgrade from SDK < 2.13.4 the old config.php is already in memory when this
+	// new file loads, so the constant is missing and PHP 8 stops with a fatal error.
+	if ( ! defined( 'WP_FS__API_TIMEOUT' ) ) {
+		define( 'WP_FS__API_TIMEOUT', 30 );
+	}
+
 	require_once dirname( __FILE__ ) . '/FreemiusBase.php';
 
 	if ( ! defined( 'FS_SDK__USER_AGENT' ) ) {
@@ -408,7 +414,7 @@
 				$pWPRemoteArgs = array(
 					'method'           => strtoupper( $pMethod ),
 					'connect_timeout'  => 10,
-					'timeout'          => 60,
+					'timeout'          => WP_FS__API_TIMEOUT,
 					'follow_redirects' => true,
 					'redirection'      => 5,
 					'user-agent'       => $user_agent,

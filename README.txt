@@ -5,7 +5,7 @@ Tags: delivery, drivers, WooCommerce, route planning, delivery tracking
 Requires at least: 4.5
 Requires PHP: 7.0
 Tested up to: 7.0
-Stable tag: 3.0.3
+Stable tag: 3.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -531,6 +531,15 @@ Yes. The plugin supports WooCommerce High-Performance Order Storage, also known 
 
 == Changelog ==
 
+= 3.0.4 =
+
+* Security: Fixed a cross-site scripting (XSS) issue on the driver panel page. Values from the page address are now checked and escaped.
+* Security: Customer, order and driver details are now escaped in the driver panel, the routes map, the order screen and the driver details in emails.
+* Security: A driver review can now be sent only from the customer's own tracking link.
+* Security: The driver's live location is now sent only to the customer's own tracking link, the order's driver and store managers.
+* Security: Updated the Freemius SDK to 2.13.5.
+* Fix: Driver reviews could not be saved on new premium installs because the review columns were missing from the orders table. The same missing columns caused database errors on the performance and ratings reports.
+
 = 3.0.3 =
 
 * Security: Requests from the driver panel now always act for the signed-in driver. Before this, a driver could change the status of an order assigned to another driver.
@@ -736,6 +745,9 @@ Yes. The plugin supports WooCommerce High-Performance Order Storage, also known 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 3.0.4 =
+Security release. Please update as soon as possible.
 
 = 3.0.3 =
 Security release. Please update as soon as possible.
